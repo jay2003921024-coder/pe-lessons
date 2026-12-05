@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>高中游泳探究教學教案</title>
+<style>
+  @page { size: A4; margin: 11mm 11mm 12mm; }
+  :root {
+    --navy: #1e3a56;
+    --line: #b9c8d8;
+    --head: #e9f1f9;
+    --step: #2e78b7;
+    --hl-bg: #fff4bf;
+    --hl-bd: #e2b100;
+    --note: #8a5200;
+    --muted: #5b6b7b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: #1d2733;
+    font-family: "Noto Sans CJK TC", "Noto Sans TC", sans-serif;
+    font-size: 10pt; line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .bar {
+    background: var(--navy); color: #fff; font-weight: 700; font-size: 12.5pt;
+    padding: 5px 10px; margin: 0 0 6px;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { border: 1px solid var(--line); vertical-align: top; padding: 4px 6px; }
+  th { background: var(--head); color: var(--navy); font-weight: 700; text-align: center; }
+  .info th { width: 20mm; vertical-align: middle; }
+  .info { margin-bottom: 6px; }
+  .info ol { margin: 0; padding-left: 1.3em; }
+  .main th.c1 { width: 20mm; } .main th.c3 { width: 12mm; } .main th.c4 { width: 47mm; }
+  .main td.flow { text-align: center; vertical-align: middle; font-weight: 700; color: var(--navy); }
+  .main td.flow small { display: block; font-weight: 400; color: #33475b; margin-top: 4px; line-height: 1.35; }
+  .main td.time { text-align: center; white-space: nowrap; }
+  tr { break-inside: avoid; }
+  tr.big { break-inside: auto; }
+  p { margin: 0 0 3px; }
+  .s {
+    display: inline-block; background: var(--step); color: #fff; font-size: 8.5pt; font-weight: 700;
+    padding: 0 5px; border-radius: 3px; margin-right: 3px; line-height: 1.5;
+  }
+  .hl {
+    background: var(--hl-bg); border: 1px solid var(--hl-bd); border-radius: 3px;
+    padding: 0 3px; font-weight: 700;
+  }
+  .q { margin: 1px 0 2px 0; padding-left: 0; list-style: none; }
+  .q li { margin-bottom: 2px; }
+  .lv { color: var(--step); font-weight: 700; }
+  .ans { color: var(--muted); }
+  .m { color: var(--muted); font-size: 9pt; }
+  .note b.k { color: var(--note); display: block; margin-top: 3px; }
+  .note b.k:first-child { margin-top: 0; }
+  .note p { margin: 0 0 2px; }
+  .nb { break-inside: avoid; }
+  .nb b.k { margin-top: 3px; }
+  .fig { display: block; margin: 3px auto 2px; }
+  .figrow td { padding: 3px 6px 4px; text-align: center; }
+  .cap { font-size: 8.5pt; color: var(--muted); }
+  .rub { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 9pt; }
+  .rub td { border: 1px solid var(--line); padding: 1px 4px; }
+  .rub td:first-child { width: 3.2em; text-align: center; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .tl { font-size: 9pt; color: #33475b; margin-top: 2px; }
+
+  h1.doc { text-align:center; color:var(--navy); font-size:17pt; margin:2mm 0 5mm; line-height:1.35; }
+  h1.doc span { font-size:13pt; font-weight:700; }
+  h2 { color:var(--navy); font-size:12pt; border-bottom:2px solid var(--navy); padding-bottom:2px; margin:6mm 0 3mm; }
+  .tbl { margin-bottom:4px; }
+  .tbl th { font-size:9.5pt; }
+  .front th { width:22mm; vertical-align:middle; }
+  .overview td, .overview th { font-size:8.8pt; }
+  .overview td:first-child, .overview td:nth-child(5) { text-align:center; }
+  .card td, .card th { font-size:8.5pt; text-align:center; vertical-align:middle; }
+  .card td:nth-child(2) { text-align:left; }
+  ol.goals { margin:2px 0 4px; padding-left:1.4em; } ol.goals li { margin-bottom:3px; }
+  ul.list { margin:2px 0 4px; padding-left:1.3em; } ul.list li { margin-bottom:2px; }
+  .sec { margin:0 0 5px; } .sec ol { margin:2px 0; padding-left:1.4em; }
+  code { font-family:inherit; background:#eef2f6; padding:0 3px; border-radius:2px; }
+  .lesson, .part { break-before: page; }
+  #appx4, #appx5 { break-before: auto; margin-top: 6mm; }
+  #appx5 { break-inside: avoid; }
+  nav.toc { border:1px solid var(--line); background:#f6f9fc; padding:5px 10px; margin:4mm 0; font-size:9.5pt; }
+  nav.toc a { color:var(--navy); text-decoration:none; margin-right:10px; white-space:nowrap; }
+  @media screen {
+    html { background:#e8edf2; }
+    body { max-width:200mm; margin:8mm auto; padding:10mm 11mm; box-shadow:0 1px 6px rgba(0,0,0,.15); }
+    .lesson, .part { border-top:3px dashed #c5d2df; margin-top:10mm; padding-top:6mm; }
+    nav.toc { position:sticky; top:0; z-index:5; }
+  }
+</style>
+</head>
+<body><div style="background:#fff4bf;padding:6px 12px;font:14px system-ui;position:sticky;top:0;z-index:9" class="noprint">這是 2026-11-29 14:40 的版本　<a href="./">版本紀錄</a>　<a href="../">看最新互動版</a></div><style>@media print{.noprint{display:none}}</style>
+
+<div id="top"></div>
+
+<h1 class="doc">12 年國教素養導向教學方案<br><span>水域自救與游泳技術探究：50 公尺挑戰（探究教學）</span></h1>
+
+<table class="tbl front">
+  <tr><th>領域／科目</th><td>健康與體育領域／體育科</td><th>設計者</th><td>E 組（體育教學團隊）</td></tr>
+  <tr><th>實施年級</th><td>第五學習階段（高中一年級）</td><th>總節數</th><td>共 8 節，每節 50 分鐘</td></tr>
+  <tr><th>單元名稱</th><td colspan="3">水域自救與游泳技術探究：50 公尺挑戰（探究教學法，Metzler, 2011, Ch. 13）</td></tr>
+  <tr><th rowspan="2">設計依據<br>學習重點</th><td colspan="3"><b>學習表現</b><br>
+    認知　1d-Ⅴ-1 分析各項運動技能原理。<br>
+    認知　1d-Ⅴ-2 評估運動比賽的各項策略。<br>
+    情意　2c-Ⅴ-2 展現相互包容與適切的人際溝通互動之技巧。<br>
+    技能　3c-Ⅴ-2 熟練專項運動技能、創作和展演的技巧。<br>
+    技能　3d-Ⅴ-2 應用系統思考與後設分析能力，解決各種運動情境的問題。<br>
+    行為　4c-Ⅴ-2 檢討與反省個人的體適能與運動技能水準。</td></tr>
+  <tr><td colspan="3"><b>學習內容</b><br>
+    Gb-Ⅴ-1 水上安全、意外落水自救、救生方法與仰漂 60 秒。（第 1–3 節）<br>
+    Gb-Ⅴ-2 游泳轉身技術、任選 1 式游泳前進 50 公尺與專項性游泳比賽。（第 4–8 節，本單元選捷式）</td></tr>
+  <tr><th>核心素養</th><td colspan="3">
+    <b>健體-U-A1</b> 具備各項運動與身心健全的發展素養，實現個人運動與保健潛能，探索自我觀，肯定自我價值，有效規劃生涯，並透過自我精進、挑戰與超越，追求健康與幸福的人生。（第 8 節比對自己的起點與終點，開課後練習菜單）<br>
+    <b>健體-U-A2</b> 具備系統思考、分析與探索體育與健康的素養，深化後設思考，並積極面對挑戰，以解決人生中各種體育與健康的問題。（每節先猜、只改一個變因來比、看數字找原因）<br>
+    <b>健體-U-C2</b> 具備於體育活動和健康生活中，發展適切人際互動關係的素養，並展現相互包容與尊重、溝通協調及團隊合作的精神與行動。（兩人一對互相計時、記錄、簽名，用數字回饋）</td></tr>
+  <tr><th>議題融入</th><td colspan="3"><b>安全教育　安 U4 確實執行運動安全行為。</b>第 1–3 節：仰漂穩住、著衣落水不脫衣不拚命游、抽筋自己拉開、岸上「叫、叫、伸、拋、划」與 119／118 通報、不會救生不下水救人；全單元不跳水、單向動線、長哨即停、上下水報數。</td></tr>
+  <tr><th>與其他領域<br>的連結</th><td colspan="3">自然科學：仰漂與換氣的「翹翹板」（重心與浮力中心的平衡）、抽筋時把縮短的肌肉拉長。數學：游的速度＝每一下前進多遠 × 一秒划幾下；前後半秒數相減判斷配速。</td></tr>
+  <tr><th>教材來源</th><td colspan="3">1. 教育部（2018）。《十二年國民基本教育課程綱要國民中小學暨普通型高級中等學校——健康與體育領域》。<br>2. Metzler, M. W. (2011). <i>Instructional Models for Physical Education</i> (3rd ed.). Chapter 13: Inquiry Teaching.<br>3. 國家教育研究院（2019）。《十二年國教課程綱要國民中小學暨普通型高中議題融入說明手冊》。</td></tr>
+  <tr><th>教學設備／資源</th><td colspan="3">25 公尺泳池第 1–3 道（水深 1.2–1.3 公尺，整個單元不跳水，一律從水中出發）；合格救生員全程在場（沒有救生員時的調整見附錄六 §2）。浮板 32、曬衣夾約 25（水道繩上的距離標記）、防水膠帶、捲尺、角錐 4、浮條 8、寶特瓶救援繩 4（600 mL 寶特瓶裝約 1/4 水、綁 12 公尺繩，課前做好）、浮水繩袋 1（老師示範）、呼拉圈 4、碼表 12（第 7–8 節向體育組借）、救生竿、體育圖板、個人紀錄卡 32（防水紙）、收卡盒、紀錄板 3、技術原理說明單和第 8 節作答單各 32。</td></tr>
+  <tr><th>學生與班級</th><td colspan="3">全班 32 人，兩人一對：<b>A 下水、B 在岸上看、數、記</b>，做完交換。第 1 節三關檢核後照程度選水道，之後每節可以自己換：第 1 道＝需要浮板或一次游 10–15 公尺；第 2 道＝不拿板 15–25 公尺、中速；第 3 道＝不拿板、快速。每道約 5–6 對。全單元只教捷式。</td></tr>
+</table>
+
+<nav class="toc"><b>目錄</b>　<a href="#top">基本資料</a><a href="#l1">第 1 節</a><a href="#l2">第 2 節</a><a href="#l3">第 3 節</a><a href="#l4">第 4 節</a><a href="#l5">第 5 節</a><a href="#l6">第 6 節</a><a href="#l7">第 7 節</a><a href="#l8">第 8 節</a><a href="#assess">評量規準</a><a href="#appx1">附錄一 紀錄卡</a><a href="#appx2">附錄二 作答單</a><a href="#appx3">附錄三 說明單</a><a href="#appx4">附錄四 情意</a><a href="#appx5">附錄五 給學生</a><a href="#appx6">附錄六 共用程序</a><a href="#notes">教師補充說明</a></nav>
+<h2>單元學習目標</h2>
+<ol class="goals">
+  <li><b>找出原理</b>：每節在「先猜、只改一個地方比兩種做法」的實驗中，能用自己量到的秒數、距離、划手次數或命中次數，說出哪種做法比較好、為什麼；第 6 節技術原理說明單 5 題拿到 20 分以上。（1d-Ⅴ-1）</li>
+  <li><b>水域自救</b>：能仰漂 20–60 秒並自己站起來；著衣落水時用省力的方式移動；抽筋時往讓肌肉變長的方向拉；在岸上照「叫、叫、伸、拋」救援，說出 119 通報的地點、人數、狀況。（3c-Ⅴ-2、Gb-Ⅴ-1）</li>
+  <li><b>轉身與 50 公尺挑戰</b>：第 6 節能腳不碰底收膝轉身、夾耳蹬出；第 8 節用自己選的配速游到程度表上的目標，第 2 趟照自己寫的修正去游，並用前後半秒數說出預估和實際差在哪。（1d-Ⅴ-2、3c-Ⅴ-2、3d-Ⅴ-2、Gb-Ⅴ-2）</li>
+  <li><b>當好夥伴</b>：當 B 時正確計時、計數，寫在 A 的紀錄卡上並簽名，給一句有數字的回饋；遵守長哨即停和上下水報數。（2c-Ⅴ-2）</li>
+  <li><b>找出自己的瓶頸</b>：每節照自己的程度選條件，做穩了自己加難度；第 8 節比對第 1 節和今天的結果，說出最卡的地方，開一份有動作、趟數、休息時間的 30 分鐘練習菜單。（4c-Ⅴ-2）</li>
+</ol>
+
+<h2>課程架構（8 節總覽）</h2>
+<table class="tbl overview">
+  <thead><tr><th>節</th><th>主題</th><th>本節探究問題（學生自己比）</th><th>直接教的部分</th><th>時間（準備／發展一／發展二／綜合）</th><th>計分</th></tr></thead>
+  <tr><td>1</td><td>起點檢核、仰漂</td><td>仰漂時抬頭看肚子 vs 耳朵泡水看天花板；手貼身體 vs 張開成大字，哪種浮得久？</td><td>安全規則、從俯漂和仰漂站起來</td><td>10／16／17／7</td><td>三關檢核（不計分，當起點）</td></tr>
+  <tr><td>2</td><td>著衣、抽筋</td><td>穿衣服游 8 公尺，手出水往前甩 vs 手在水裡往前推，哪種不累？抽筋時腳趾往膝蓋扳 vs 往下壓？</td><td>抽筋的處理順序</td><td>10／17／16／7</td><td>—</td></tr>
+  <tr><td>3</td><td>岸上救援、仰漂檢核</td><td>被拉時站直前伸 vs 側身壓低，哪種站得穩？救援繩低手拋 vs 高手拋，哪種準？</td><td>叫、叫、伸、拋、划；119／118 通報</td><td>8／15／20／7</td><td>仰漂檢核（技能 6）</td></tr>
+  <tr><td>4</td><td>流線型、打水、換氣</td><td>換氣時往前抬頭 vs 往側邊轉，哪種不打斷前進？</td><td>流線型蹬牆滑行、大腿帶動小幅快踢</td><td>12／15／16／7</td><td>—</td></tr>
+  <tr><td>5</td><td>划手</td><td>手划到胸口就抽 vs 推到大腿才出水，哪種又快又不累？</td><td>—</td><td>10／15／18／7</td><td>—</td></tr>
+  <tr><td>6</td><td>轉身</td><td>站起來轉 vs 收膝不碰底轉，哪種快？只差 1、2 秒要怎麼比才公平？（全班設計比法）</td><td>—</td><td>9／13／15／13</td><td>轉身檢核（技能 8）、技術原理說明單（認知 25）</td></tr>
+  <tr><td>7</td><td>配速</td><td>50 公尺前半全力衝 vs 全程平均，哪種總秒數少、又游得完？</td><td>—</td><td>10／15／18／7</td><td>—</td></tr>
+  <tr><td>8</td><td>50 公尺挑戰</td><td>第 1 趟和預估差在哪？第 2 趟改配速還是改預估？</td><td>—</td><td>10／13／13／14</td><td>50 公尺（技能 12）、第 2 趟修正（技能 4）、配速分析（認知 15）、瓶頸與菜單（行為 10）</td></tr>
+</table>
+<p class="m">每節的發展活動一是探究（Metzler 五步驟：問題呈現 → 引導探索 → 觀察紀錄 → 整理發現 → 教師整理與補充），發展活動二用剛找到的答案練習、照自己的程度達標。提問從〔記憶〕〔理解〕往上問到〔評鑑〕〔創造〕。規則、法條、處理順序（例如 119 通報、救溺五步、抽筋處理順序）直接講，不拿來探究。情意分（當好夥伴、安全常規）每節都在紀錄卡上累積。</p>
+<p class="m"><b>版面說明</b>：每節第一張小表是本節問題、學習目標和器材；四欄表的藍色標籤是探究五步驟，黃框是要比的兩種做法，〔 〕是提問層次，灰字是預期回答；時間欄下方的小字是各步驟的分鐘數。右欄的【呼應指標】是學習表現和學習內容代碼。</p>
+
+<section class="lesson" id="l1">
+
+<div class="bar">教學活動設計｜第 1 節：起點檢核、仰漂時頭和手的位置</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「躺在水面上等救援時，頭和手要怎麼擺，腳比較不會沉、浮得比較久？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>一次只改一件事，比較頭和手的位置，用自己數到的秒數說出「耳朵泡水、手往頭頂張開，腳就像翹翹板一樣浮起來」。（1d-Ⅴ-1、Gb-Ⅴ-1）</li>
+    <li>完成三關起點檢核，照結果選水道；照自己的程度仰漂 20–60 秒，並能自己收膝站起來。（3c-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-1、Gb-Ⅴ-2）</li>
+    <li>當 B 時幫 A 數秒，寫在 A 的紀錄卡上並簽名，說一句有數字的回饋。（2c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、浮板 32 塊、角錐 4 個（10 公尺線、25 公尺端上岸點）、防水膠帶（課前貼在兩端 3 公尺處的池壁）、個人紀錄卡 32 張、收卡盒、紀錄板 3 塊、鉛筆 4 支、給學生的說明（附錄五）32 張、救生竿。全班 32 人、16 對，用第 1–3 道；救生員全程在場，老師站出發端第 1 道旁。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <!-- 準備活動 -->
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合點名</b>：問身體狀況，不能下水的人當岸上記錄員。只講一句：「第 2–7 節比出來的結果好壞不算分，放心試、誠實記。」</p>
+      <p>2. <b>安全規則</b>（附錄六 §1）：池畔用走的、不跳水；踩得到底，不舒服就站起來扶池壁；一聲長哨全部停；夥伴只喊老師和救生員、不下水拉人；單向游、走池邊回；上下水報數。全班演練一次：長哨 → 站好 → 兩人一起舉手報數。（請一人說出「聽到長哨要做什麼」，說對才下水）</p>
+      <p>3. <b>預告、排隊</b>：「今天做兩件事：三關檢核找到適合你的水道；再比頭和手怎麼擺，躺在水上浮得最久。」自認能游 50 公尺排第 3 道，能游 25 公尺排第 2 道，要浮板或只能游一小段排第 1 道，和前後的人兩人一對。</p>
+      <p>4. <b>暖身、練站起來</b>：陸上肩繞環、肩背伸展 1 分鐘。報數下水，扶池壁「臉入水、鼻子慢慢吐泡泡，抬頭吸氣」5 次。老師示範兩種站起來，全班各練 2 次：<b>從趴姿</b>（膝蓋收到胸口、雙手往下壓水、腳踩底）；<b>從躺姿</b>（收膝、下巴收、雙手往腳的方向撥水坐起來、腳踩底，B 在後面托住 A 的肩膀）。</p>
+    </td>
+    <td class="time">10 分<div class="tl">1／2<br>1／6</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>Gb-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>兩種站起來是整個單元自救的基礎，練過才做任何漂浮。</p></div>
+      <div class="nb"><b class="k">【不先講答案】</b><p>示範躺姿站起來時從「已經躺著」開始，不示範頭和手怎麼擺，留給發展二比。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動一 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/4d7de0a669b8.png" style="width:130mm"><div class="cap">第一關：三道兩端同時做，兩人並排蹬牆滑過 3 公尺膠帶；第二、三關從出發端單向出發</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>三關起點檢核與選道</small></td>
+    <td>
+      <p>1. <b>說明</b>：老師用圖板說三關和動線，請一位學生示範蹬牆滑行（不示範夾耳朵，那是第 4 節暖身的內容）。只說一句：「中途站起來是對的判斷。誠實記下來，第 8 節才看得出你進步多少。」（請一人說出「什麼時候要停下來」，說對才開始）</p>
+      <p><b>三關過關條件</b>（中途站起來或抓繩，就停在那一關，B 記「過到第幾關」）：</p>
+      <table class="rub" style="margin-bottom:4px">
+        <tr><td>一</td><td>扶牆吐氣 5 次：臉全部入水、連續吐泡泡、不抹臉；蹬牆滑行 2 次（不划手、不打水）：滑過 3 公尺膠帶，自己收膝站起來</td></tr>
+        <tr><td>二</td><td>捷式游 25 公尺：中途不站、不抓繩、不用浮具，有換氣</td></tr>
+        <tr><td>三</td><td>25 公尺摸牆轉身再游回，共 50 公尺：同上，轉身時腳不碰底</td></tr>
+      </table>
+      <p>2. <b>第一關</b>：每道後面 2–3 對沿池畔走到 25 公尺端下水，三道兩端同時做。A 吐氣 5 次、滑行 2 次（一次 2 人並排，第三位在池壁等），做完換 B。B 寫在 A 的紀錄卡上、簽座號。25 公尺端的對做完，沿池畔走回出發端。</p>
+      <p>3. <b>第二、三關</b>：沒過第一關的 2–4 人留在第 1 道出發端，照「嘴巴吐氣 → 鼻子吐氣 → 整張臉入水」慢慢練。其他人排第 2 道（游 25 公尺）或第 3 道（游 25 公尺摸牆轉身再游回）；前一位過 10 公尺角錐，下一位才出發。中途站起來的人靠池壁，或從旁邊上岸走回。夥伴在池邊看，在他卡上寫 ①、② 或 ③。</p>
+      <p class="m"><b>排隊和測完的人</b>：到第 1 道外側池壁（出發端 0–8 公尺），<b>先自己隨便躺</b>：靠牆一步內放開手躺在水上，感覺腳會不會沉。夥伴站在他肩膀旁一步數秒，數到 20 就叫他收膝站起來，輪流。老師不提示頭和手怎麼擺。</p>
+      <p>4. <b>選道</b>：要浮板或練 10–15 公尺的去第 1 道、拿一塊板；不拿板能游 15–25 公尺的，選第 2 道（中速）或第 3 道（快速）。在新水道重新兩人一對，卡夾到這道的紀錄板，在出發端扶牆站好。</p>
+    </td>
+    <td class="time">16 分<div class="tl">2／6<br>5／3</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【評量（不計分）】</b><p>寫在卡上第 1 節那一列：過第一關＝程度表 1 格、第二關＝3 格、第三關＝5 格，第 8 節拿來比進步。</p></div>
+      <div class="nb"><b class="k">【呼應指標】</b><p>4c-Ⅴ-2、Gb-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>吐氣 5 次、滑行 2 次、距離檢核 1 次；排隊時自己躺 2–3 次。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>要浮板的人在離老師最近的第 1 道；沒過第一關的人不測長距離；救生員盯第 2、3 道的長距離，老師盯第 1 道和池壁邊自己躺的那排。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>只記結果、不糾正動作。後半吃水、動作亂掉 → 吹哨請他站起來，必要時遞救生竿。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動二 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/9766ba3fb234.png" style="width:130mm"><div class="cap">三道都在出發端 10 公尺內：沿兩邊的水道繩各排 3 對，前後間隔 3 公尺；B 站在 A 肩膀旁一步</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動二<small>頭和手怎麼擺，浮得最久？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「躺在水面上等救援，頭和手怎麼擺，腳比較不會沉？」先比頭（下圖上排）：全班舉手猜哪一種浮得久（剛才排隊時躺過，想想腳是怎麼沉的），人數寫在圖板，兩邊各請一人說理由。</p>
+      <img class="fig" src="../img/c4dfbf50705d.png" style="width:80mm">
+      <p><span class="s">2. 引導探索</span><b>第一次比</b>：<span class="hl">抬頭看肚子</span> vs. <span class="hl">耳朵泡水看天花板</span>，手都貼身體；單號先抬頭、雙號先耳朵泡水。<b>第二次比</b>：頭用剛才浮得久的那種，<span class="hl">手貼身體</span> vs. <span class="hl">手張開成大字</span>。每種各 1 次，A、B 交換。<b>一次只改一件事</b>：拿不拿板、站的位置、呼吸都不變。B 從 A 的腳離開池底開始數，數到腳碰底；數到 30 就拍 A 的肩膀叫他站起來。（請一人說出「哪裡不能變、B 要數什麼」，說對才散開）</p>
+      <p class="m">第 1 道：比頭時兩次都把浮板抱在胸前；比手時不拿板，B 雙手托住 A 的後腦（兩次托法一樣）。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 把四個秒數寫在 A 的卡上、簽座號，看 A 的腳是很快沉下去還是一直浮著。</p>
+      <p><span class="s">4. 整理發現</span>中場提問（八成的對比完才吹哨，扶水道繩站著回答）：</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>抬頭和耳朵泡水各浮了幾秒？手貼身體和張開呢？<span class="ans">→ 耳朵泡水、手張開比較久；抬頭的幾秒腳就碰底了。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼頭往後躺，腳就浮起來？手往頭頂張開又為什麼有幫助？<span class="ans">→ 像翹翹板，頭那端壓下去，腳那端就翹起來；手伸到頭頂，等於在頭那端多放了重量。</span></li>
+        <li><span class="lv">〔評鑑〕</span>問第 1 道：「不拿板的同學說耳朵要泡水，你們抱板也一樣嗎？同意他的說法嗎？」<span class="ans">→ 一樣，抱板又抬頭看肚子，腳還是沉得快。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>仰漂要領：<b>耳朵泡水、眼睛看天花板 → 手往頭頂張開 → 肚子微微挺起、肩膀放鬆 → 吸飽後慢慢吐、快快吸</b>（呼吸的方法直接講）。<span class="lv">〔應用〕</span>「躺著覺得腳在沉，第一個動作是什麼？」<span class="ans">→ 頭再往後躺、手再張開，不是抬頭看腳。</span>接著照右欄難度練達標，每人 2 次；最後 B 把達到哪一格寫在 A 的卡上，A 在自己卡上寫「我幫幾號記」。</p>
+    </td>
+    <td class="time">17 分<div class="tl">2／6／3<br>5／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-1、3c-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>同一道兩人一對：A 躺，B 站在 A 肩膀旁一步（伸手碰得到，但不扶），數秒、看腳。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>抱板 20 秒 → 不拿板 20 秒 → 不拿板 40 秒（可以在腰旁微微撥水）→ 不拿板 60 秒、不撥水。同一格連續做到 2 次，就往下一格。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>比較 4 次（每次最多 30 秒）、達標練習 2 次；幫夥伴數 6 次。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>覺得沒氣就收膝站起來（暖身練過），不硬撐。B 不下水拉人，有異狀就舉手喊老師和救生員。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>耳朵有沒有泡進水、肩膀有沒有放鬆；臉憋紅 → 提醒「慢慢吐氣」；站起來先收膝、下巴收，不是直接抬頭。</p></div>
+      <div class="nb"><b class="k">【評量（不計分）】</b><p>達到哪一格寫在卡上，第 3 節仰漂檢核時拿來比。</p></div>
+    </td>
+  </tr>
+
+  <!-- 綜合活動 -->
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸</b>：扶池壁伸展大小腿、深呼吸 3 次。上岸後兩人一起舉手報數，到圖板前集合。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>躺在水上，頭和手怎麼擺腳才不會沉？<span class="ans">→ 耳朵泡水看天花板、手往頭頂張開、肩膀放鬆、慢慢吐氣。</span></li>
+        <li><span class="lv">〔應用〕</span>趴著游捷式的時候，抬頭看前面會怎樣？<span class="ans">→ 一樣是翹翹板，頭一抬腳就沉。</span></li>
+        <li><span class="lv">〔評鑑〕</span>結果和一開始猜的一樣的舉手。原本猜抬頭的人，當時哪裡沒想到？<span class="ans">→ 以為看得到自己比較安心，沒想到頭一抬，腳就像翹翹板沉下去。</span></li>
+      </ul>
+      <p>3. <b>預告、收卡</b>：「下一節穿著衣服下水：游不動的時候怎麼辦？抽筋了又怎麼辦？」各道檢查每張卡都有結果和簽名，放回收卡盒。</p>
+    </td>
+    <td class="time">7 分<div class="tl">2／4／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>三關檢核超時，先縮仰漂的達標練習；兩次比較和中場提問一定要做，答案和卡上的數字都在那裡出來。</p></div>
+    </td>
+  </tr>
+</table>
+
+</section>
+<section class="lesson" id="l2">
+
+<div class="bar">教學活動設計｜第 2 節：著衣時怎麼省力、抽筋時往哪裡拉</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「穿著衣服掉進水裡，手要出水往前甩，還是在水裡往前推，比較不累？小腿抽筋時，腳趾要往哪個方向扳，才能把它拉開？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>比較兩種划手，用自己的秒數和累的程度說出「衣服吸水後，手抬出水面要連濕衣服一起舉起來，所以在水裡推比較省力」。（1d-Ⅴ-1、Gb-Ⅴ-1）</li>
+    <li>比較兩個方向，說出「哪塊肌肉縮緊，就往讓它變長的方向拉」；照「先穩住 → 呼救 → 再拉」的順序完成抽筋演練。（1d-Ⅴ-1、3c-Ⅴ-2、Gb-Ⅴ-1）</li>
+    <li>當 B 時記秒數、檢核夥伴的演練步驟，寫在 A 的紀錄卡上並簽名。（2c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、浮板 10 塊（第 1 道）、曬衣夾 6 個（兩端 8 公尺處的水道繩）、收衣桶 2 個、個人紀錄卡、紀錄板 3 塊、救生竿。<b>課前一節預告</b>：自備舊的長袖運動上衣和運動長褲，穿在泳衣外面（不穿牛仔褲、不穿鞋）。用第 1–3 道，水道照第 1 節選的；救生員全程在場，老師站出發端第 1 道旁。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <!-- 準備活動 -->
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合點名、檢查衣物</b>：照水道點名、問身體狀況。看每個人的衣服：是長袖長褲、沒有拉鍊和帽繩纏人的問題；沒帶的人穿泳衣做，當作對照。</p>
+      <p>2. <b>安全規則</b>：複誦長哨和報數。今天只在兩端 8 公尺內；衣服吸水後動作會變慢，覺得被拖住就站起來。（請一人說出「覺得被衣服拖住要做什麼」，說對才下水）</p>
+      <p>3. <b>暖身</b>：陸上肩繞環、腳踝繞環、原地小跳 2 分鐘（不做小腿和大腿的靜態伸展，留給發展二）。穿著衣服報數下水，扶池壁吐氣 5 次，在水裡走一走，感覺衣服貼在身上的重量。</p>
+    </td>
+    <td class="time">10 分<div class="tl">2／2<br>6</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>Gb-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【不先講答案】</b><p>暖身不伸展小腿肚、不示範扳腳趾，拉的方向留給發展二自己比。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動一 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/4c688626ec15.png" style="width:130mm"><div class="cap">三道兩端同時：游的人走水道右半邊游到 8 公尺夾子，站起來從左半邊走回；B 站在該端池畔</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>穿著衣服，怎麼划比較不累？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「穿著衣服掉進水裡要游回岸邊，手要<b>出水往前甩</b>，還是<b>在水裡往前推</b>，比較不累？」全班舉手猜，人數寫在圖板。每道後面一半的對沿池畔走到 25 公尺端下水。</p>
+      <p><span class="s">2. 引導探索</span><span class="hl">手出水往前甩（自由式）</span> vs. <span class="hl">手在水裡往前推（蛙式或狗爬式都可以）</span>，各游 1 趟 8 公尺，單號先出水、雙號先水裡推。前一位過 3 公尺，下一位才出發；到夾子就站起來，從另一半邊走回。A 都游完換 B。<b>只改手</b>：同樣從扶壁出發、游到同一個夾子。</p>
+      <p class="m">第 1 道：一手扶板，另一手比「出水往前甩」和「在水裡往前推」，其他不變。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 在池畔數 A 游到夾子的秒數；A 一站起來，B 就問「多累？0 到 10」。兩個數字都寫在 A 的卡上、簽座號。</p>
+      <p><span class="s">4. 整理發現</span>中場提問（扶水道繩站著）：</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>哪一種秒數少？哪一種比較不累？<span class="ans">→ 水裡推比較不累；秒數有人出水比較快，但累很多。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼手出水那一種特別累？<span class="ans">→ 衣服吸了水，手抬出水面要連濕衣服一起舉起來；手在水裡時，衣服被水托著。</span></li>
+        <li><span class="lv">〔評鑑〕</span>有人說出水比較快，所以掉進水裡要游自由式，你同意嗎？<span class="ans">→ 要看離岸多遠；快但很快就沒力，游不到岸邊反而危險。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>（直接講）在水裡<b>不要脫衣褲</b>（容易纏住手腳）；離岸近 → 手在水裡慢慢推回去；離岸遠或累了 → 仰漂保持呼吸、舉手呼救。<span class="lv">〔應用〕</span>全班穿著衣服仰漂 1 次，數到 20 秒：「比第 1 節好浮還是難浮？」<span class="ans">→ 剛下水時衣服裡有空氣，反而好浮一點；用第 1 節的耳朵泡水、手張開一樣浮得起來。</span>接著上岸脫外衣、擰乾放進收衣桶。</p>
+    </td>
+    <td class="time">17 分<div class="tl">2／7／3<br>3／2</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-1、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>同一道兩人一對，每道兩端各 2–3 對。A 游，B 在池畔數秒、問累的程度。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>第 1 道一手扶板比手 → 第 2、3 道不拿板比兩種游法 → 有餘力的人加一趟：前 4 公尺出水、後 4 公尺水裡推，說出哪一段比較累。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>著衣游 8 公尺 2 趟、著衣仰漂 1 次；幫夥伴數 2 趟。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>只在兩端 8 公尺內，夾子以後不游；脫衣服在岸上做，不在水裡脫。救生員盯 25 公尺端，老師盯出發端。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>出水甩手時有沒有吃水、頭抬太高；累了有沒有馬上站起來，不硬撐。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動二 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/9766ba3fb234.png" style="width:130mm"><div class="cap">先在池畔兩人一對坐著比；下水演練時三道都在出發端 10 公尺內，沿兩邊的水道繩各排 3 對，B 站在 A 肩膀旁一步</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動二<small>抽筋時往哪裡拉？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>在池畔兩人一對坐好。「抽筋就是肌肉自己縮緊、放不開。小腿肚抽筋時，腳趾要<b>往膝蓋扳</b>，還是<b>往下壓</b>，才能把它拉開？」全班舉手猜。</p>
+      <p><span class="s">2. 引導探索</span>A 坐著、腿伸直，兩種各做 5 秒：<span class="hl">用手把腳趾往膝蓋扳</span> vs. <span class="hl">腳趾往下壓（像踮腳尖）</span>。接著站起來扶牆比大腿前側：<span class="hl">抓腳踝把腳跟拉向屁股</span> vs. <span class="hl">膝蓋伸直往前抬</span>。做完 A、B 交換。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 用手指輕按 A 的小腿肚（大腿前側），比較兩種做法：哪一種肌肉變長、變軟，哪一種變短、鼓起來變硬。A 在自己卡上寫「小腿抽筋：腳趾往＿＿扳；大腿前側抽筋：腳跟往＿＿拉」。</p>
+      <p><span class="s">4. 整理發現</span></p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>哪一種讓小腿肚變長？<span class="ans">→ 腳趾往膝蓋扳。往下壓時小腿肚變短、鼓起來，跟抽筋時一樣。</span></li>
+        <li><span class="lv">〔分析〕</span>大腿前側抽筋要往哪裡拉？兩個答案有什麼共同點？<span class="ans">→ 腳跟拉向屁股。哪塊肌肉縮緊，就往讓它變長的方向拉。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>（處理順序是規則，直接講）<b>不慌 → 站得到底就扶牆站好，站不到就仰漂保持呼吸 → 舉手喊人 → 再往對的方向慢慢拉 10–20 秒、輕揉</b>。<b>演練</b>：報數下水，A 在 10 公尺內輕鬆打水或仰漂；B 隨時喊「小腿抽筋！」或「大腿抽筋！」，A 照順序做。B 在 A 的卡上勾三格：①先穩住再拉 ②有舉手喊人 ③方向對。每人 3 次，喊不同部位，做完交換。（開始前請一人說出處理順序，說對才下水）</p>
+    </td>
+    <td class="time">16 分<div class="tl">1／3／2<br>10</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、3c-Ⅴ-2、Gb-Ⅴ-1、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>兩人一對：池畔時 A 做、B 按肌肉；演練時 A 做、B 喊情境和勾卡。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>扶牆站著拉 → 打水中途停下、站起來拉 → 仰漂中屈膝抓腳趾往身體拉（第 2、3 道可以挑戰）。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>池畔比較 4 次；水中演練 3 次；幫夥伴勾卡 3 次。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>演練是假裝抽筋，<b>不要真的用力繃緊肌肉</b>（會真的抽筋）。如果真的抽筋，照同一個順序做，B 舉手喊老師和救生員。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>有沒有一邊踢水一邊抓腳（還沒穩住就拉）；舉手喊人有沒有做出來；扳的方向對不對。</p></div>
+    </td>
+  </tr>
+
+  <!-- 綜合活動 -->
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸</b>：扶池壁慢慢走、深呼吸 3 次。上岸後兩人一起舉手報數，到圖板前集合；濕衣服帶回家洗。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>穿著衣服掉進水裡，第一件事做什麼？<span class="ans">→ 不脫衣、不拚命游；先仰漂穩住呼吸、舉手呼救；離岸近才用手在水裡慢慢推回去。</span></li>
+        <li><span class="lv">〔應用〕</span>要怎麼做，比較不會抽筋？<span class="ans">→ 下水前暖身伸展、喝水，太累或太冷就上岸，不硬撐。</span></li>
+        <li><span class="lv">〔評鑑〕</span>結果和一開始猜的一樣的舉手。原本猜「出水甩」或「往下壓」的人，當時哪裡沒想到？<span class="ans">→ 沒想到衣服吸水那麼重；以為往下壓是在放鬆，其實是讓小腿肚縮得更短。</span></li>
+      </ul>
+      <p>3. <b>預告、收卡</b>：「下一節換你站在岸上：朋友在水裡出狀況，你要怎麼站，才不會被他拉下水？」各道檢查每張卡都有結果和簽名，放回收卡盒。</p>
+    </td>
+    <td class="time">7 分<div class="tl">2／4／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>先省著衣仰漂；兩次比較和中場提問一定要做；抽筋演練至少每人 2 次。</p></div>
+    </td>
+  </tr>
+</table>
+
+</section>
+<section class="lesson" id="l3">
+
+
+<div class="bar">教學活動設計｜第 3 節：岸上救援（怎麼站、怎麼拋）、仰漂檢核</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「朋友在水裡出狀況，你站在岸上，要怎麼站才不會被拉下水？救援繩要怎麼拋，才拋得準？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>比較兩種站姿和兩種拋法，用自己被拉動的情形和全班的命中次數，說出「重心壓低、側身才站得穩」「低手拋比較準」。（1d-Ⅴ-1、Gb-Ⅴ-1）</li>
+    <li>照「叫、叫、伸、拋」的順序演練岸上救援：大聲呼救、指定旁人打 119 並說出地點人數狀況，繩尾不套手腕、側身低手拋繩。（3c-Ⅴ-2、Gb-Ⅴ-1）</li>
+    <li>完成仰漂檢核，和第 1 節比較自己的進步。（3c-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-1）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、寶特瓶救援繩 4 條（課前做好：600 mL 寶特瓶裝約 1/4 水，綁 12 公尺繩）、浮水繩袋 1 組（老師示範）、呼拉圈 4 個（綁在離 25 公尺端 8 公尺的水道繩上）、浮條 8 條、浮板（第 1 道）、個人紀錄卡、紀錄板 3 塊、救生竿；學生自備毛巾。發展一在離池邊 2 公尺外的乾地；發展二用第 1–3 道。救生員全程在場。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <!-- 準備活動 -->
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合點名</b>：照水道點名、問身體狀況。</p>
+      <p>2. <b>安全規則</b>：今天有兩個區域。岸上的活動都在離池邊 2 公尺外的乾地；25 公尺端是拋擲區，有人在拋的時候，任何人不進入。不在水裡扮演溺水的人互相拉扯。（請一人說出「拋擲區什麼時候可以進去」，說對才開始）</p>
+      <p>3. <b>預告</b>：「上一節學會自己在水裡穩住；今天換你站在岸上，朋友出狀況時，你要怎麼救他、又不讓自己掉下去？」</p>
+      <p>4. <b>暖身</b>：陸上肩繞環、手臂前後擺、身體左右轉、腳踝繞環（不做弓箭步、不做拋的動作，留給發展活動比）。</p>
+    </td>
+    <td class="time">8 分<div class="tl">1／2<br>1／4</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>Gb-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>拉和拋都在岸上做；水裡的人只練仰漂和抓浮條，不互相拉扯。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動一 -->
+  <tr class="big">
+    <td class="flow">發展活動一<small>怎麼站才不會被拉下水？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「朋友在池邊抓住你伸出去的毛巾，你要怎麼站，才不會被他拉下水？」示範兩種站法，全班舉手猜哪一種站得穩。</p>
+      <p><span class="s">2. 引導探索</span>兩人一對，在乾地上把毛巾捲成一條。A 站著拉毛巾一端，B 坐在地上（像在水裡的人比岸上低）拉另一端，<b>慢慢加力 3 秒、不猛扯</b>。比 <span class="hl">雙腳併攏站直、往前伸手</span> vs. <span class="hl">側身、前後腳打開、重心壓低</span>，各 1 次，A、B 交換。B 兩次都用差不多的力。有時間的對加試「單膝跪地」或「趴在地上」。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 看 A 的腳有沒有被拉動、身體有沒有往前倒；A 覺得快站不住就說「停」，B 馬上放手。</p>
+      <p><span class="s">4. 整理發現</span></p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>哪一種站法比較容易被拉動？<span class="ans">→ 站直往前伸手，一拉就往前踏一步。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼側身、重心壓低比較穩？<span class="ans">→ 兩腳前後打開，底下撐的範圍變大；重心低，被往前拉也不容易倒。跪著、趴著更低，所以更穩。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>（規則，直接講）<b>救溺五步「叫、叫、伸、拋、划」</b>：大聲呼救 → 打 119（海邊打 118）→ 伸長的東西 → 拋會浮的東西 → 划船；<b>不會救生的人不下水救人</b>。通報要說<b>地點、幾個人、現在的狀況</b>，而且要指定人：「穿藍衣服的你，打 119！」<b>演練</b>：B 演路人，A 從大喊「救命！有人落水！」做到指定 B 打 119、說出三件事，再側身壓低重心伸出毛巾。A、B 交換。</p>
+    </td>
+    <td class="time">15 分<div class="tl">1／5／2<br>7</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-1、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>兩人一對：A 站著當救人的人，B 坐著當水裡的人，也是觀察員。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>兩種站法比較 → 加試單膝跪地或趴在地上 → 通報演練時一邊說話、一邊維持低重心。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>拉力比較 2–4 次、通報演練 1 次；當水裡的人、當路人各 1 輪。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>在離池邊 2 公尺外的乾地；B 坐著拉、慢慢加力，A 喊「停」就放手。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>B 有沒有猛扯；通報有沒有說到地點、人數、狀況，有沒有指定人。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動二 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/c8c208310ff5.png" style="width:130mm"><div class="cap">25 公尺端池畔 4 個拋擲站（目標呼拉圈在 8 公尺處）；出發端 10 公尺內仰漂檢核；中間空出來</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動二<small>救援繩怎麼拋才準？＋仰漂檢核</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「救援繩要從下面往前送（低手），還是從肩膀上面丟出去（高手），比較拋得到人？」全班舉手猜。說明分區：<b>單號對先拋、雙號對先做仰漂檢核</b>，8 分鐘後交換。拋的規則：<b>繩尾踩在腳下，或握在不拋的手裡，不套在手腕上</b>；拋之前喊「繩子來了！」；收繩時雙手交替拉回，鬆鬆地堆在腳邊。（請一人說出繩尾怎麼處理，說對才開始）</p>
+      <p><span class="s">2. 引導探索</span><b>拋擲站</b>（每站 2 對）：每人 <span class="hl">低手拋</span> 2 次、<span class="hl">高手拋</span> 2 次，單號先低手、雙號先高手。<b>只改拋法</b>：同一條繩、站同一個位置、目標都是同一個呼拉圈。<br><b>仰漂檢核區</b>：先試躺 1 次，再檢核 2 次，取最好的一次。做完的人練「被救」：B 在牆邊伸出浮條，A 仰漂抓住、抱在胸前，B 把 A 拉回牆邊。</p>
+      <p><span class="s">3. 觀察紀錄</span>拋擲站：夥伴看「繩子有沒有搭在圈上，或瓶子落在圈裡」，在拋的人卡上記「低手 ＿／2、高手 ＿／2」，並勾「繩尾沒套手腕」「有側身壓低」。仰漂區：B 數秒，把達到哪一格寫在 A 的卡上、簽座號。</p>
+      <p><span class="s">4. 整理發現</span>兩輪結束，各站報命中次數，老師加總寫在圖板。</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>全班低手中幾次？高手中幾次？<span class="ans">→ 低手中比較多。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼低手比較準？<span class="ans">→ 低手像盪鞦韆往前送，手往哪裡擺瓶子就往哪裡飛；高手要抓放手的時間，早放飛太高、晚放砸到前面。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>拋的要領：<b>繩尾踩住 → 側身壓低 → 喊「繩子來了」→ 低手往對方後面一點拋，讓繩子橫在他身上 → 雙手交替拉回，拉的時候重心往後</b>。老師用學校的浮水繩袋示範 1 次：做法一樣，只是繩子收在袋子裡。</p>
+    </td>
+    <td class="time">20 分<div class="tl">2／8／8<br>2</div></td>
+    <td class="note">
+      <b class="k">【技能：仰漂檢核 6 分】（2 次取最好；有下水嘗試 2 分）</b>
+      <table class="rub">
+        <tr><td>4 格</td><td>不拿板 60 秒，不撥水（6 分）</td></tr>
+        <tr><td>3 格</td><td>不拿板 40 秒，可以在腰旁微微撥水（5 分）</td></tr>
+        <tr><td>2 格</td><td>不拿板 20 秒（4 分）</td></tr>
+        <tr><td>1 格</td><td>抱板 20 秒（3 分）</td></tr>
+      </table>
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、3c-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-1、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>拋擲站 4 人：1 人拋、1 人看命中和檢核、2 人等著輪下一個並幫忙收繩。仰漂區兩人一對。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>拋 4 次、檢核別人 4 次；仰漂試躺 1 次、檢核 2 次、練被救 1–2 次。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>老師站在拋擲站，救生員盯仰漂區。繩子收完、老師說可以，才進拋擲區拿呼拉圈。有 6–8 條救援繩時，每站放 2 條，輪得更快。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>繩尾有沒有套在手腕；拋之前有沒有喊；仰漂時耳朵有沒有泡水、手有沒有張開（第 1 節的答案）。</p></div>
+    </td>
+  </tr>
+
+  <!-- 綜合活動 -->
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>收器材、上岸</b>：救援繩鬆鬆繞好、呼拉圈收回。水裡的人上岸，兩人一起舉手報數，到圖板前集合。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>救溺五步是哪五步？哪幾步在岸上就做得到？<span class="ans">→ 叫、叫、伸、拋、划；前四步都在岸上。</span></li>
+        <li><span class="lv">〔應用〕</span>在溪邊看到朋友落水，身邊沒有救援繩，可以伸什麼、拋什麼？<span class="ans">→ 伸樹枝、衣服、毛巾；拋寶特瓶、冰桶、球、背包這類會浮的東西。</span></li>
+        <li><span class="lv">〔評鑑〕</span>有人說「游泳很厲害就可以下水救人」，你同意嗎？<span class="ans">→ 不同意；溺水的人會死命抓住你，兩個人一起沉。沒受過救生訓練就留在岸上救。</span></li>
+      </ul>
+      <p>3. <b>預告、收卡</b>：「下一節回到游泳：游的時候要換氣，往前抬頭還是往側邊轉，比較不會打斷前進？」各道檢查每張卡都有結果和簽名，放回收卡盒。</p>
+    </td>
+    <td class="time">7 分<div class="tl">2／4／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>先省「單膝跪地、趴下」的加試和練被救；兩種站法、兩種拋法的比較，還有仰漂檢核一定要做。</p></div>
+    </td>
+  </tr>
+</table>
+
+</section>
+<section class="lesson" id="l4">
+
+<div class="bar">教學活動設計｜第 4 節：流線型與打水（直接教）、換氣方式（抬頭或側轉）</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「游的時候要換氣，往前抬頭還是跟著身體往側邊轉，比較不會打斷前進？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>照老師的示範做出流線型蹬牆滑行，滑到變慢再接大腿帶動的小幅快踢。（3c-Ⅴ-2、Gb-Ⅴ-2）</li>
+    <li>比較往前抬頭和往側邊轉兩種換氣的 10 公尺來回秒數，說出「吸氣時身體往側邊轉，嘴巴自然靠近水面；往前抬頭腳會沉，擋到的水多」。（1d-Ⅴ-1、Gb-Ⅴ-2）</li>
+    <li>照自己的程度選條件，用側轉換氣游完不站起來；當 B 時數秒、看腳，寫在 A 的卡上並簽名。（3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、2c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、浮板（第 1、2 道出發端）、曬衣夾（10、15 公尺）、個人紀錄卡、收卡盒、紀錄板 3 塊、救生竿。第 1–3 道照自己的程度選（每道約 5–6 對）；發展一三道都在 10 公尺內來回，發展二第 2、3 道單向游到對面、上岸沿池畔走回。救生員全程在場。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合、安全複誦</b>：照水道點名，複誦長哨和報數（附錄六 §1）。</p>
+      <p>2. <b>預告</b>：「前三節學會在水裡穩住、在岸上救人；今天開始練游 50 公尺。游的時候要換氣，嘴巴怎麼露出水面，最不會打斷前進？」</p>
+      <p>3. <b>陸上暖身</b>：肩繞環、身體左右轉各 10 次（不先模擬抬頭或側轉換氣）。</p>
+      <p>4. <b>入水，直接教基本功</b>（不是本節要探究的，老師示範、學生照做）：</p>
+      <p>① <b>趴著也是翹翹板</b>：「第 1 節躺著時，頭往後躺腳就浮；趴著時頭壓低看池底，腳一樣會浮。」扶池壁趴著試 1 次。<br>② <b>流線型</b>：雙手重疊夾緊耳朵、雙腳併攏，蹬牆滑行 2 次，滑到停自己收膝站起來（附錄六 §10）。<br>③ <b>打水</b>：從大腿帶動、膝蓋微彎、腳踝放鬆、小小快快地踢。扶池壁打水 20 秒，再蹬牆滑到變慢接打水 10 公尺，2 次。</p>
+    </td>
+    <td class="time">12 分<div class="tl">2／1／2<br>7</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>3c-Ⅴ-2、Gb-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【為什麼直接教】</b><p>流線型和打水看示範就做得出來；技術課只有 5 節，探究留給學生自己比不出答案、又最常卡住的換氣。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>滑行時手有沒有夾耳、頭有沒有抬；打水是不是彎膝用小腿踩。</p></div>
+    </td>
+  </tr>
+
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/ed0e751c74b7.png" style="width:130mm"><div class="cap">發展一：三道都在 0–10 公尺內，去程（0→10 公尺）做一種，回程（10→0 公尺）做另一種；B 站在 10 公尺夾子旁</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>怎麼換氣最不會打斷前進？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>每個 A 不蹬牆游 10 公尺，換氣 1–2 次，怎麼換都可以。老師從大家的換法挑出兩種（下圖），全班舉手猜哪一種快，人數寫在圖板，兩邊各請一人說理由。</p>
+      <img class="fig" src="../img/ffb8a7e3b0ef.png" style="width:95mm">
+      <p><span class="s">2. 引導探索</span>比 <span class="hl">往前抬頭</span> vs. <span class="hl">往側邊轉</span>。A 從水中站著出發、不蹬牆，游到 10 公尺夾子站起來，休息 10 秒再游回池壁。單號去程抬頭、雙號去程側轉，回程換另一種。<b>只改換氣方式</b>：都不蹬牆、都游 10 公尺、都換 2 次氣、拿不拿板都一樣。（請一人說出「去程一種、回程一種、都換 2 次氣」，說對才開始）</p>
+      <p class="m">第 1 道單手扶板。拿板比不出差別的，和第 2 道的一對組成 4 人小組：不拿板的兩人下水比，第 1 道的兩人在池畔數秒、看腳（附錄六 §3）。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 從 A 的腳離開池底開始數，去程數到頭過夾子、回程數到手摸池壁（附錄六 §5）；看換氣那一下腳有沒有沉。秒數和「腳沉了沒、有沒有站起來」寫在 A 的卡上、簽座號。排隊的對扶池壁看：哪一種頭抬得高、腳比較沉。</p>
+      <p><span class="s">4. 整理發現</span>八成的對寫完卡就吹哨，扶水道繩站好：</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>哪一種 10 公尺比較快？哪一種腳比較不會沉？<span class="ans">→ 往側邊轉比較快，腳也比較不沉。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼往前抬頭，腳會沉、甚至要站起來？<span class="ans">→ 跟第 1 節的翹翹板一樣，頭抬高腳就往下掉，整個人斜斜的擋到水。</span></li>
+        <li><span class="lv">〔評鑑〕</span>問第 1 道：「同意『身體往側邊轉，嘴巴自然靠近水面』嗎？只轉脖子、身體不轉會怎樣？」<span class="ans">→ 同意；只轉脖子很酸，嘴巴還泡在水裡，容易吃水。</span></li>
+        <li><span class="lv">〔創造〕</span>要教剛學會打水的朋友換氣，你會先教哪一步？為什麼？<span class="ans">→ 先練在水裡用鼻子吐完氣，不然轉出來來不及吸（要講得出理由）。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>換氣順序：<b>在水裡用鼻子慢慢吐氣 → 要吸氣時身體和頭一起往側邊轉，一隻眼睛留在水裡 → 吸完轉回來，腳一直踢</b>。側轉反而比較慢的人，一起找原因（多半是沒先吐完氣、轉出來太久）。</p>
+    </td>
+    <td class="time">15 分<div class="tl">3／8<br>3／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、3d-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>兩人一對：A 游，B 數秒、看腳，做完交換。每道一次兩對下水，各用半條水道（附錄六 §7）。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>4 人小組在池畔數秒、看腳 → 第 1 道單手扶板 10 公尺來回 → 第 2、3 道不拿板 10 公尺來回、換 2 次氣。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>試游 1 次、10 公尺來回 1 次、幫夥伴數 2 趟；4 人小組的第 1 道同學數 2–4 趟。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>嗆水的人扶水道繩休息，下一趟只換 1 次氣；不在水道裡逆向穿過別人。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>在水裡有沒有先吐完氣；換氣時是不是兩隻眼睛都出水；換氣那一下腳有沒有停。</p></div>
+    </td>
+  </tr>
+
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/55e7200e423f.png" style="width:130mm"><div class="cap">發展二：第 1 道 10–15 公尺來回；第 2、3 道單向游到對面，前一位過 10 公尺夾子下一位才出發，上岸沿池畔走回</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動二<small>用側轉換氣游完不站起來</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「用剛才比出來的換氣，你能游多遠不站起來？划幾下換一次氣最不喘？」請一位同學說出發展一的要領。每個人跟夥伴說自己選哪個條件（右欄）。</p>
+      <p><span class="s">2. 引導探索</span>全班先扶池壁練單手側轉換氣，左右各 3 次。再回自己的水道輪流游：第 1 道扶板，去程、回程各練一邊吸氣；第 2、3 道不拿板，自己試划 2 下或 3 下換一次氣。同一個條件連續做穩 2 次，跟 B 說一聲就往上一格（附錄六 §9）。</p>
+      <p><span class="s">3. 觀察紀錄</span>每趟 B 說一句「一隻眼睛有沒有留在水裡、腳有沒有停」。坐池邊等的人看前一位：換氣那一下腳有沒有停下來。</p>
+      <p><span class="s">4. 整理發現</span>巡視時問：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>問第 1 道：轉頭吸氣那一下，腳還要繼續踢嗎？<span class="ans">→ 要一直踢，一停腳就沉。</span></li>
+        <li><span class="lv">〔創造〕</span>問第 2、3 道：哪一邊比較不順？划 2 下和 3 下換，哪一種比較不喘？下一趟怎麼練？<span class="ans">→ 先扶池壁多練不順的那一邊；改划 2 下換一次，氣比較夠。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>回出發端，B 把做到的條件和「划幾下換一次氣」寫在 A 的卡上、簽座號，再在自己卡上寫「我幫幾號記」。</p>
+    </td>
+    <td class="time">16 分<div class="tl">2／3<br>9／2</div></td>
+    <td class="note">
+      <b class="k">【達標】（寫在卡上，不計分）</b>
+      <table class="rub">
+        <tr><td>第 1 道</td><td>扶板 10–15 公尺換氣 2–3 次，不站起來</td></tr>
+        <tr><td>第 2、3 道</td><td>不拿板，固定划 2 或 3 下換一次氣，25 公尺不站起來</td></tr>
+      </table>
+      <div class="nb"><b class="k">【呼應指標】</b><p>3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>扶板換氣 10 公尺 → 單手扶板側轉 15 公尺 → 不拿板划 2 下換 15–25 公尺 → 划 3 下、左右輪流換 25 公尺。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>扶池壁換氣 6 次、游 4–5 趟（10–25 公尺）。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>先確認第 1 道換完氣能接著踢、不慌張，再看第 2、3 道；單手扶板的人，扶板的手有沒有往下壓。</p></div>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸</b>：扶池壁伸展肩頸，上岸後兩人一起舉手報數，到圖板前集合。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>最不會打斷前進的換氣怎麼做？<span class="ans">→ 在水裡先吐完氣，吸氣時頭跟著身體往側邊轉，一隻眼睛留在水裡，腳繼續踢。</span></li>
+        <li><span class="lv">〔分析〕</span>兩個人都換得很順、都游完 25 公尺，一個划手次數比較少，代表什麼？<span class="ans">→ 他每划一下前進得比較遠，比較省力。</span></li>
+        <li><span class="lv">〔評鑑〕</span>結果和一開始猜的一樣的舉手。原本猜抬頭比較快的人，當時哪裡沒想到？<span class="ans">→ 以為抬頭最快吸到氣，結果腳沉下去擋到水。</span></li>
+      </ul>
+      <p>3. <b>預告、收卡</b>：「剛才說划手次數少，代表每划一下前進得比較遠。下一節比划手：手在水裡推多長，對速度和累不累有什麼差別？」各道檢查卡上都有結果和簽名，放回收卡盒。</p>
+    </td>
+    <td class="time">7 分<div class="tl">2／4／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>暖身的打水縮成 1 次；發展二的練習縮 3 分鐘。兩種換氣的秒數和中場提問一定要做完、寫進卡。</p></div>
+    </td>
+  </tr>
+</table>
+</section>
+<section class="lesson" id="l5">
+
+<div class="bar">教學活動設計｜第 5 節：划手長短（推到大腿）、秒數與划手次數</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「捷式划手時，手只划到胸口就抽出來，還是一路推到大腿旁，對速度和累不累有什麼差別？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>比較划到胸口和推到大腿兩種划法的秒數、划手次數和累的程度，說出「推到大腿旁才出水，每一下推到的水多，划手次數少、比較不喘」。（1d-Ⅴ-1、Gb-Ⅴ-2）</li>
+    <li>照自己的程度選條件，手推到大腿旁才出水，連續兩趟的划手次數和秒數差不多。（3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2）</li>
+    <li>當 B 時數秒、數划手、問累的程度，寫在 A 的卡上並簽名，用數字給回饋。（2c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、浮板（第 1、2 道出發端）、曬衣夾（10、15 公尺）、個人紀錄卡、收卡盒、紀錄板 3 塊、救生竿。發展一和第 4 節一樣在 10 公尺內來回；發展二第 2、3 道單向游 25 公尺，B 站在 25 公尺端數。救生員全程在場。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合、安全複誦</b>：照水道點名，複誦長哨和報數（附錄六 §1）。</p>
+      <p>2. <b>預告</b>：「上一節說，換氣一樣順的人，划手次數少，代表每一下前進得比較遠。今天比划手：手在水裡推多長，對速度和累不累有什麼差別？」</p>
+      <p>3. <b>陸上暖身、約好怎麼量</b>：肩繞環、手臂伸展（不先模擬划到哪裡）。約好兩個手勢：累的程度比 1–5 根手指（1＝很輕鬆、5＝快游不動）；B 手舉高＝預備、放下＝出發。</p>
+      <p>4. <b>入水</b>：報數下水，扶池壁吐氣 5 次、蹬牆滑行接打水 1 次，再扶池壁輕鬆側轉換氣 25 秒（複習第 4 節）。</p>
+    </td>
+    <td class="time">10 分<div class="tl">2／1<br>4／3</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1</p></div>
+      <div class="nb"><b class="k">【先約好怎麼量】</b><p>累的程度和出發手勢先講好，大家量的方法一樣，比出來才公平。</p></div>
+    </td>
+  </tr>
+
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/0218c01abf2a.png" style="width:130mm"><div class="cap">發展一：和第 4 節一樣在 0–10 公尺內來回，去程一種、回程一種，回到出發端寫卡</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>哪一種划法又快又不累？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>每個 A 不蹬牆游 10 公尺，注意自己的手從哪裡出水。老師從大家的划法挑出兩種（下圖），全班舉手猜哪一種「划手次數少，又不會比較慢」，人數寫在圖板，兩邊各請一人說理由。</p>
+      <img class="fig" src="../img/2647150d9a3d.png" style="width:95mm">
+      <p><span class="s">2. 引導探索</span>比 <span class="hl">划到胸口就抽手</span> vs. <span class="hl">一路推到大腿旁才出水</span>。10 公尺來回：單號去程划到胸口、雙號去程推到大腿，回程換另一種。<b>只改手推多長</b>：都不蹬牆、都游 10 公尺、都換 2 次氣、拿不拿板都一樣。（請一人說出「每隻手入水算 1 下」，說對才開始）</p>
+      <p class="m">第 1 道單手扶板，另一手划。要兩手輪流划才比得出差別的，和第 2 道的一對組成 4 人小組（附錄六 §3）。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 站在 10 公尺夾子旁數秒和划手次數；A 回到出發端用手指報累的程度。B 把「秒數／划手次數／累」寫在 A 的卡上、簽座號。推到大腿那一趟就算比較慢，也照實寫。排隊的對看：手從哪裡出水、手伸到前面有沒有停住。</p>
+      <p><span class="s">4. 整理發現</span>八成的對寫完卡就吹哨：</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>兩種划法的秒數、划手次數、累各差多少？<span class="ans">→ 推到大腿少划好幾下，累少 1–2 級，秒數差不多或更快。</span></li>
+        <li><span class="lv">〔分析〕</span>划到胸口手動得很快，為什麼划手多、又喘，秒數卻沒有比較快？<span class="ans">→ 水還沒推完就抽手，每一下前進得很短。</span></li>
+        <li><span class="lv">〔評鑑〕</span>有人推到大腿反而變慢嗎？可能卡在哪一步？你們那組同意他說的原因嗎？<span class="ans">→ 手伸到前面停太久、腳也停了，身體慢下來。</span></li>
+        <li><span class="lv">〔創造〕</span>第 8 節游 50 公尺，前半和後半你打算怎麼划？<span class="ans">→ 全程推到大腿、手在前面不停（要拿今天的數字說理由）。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>在圖板寫「<b>游的速度 ＝ 每一下前進多遠 × 一秒划幾下</b>」。要領：<b>手往前伸遠、不停，一路推到大腿旁才出水，接著划另一手</b>。</p>
+    </td>
+    <td class="time">15 分<div class="tl">3／8<br>3／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、3d-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>兩人一對：A 游，B 數秒和划手，做完交換。每道一次兩對下水，各用半條水道。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>4 人小組在池畔數秒、數划手 → 第 1 道單手扶板 10 公尺來回 → 第 2、3 道不拿板 10 公尺來回。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>試游 1 次、10 公尺來回 1 次、幫夥伴數 2 趟。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>累的程度 4 以上，多休息 10 秒再游回。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>手有沒有推到大腿旁才出水；B 的回饋有沒有數字，例如「推到大腿少 4 下、累少 2 級」。</p></div>
+    </td>
+  </tr>
+
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/9b9d18409ab2.png" style="width:130mm"><div class="cap">發展二：第 1 道 10–15 公尺換手來回；第 2、3 道單向游 25 公尺，B 在 25 公尺端數，A 留下當下一位的 B，原本的 B 沿池畔走回</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動二<small>推到大腿，連續兩趟游得一樣穩</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「推到大腿比較省力，可是累了手會不會越推越短？怎麼讓連續兩趟的划手次數差不多？」每個人跟夥伴說自己選哪個條件（右欄）。</p>
+      <p><span class="s">2. 引導探索</span>第 1 道單手扶板，去程右手划、回程左手划，配側轉換氣。第 2、3 道不拿板游 25 公尺，前一位過 10 公尺夾子下一位才出發；25 公尺端的 B 手放下才出發，開始數。A 游到對面留下當下一位的 B，原本的 B 沿池畔外側走回，把數字寫在 A 的卡上（卡夾在出發端紀錄板）。同一個條件做穩 2 次就往上一格。</p>
+      <p><span class="s">3. 觀察紀錄</span>每趟 B 報秒數和划手次數。坐出發端等的人看前一位：游到後半，手是不是越推越短。</p>
+      <p><span class="s">4. 整理發現</span>巡視時問：</p>
+      <ul class="q">
+        <li><span class="lv">〔分析〕</span>第 1 趟和最後一趟（或左右手）的划手次數一樣嗎？累的時候手最容易在哪一段偷懶？<span class="ans">→ 累了會在胸口或肚子旁就抽手，划手次數變多。</span></li>
+        <li><span class="lv">〔創造〕</span>第 8 節後半一定會累，你要用什麼口訣讓划手次數不要暴增？<span class="ans">→ 每次吸完氣，提醒自己手摸一下大腿再出水。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>有人為了少划幾下，故意把手停在前面不動：提醒「划完接另一手，靠打水維持速度」。全部回出發端，最後一趟的 B 寫完卡、簽座號，每人在自己卡上寫「我幫幾號記」。</p>
+    </td>
+    <td class="time">18 分<div class="tl">2／2<br>12／2</div></td>
+    <td class="note">
+      <b class="k">【達標】（寫在卡上，不計分）</b>
+      <table class="rub">
+        <tr><td>第 1 道</td><td>單手扶板 10–15 公尺不站，划手次數比划到胸口少</td></tr>
+        <tr><td>第 2、3 道</td><td>不拿板 25 公尺不站；連續 2 趟划手次數差 2 下以內，秒數沒變慢</td></tr>
+      </table>
+      <div class="nb"><b class="k">【呼應指標】</b><p>3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>單手扶板 10 公尺 → 單手扶板 15 公尺、左右換手 → 不拿板 25 公尺、2 趟划手次數差不多 → 25 公尺少划 1–2 下、秒數不變慢。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>第 1 道 2–3 次來回；第 2、3 道 4–5 趟 25 公尺。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>先確認第 1 道換手後穩住、不站起來，再看第 2、3 道。</p></div>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸</b>：上岸後兩人一起舉手報數，坐池邊伸展肩膀和手臂後側，到圖板前集合。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>又快又省力的划法要怎麼划？<span class="ans">→ 手往前伸遠、不停，一路推到大腿旁才出水。</span></li>
+        <li><span class="lv">〔分析〕</span>看圖板的式子：划到胸口划得很快，為什麼沒有比較快？<span class="ans">→ 一秒划的下數多了，可是每一下前進得很短，乘起來沒有比較快，還更累。</span></li>
+        <li><span class="lv">〔評鑑〕</span>結果和一開始猜的一樣的舉手。原本猜划到胸口比較快的人，哪裡沒想到？<span class="ans">→ 以為手越快越好，沒想到水沒推完，等於在攪水。</span></li>
+      </ul>
+      <p>3. <b>預告、收卡</b>：「第 8 節游 50 公尺，中間要摸牆轉身。下一節先自己試轉，再設計怎麼比才公平。下一節有兩項計分：轉身檢核和技術原理說明單，說明單要用到你卡上的數字。」</p>
+    </td>
+    <td class="time">7 分<div class="tl">2／4／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>發展二的練習縮 3 分鐘；兩種划法的數字和中場提問一定要做完、寫進卡。</p></div>
+    </td>
+  </tr>
+</table>
+</section>
+<section class="lesson" id="l6">
+
+<div class="bar">教學活動設計｜第 6 節：開放式轉身（不碰底、收膝）、公平比較的方法</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「游到牆邊要折返，怎麼轉身最快？只差 1、2 秒的時候，要怎麼比才公平？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>和全班一起設計公平的比法，並排比「站起來轉」和「收膝不碰底」，說出收膝為什麼快，寫進說明單。（1d-Ⅴ-1、Gb-Ⅴ-2）</li>
+    <li>照自己的程度選起點，腳不碰池底收膝轉身，夾耳蹬出。（3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2）</li>
+    <li>當裁判、觀察員和 B 時照實判定，寫在夥伴卡上並簽名。（2c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、浮板、曬衣夾（3、5、10、20 公尺）、個人紀錄卡、紀錄板 3 塊、技術原理說明單 32 份、救生竿。全班游捷式；所有轉身都在池壁 3–10 公尺內，做完沿原來那一側走回；第 2、3 道兩端同時做，終點相隔 15 公尺。救生員全程在場。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <!-- 準備活動 -->
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合、安全複誦</b>：照水道點名，複誦長哨和報數（附錄六 §1）。說明今天都在池壁 3–10 公尺內來回，轉身不越過水道中間；今天的轉身檢核和說明單會計分。</p>
+      <p>2. <b>預告問題</b>：「第 8 節游 50 公尺要折返，怎麼轉身最快？只差 1、2 秒，要怎麼比才公平？」</p>
+      <p>3. <b>陸上暖身＋一起設計比法</b>：腳踝、膝、肩繞環，蹲下站起 10 次（不做抱膝跳轉，不暗示答案）。問：「數秒會數不準，怎麼比？」引導出「兩人並排同時出發，比完交換做法再比一次」，請一人複述。</p>
+      <p>4. <b>入水</b>：報數下水，扶池壁吐氣 5 次、站起來 2 次。</p>
+    </td>
+    <td class="time">9 分<div class="tl">2／1<br>4／2</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動一 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/1f8a193a1f5a.png" style="width:150mm"><div class="cap">活動一：第 1 道池壁旁並排出發；第 2、3 道兩端同時做，從 5 公尺夾子游向池壁再蹬回</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>哪一種轉身比較快？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>每個 A 從 3 公尺游向池壁，自己隨便轉 1 次。老師從大家的轉法挑出兩種（下圖），全班舉手猜哪一種快，人數寫在圖板。</p>
+      <img class="fig" src="../img/bcadab6a113e.png" style="width:92mm">
+      <p><span class="s">2. 引導探索</span>兩對一組並排比：<span class="hl">做法一：站起來轉</span> vs. <span class="hl">做法二：收膝不碰底</span>。兩個 A 各用一種同時出發，第二場交換做法；比完 A、B 交換。<b>只改轉身方法</b>：同一個夾子出發、單手摸牆、蹬回同一個夾子。</p>
+      <p class="m">第 1 道：池壁旁出發，比誰先過 3 公尺夾子。第 2、3 道：兩端同時做，從 5 公尺夾子游向池壁，轉身蹬回。</p>
+      <p><span class="s">3. 觀察紀錄</span>起點裁判（B）喊「預備、走」，看有沒有同時出發；終點觀察員（B）看誰的頭先過夾子，記「<b>收膝那場先到還是後到</b>」（不是誰贏），寫在兩個 A 的卡上並簽座號。排隊的對扶池壁看：摸牆後腳有沒有碰底、誰先轉完。（開始前請一人說出裁判和觀察員各看什麼，說對才下水）</p>
+      <p><span class="s">4. 整理發現</span>中場提問（八成的組比完才吹哨）：</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>收膝那場先到的舉手。同一個人贏兩場代表什麼？<span class="ans">→ 他本來就快；要看換成站起來轉後，贏得有沒有變少。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼腳不碰底、膝蓋收到胸口比較快？<span class="ans">→ 站起來速度就停掉、要重新蹬；縮成一團轉得快、擋的水少，轉完腳剛好踩在牆上。</span></li>
+        <li><span class="lv">〔評鑑〕</span>我們的比法剛才哪裡還會不準？<span class="ans">→ 兩人沒同時走；轉完沒直直蹬回，距離變長。</span></li>
+        <li><span class="lv">〔創造〕</span>摸牆、吸氣、收膝、踩牆、夾耳蹬出、滑一下再打水，怎麼排最順？哪一步最容易卡住？</li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>站起來＝速度歸零；收膝縮小、腳直接踩牆。順序（後兩步就是第 4 節暖身學的流線型）：<b>摸牆前吸好氣 → 摸到馬上收膝 → 腳踩牆 → 夾耳蹬出 → 滑到變慢再打水</b>。收膝那場反而慢的，一起找是哪個動作還沒做好。</p>
+    </td>
+    <td class="time">13 分<div class="tl">2／8／3</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-1、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>兩對一組：2 個 A 並排，1 個 B 當起點裁判、1 個 B 當終點觀察員（附錄六 §6）。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>扶池壁練收膝踩牆 → 池壁 3 公尺內並排比 → 游 5–10 公尺摸牆轉身。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>試轉 1 次、並排比 2 場、當裁判或觀察員 2 場；第 1 道可比到 4 場。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>各在自己的半條水道；過終點夾子就站起來，沿原側走回；終點夾子旁只站 1 人。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>摸牆後膝蓋是否馬上收到胸口；腳踩牆在水面下；蹬出時手夾耳。</p></div>
+    </td>
+  </tr>
+
+  <!-- 發展活動二 -->
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/66983ff43a75.png" style="width:150mm"><div class="cap">活動二：第 1 道牆邊起步；第 2 道兩端游 5 公尺摸牆；第 3 道游 10 公尺摸牆、轉身接滑行打水</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動二<small>轉身技術檢核</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「摸牆後先轉身體，還是先收膝，比較不會碰到池底？」老師說明右欄標準和 B 要看的兩件事：腳有沒有碰底、有沒有過 3 公尺夾子。</p>
+      <p><span class="s">2. 引導探索</span>自己選起點，跟夥伴說好再出發：<span class="hl">牆邊起步</span>、<span class="hl">游 5 公尺摸牆</span>、<span class="hl">游 10 公尺摸牆</span>。每人做 2 次，取最好的一次。老師分兩段看：先看第 1 道（第 2、3 道自己練，不計分），再看第 2、3 道（第 1 道改練夾耳蹬出接打水）。一次一人，前一人貼水道繩退開，下一人才出發。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 在 A 的卡上寫「起點、有沒有碰底、有沒有滑過 3 公尺」並簽名。等的人看前一位：先收膝還是先轉身體。老師看到的和 B 寫的不一樣，當場跟 B 說。</p>
+      <p><span class="s">4. 整理發現</span>巡視時問上面的問題。<span class="ans">→ 先收膝，腳縮到胸前就踩得到牆；先轉身體，腳會往下掉，踩到池底。</span></p>
+      <p><span class="s">5. 教師整理與補充</span><span class="lv">〔評鑑〕</span>「第 8 節轉身時已經很喘，蹬出後要滑久一點，還是早點起來換氣？」<span class="ans">→ 先夾耳滑一下，快沒氣再打水，接側轉換氣。</span>收尾：B 確認卡上結果和簽名，A 在自己卡上寫「我幫幾號記」。</p>
+    </td>
+    <td class="time">15 分<div class="tl">2／3<br>8／2</div></td>
+    <td class="note">
+      <b class="k">【技能 8 分】（2 次取最好；老師課後照卡填）</b>
+      <table class="rub">
+        <tr><td>8</td><td>游 5 公尺以上摸牆，不碰底收膝轉身，滑行接打水</td></tr>
+        <tr><td>7</td><td>牆邊起步（可扶牆），不碰底收膝，夾耳滑過 3 公尺</td></tr>
+        <tr><td>5</td><td>有收膝，但腳碰底，或蹬出時手散開、抬頭</td></tr>
+        <tr><td>3</td><td>摸牆後站起來，走著轉</td></tr>
+      </table>
+      <div class="nb"><b class="k">【呼應指標】</b><p>3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>轉身 3–4 次（含檢核 2 次）、幫夥伴看 2 次。同一格連續做到 2 次，可以往下一個起點。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>老師不低頭寫字，先確認第 1 道站穩再看第 2、3 道；牆邊不同時擠兩人。</p></div>
+    </td>
+  </tr>
+
+  <!-- 綜合活動 -->
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸、拿卡</b>：上岸後兩人一起舉手報數，伸展大腿、小腿；擦乾手拿卡，到乾的岸邊領說明單和鉛筆。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>今天收膝不碰底快在哪裡？<span class="ans">→ 站起來速度就停掉；收膝縮成一團轉得快，轉完腳剛好踩在牆上。</span></li>
+        <li><span class="lv">〔評鑑〕</span>一開始猜站起來轉比較快的人，當時哪裡沒想到？<span class="ans">→ 以為站起來比較穩，沒想到速度停掉、要重新蹬。</span></li>
+      </ul>
+      <p>3. <b>寫技術原理說明單 5 題</b>：看自己的卡寫。給分原則印在說明單上，老師念一次。</p>
+      <p>4. <b>預告、收卡</b>：「下一節把 50 公尺連起來游，比兩種配速：前半全力衝，還是全程平均，哪一種總秒數最少、又游得完？」</p>
+    </td>
+    <td class="time">13 分<div class="tl">3／2<br>7／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【認知 25 分】</b><p>技術原理說明單 5 題（附錄三，1d-Ⅴ-1）。</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>活動一超時，活動二省掉第 2、3 道的自己練；說明單一定留足 7 分鐘。</p></div>
+    </td>
+  </tr>
+</table>
+
+</section>
+<section class="lesson" id="l7">
+
+<div class="bar">教學活動設計｜第 7 節：50 公尺配速、前後半秒數、預估秒數</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「游 50 公尺（第 1 道游 25 公尺），前半全力衝，還是全程平均用 7–8 分力，哪一種總秒數最少、又不會中途停下來？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>比較「前半全力衝」和「全程平均」的前半、後半、總秒數，說出「前半衝太快，太早累，後半慢掉的秒數比前半賺到的還多」。（1d-Ⅴ-2、Gb-Ⅴ-2）</li>
+    <li>照自己的程度選好第 8 節的配速，寫下預估，游完對照預估決定改配速還是改預估。（3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2）</li>
+    <li>當 B 時用碼表報前半和總秒數，寫在 A 的卡背面並簽名，用數字給回饋。（2c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板、浮板（第 1、2 道出發端）、曬衣夾（第 1 道每 5 公尺、第 2、3 道每 10 公尺）、碼表 12 個（裝夾鏈袋；借不到就默數，附錄六 §5）、個人紀錄卡（今天寫背面）、收卡盒、紀錄板 3 塊、救生竿。第 2、3 道靠右繞圈游 50 公尺，前一位過 10 公尺夾子下一位才出發、不超車；第 1 道游 25 公尺，到對面上岸走回。救生員全程在場。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合、安全複誦</b>：照水道點名，複誦長哨和報數（附錄六 §1）。說明繞圈規則：去程靠右、回程靠左、不超車，休息時扶牆靠角落。</p>
+      <p>2. <b>預告</b>：「今天把 50 公尺連起來游。前半全力衝，還是全程平均，哪一種總秒數最少、又游得完？」</p>
+      <p>3. <b>陸上暖身、約好力氣分數、練碼表</b>：肩膀、手臂、腳踝暖身。約好力氣分數：10 分＝全力衝，7–8 分＝穩穩游。B 練碼表：A 摸到對面的牆，只看秒數大聲報、不要按停；A 回到出發端摸牆才按停。</p>
+      <p>4. <b>入水</b>：報數下水，扶池壁打水 20 秒，輕鬆游 10 公尺，沿原來那一側走回（不先試衝刺完有多累）。</p>
+    </td>
+    <td class="time">10 分<div class="tl">2／1<br>4／3</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【先約好怎麼量】</b><p>力氣分數和「碼表中途不按停」先講好，大家量的方法一樣，比出來才公平。</p></div>
+    </td>
+  </tr>
+
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/1ef41ea1cf9c.png" style="width:130mm"><div class="cap">第 2、3 道靠右繞圈游 50 公尺，B 在出發端按碼表；第 1 道游 25 公尺，B 沿池畔跟著走（發展二動線相同）</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>哪一種配速總秒數最少、又游得完？</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>投影下面的配速對照圖，說明兩種配速。全班舉手猜哪一種總秒數少，人數寫在圖板，兩邊各請一人說理由。</p>
+      <img class="fig" src="../img/bf92b8764467.png" style="width:95mm">
+      <p><span class="s">2. 引導探索</span>比 <span class="hl">前半全力衝</span> vs. <span class="hl">全程平均 7–8 分力</span>。單號先游前半全力衝、雙號先游全程平均，第 2 趟換另一種。<b>只改配速</b>：都游捷式、都蹬牆出發、距離一樣。（請一人說出 B 什麼時候報數：對面摸牆時報、回來才按停）</p>
+      <p class="m">第 1 道可以自己比 25 公尺；也可以和第 2、3 道的一對組成 4 人小組：不拿板的兩人下水游 50 公尺，第 1 道的兩人按碼表、寫卡（附錄六 §3）。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 在 A 摸到對面時報前半秒數，回來摸牆才按停；後半＝總秒數－前半。A 用手指報累的程度。B 把「前半／後半／總秒數／累」寫在 A 的卡背面、簽座號。第 1 道 B 記換氣次數、在哪裡站起來。等的人看：後半換氣時頭有沒有抬高、手有沒有變短。</p>
+      <p><span class="s">4. 整理發現</span>八成的對寫完卡就吹哨，在出發端池邊坐好：</p>
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>哪一種後半慢最多？哪一種總秒數最少？<span class="ans">→ 前半全力衝前半快 2–3 秒、後半慢 5–10 秒；全程平均總秒數比較少。</span></li>
+        <li><span class="lv">〔分析〕</span>為什麼前半賺到的秒數，補不回後半多花的？<span class="ans">→ 太早沒力、很喘；後半換氣頭抬高、手推不到大腿、腳也沉，慢掉的比賺的多。</span></li>
+        <li><span class="lv">〔評鑑〕</span>有人想試「前半 6 分力、後半 8–9 分力」，適合第 1 道還是動作已經穩的人？<span class="ans">→ 動作穩的人後半才加得上去；第 1 道全程 7–8 分力比較穩。</span></li>
+        <li><span class="lv">〔創造〕</span>奧運選手前半比後半快，跟我們比出來的不一樣，為什麼？<span class="ans">→ 選手跳水出發、體力也夠；我們要照自己的體力配。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>配速的道理：<b>用撐得住的力氣游前半，後半動作才不會走樣</b>；第 4、5 節學的換氣和推到大腿，累的時候最先走樣。</p>
+    </td>
+    <td class="time">15 分<div class="tl">2／9<br>3／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-2、3d-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【分組】</b><p>兩人一對：A 游，B 按碼表、寫卡，游完交換。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>4 人小組一起看 50 公尺的數字 → 第 1 道游 25 公尺比兩種配速 → 第 2、3 道游 50 公尺比兩種配速。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>第 2、3 道游 2 趟 50 公尺、計時 2 趟；第 1 道計時 2–4 趟或自己游 25 公尺 1–2 趟。</p></div>
+      <div class="nb"><b class="k">【安全】</b><p>累到 4 以上多休一輪；轉身處不停留，休息扶牆靠角落。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>全力衝那一趟，後半換氣頭有沒有抬高、轉身有沒有因為太喘停住。</p></div>
+    </td>
+  </tr>
+
+  <tr class="big">
+    <td class="flow">發展活動二<small>選好配速，預估再游</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「照你的前後半秒數選好配速後，能不能預估自己下一趟游幾秒？」老師拿一張卡示範怎麼定預估：全程平均游出 25／26 秒，就預估前半 25、後半 26，共 51 秒。</p>
+      <p><span class="s">2. 引導探索</span>A 出發前跟 B 說自己選的配速和預估（第 1 道預估換氣幾次、能不能不站），B 手放下才出發。第 1 趟大多先用全程平均試。游完對照：<b>後半慢很多 → 改配速</b>（前半降一點）；<b>前後半都穩、也不喘 → 改預估</b>（改快一點）。累的程度 3 以下、前後半差不多的人，第 2 趟可以加試「前半穩、後半加速」。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 報前半和總秒數，和 A 一起對照預估，寫在卡背面。等的人看前一位後半有沒有慢下來，B 報秒數時對對看自己看得準不準。</p>
+      <p><span class="s">4. 整理發現</span>第 1 趟後吹短哨，在出發端坐下，挑差最多的一兩人全班一起判斷：</p>
+      <ul class="q">
+        <li><span class="lv">〔分析〕</span>他第 1 趟和預估差在哪？前半衝太快，還是預估太保守？<span class="ans">→ 後半慢很多，就把前半力氣降一點；游完還很輕鬆，就把預估改快。</span></li>
+        <li><span class="lv">〔創造〕</span>轉身那一下要怎麼接，才不會拖慢後半 25 公尺？<span class="ans">→ 摸牆前先吸氣，腳不碰底收膝快轉，夾耳蹬出。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>出發前說要改什麼，再游第 2 趟。最後每人在卡背面寫「<b>我第 8 節選的配速和預估</b>」，B 看過；收回碼表，每人在自己卡上寫「我幫幾號記」。</p>
+    </td>
+    <td class="time">18 分<div class="tl">2／6／2<br>6／2</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-2、3c-Ⅴ-2、3d-Ⅴ-2、4c-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【評量】</b><p>預估準不準不扣分、不計分；卡背面的配速和預估是第 8 節配速分析的材料。</p></div>
+      <div class="nb"><b class="k">【難度層次】</b><p>第 1 道拿板 25 公尺不站 → 不拿板 25 公尺、側轉換氣不站 → 50 公尺、轉身扶牆 1 次以內 → 50 公尺不停、腳不碰底轉身（可加試後半加速）。</p></div>
+      <div class="nb"><b class="k">【練習量】</b><p>游 2 趟（25 或 50 公尺）、幫夥伴計時 2 趟。</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>預估有沒有根據發展一的數字；不准為了湊預估在終點前放慢；累到 4 以上，第 2 趟縮成 15 或 25 公尺。</p></div>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸</b>：上岸後兩人一起舉手報數，伸展肩背和大小腿，到圖板前集合。</p>
+      <p>2. <b>說出今天的重點</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔理解〕</span>為什麼一開始衝太快，總秒數反而會輸？<span class="ans">→ 前半賺 2–3 秒，後半沒力、換氣亂掉，慢 5–10 秒；先用撐得住的 7–8 分力最穩。</span></li>
+        <li><span class="lv">〔評鑑〕</span>結果和一開始猜的一樣的舉手。原本猜前半全力衝的人，哪裡沒想到？<span class="ans">→ 以為先搶秒數划算，沒想到後面沒力，慢得更多。</span></li>
+      </ul>
+      <p>3. <b>預告、收卡</b>：「下一節是 50 公尺挑戰：游兩趟取最好的一趟，照程度表打分，比第 1 節進步還會加分。第 2 趟出發前要在卡上寫要改什麼。游完在岸上看自己的卡，寫配速分析和 30 分鐘練習菜單。」</p>
+    </td>
+    <td class="time">7 分<div class="tl">2／4／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>1d-Ⅴ-2、Gb-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>發展二只游 1 趟，接著暫停對照；卡背面的「我第 8 節選的配速和預估」一定要寫完。</p></div>
+    </td>
+  </tr>
+</table>
+</section>
+<section class="lesson" id="l8">
+
+<div class="bar">教學活動設計｜第 8 節：50 公尺挑戰、配速分析、30 分鐘練習菜單</div>
+
+<table class="info">
+  <tr><th>本節問題</th><td>「第 1 趟的前後半秒數和預估差在哪？第 2 趟要改配速，還是改預估？比對第 1 節和今天，你最卡的是體能還是哪個動作？」</td></tr>
+  <tr><th>學習目標</th><td><ol>
+    <li>用第 7 節選的配速游兩趟 50 公尺（第 1 道 25 公尺），照程度表做到自己的目標；第 2 趟出發前在卡上寫要改什麼，並照著改。（3c-Ⅴ-2、3d-Ⅴ-2、Gb-Ⅴ-2）</li>
+    <li>看自己卡上第 7、8 節的前半、後半、總秒數，說出第 1 趟和預估差在哪、為什麼，第 2 趟該改配速還是改預估。（1d-Ⅴ-2）</li>
+    <li>比對第 1 節和今天的結果，說出最卡的是體能還是哪個動作，開一份有動作、距離×趟數、休息時間的 30 分鐘練習菜單。（4c-Ⅴ-2）</li>
+  </ol></td></tr>
+  <tr><th>器材／場地</th><td>體育圖板（貼前後半秒數示意圖）、浮板、曬衣夾（同第 7 節）、碼表 12 個、個人紀錄卡（寫背面）、收卡盒、紀錄板 3 塊、陸上作答單 32 份和鉛筆（附錄二，放在乾的地方）、救生竿。水道和動線同第 7 節。今天不做新的比較，兩趟都是挑戰。救生員全程在場。</td></tr>
+</table>
+
+<table class="main">
+  <thead><tr><th class="c1">教學流程</th><th>活動內容及實施方式</th><th class="c3">時間</th><th class="c4">評量與備註</th></tr></thead>
+
+  <tr>
+    <td class="flow">準備活動</td>
+    <td>
+      <p>1. <b>集合、安全複誦</b>：照水道點名，複誦長哨和報數（附錄六 §1）。從收卡盒拿自己的卡，夾到水道紀錄板上。</p>
+      <p>2. <b>說明怎麼算分、全班先猜</b>：看卡背面第 7 節寫的配速和預估。「兩趟取最好的一趟，看做到程度表第幾格；比第 1 節高 1 格以上再加 1 分。和預估差多少不扣分，不要在終點前故意放慢。」全班舉手猜：第 1 趟有幾成的人總秒數和預估差 3 秒以內？人數寫在圖板。</p>
+      <p>3. <b>暖身</b>：陸上肩膀、手臂、腳踝暖身。報數下水，扶池壁打水 20 秒，用自己選的配速游 10 公尺，沿原來那一側走回；第 2、3 道在牆邊練 1 次收膝轉身。</p>
+    </td>
+    <td class="time">10 分<div class="tl">2／3／5</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【呼應指標】</b><p>3c-Ⅴ-2、Gb-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【先講清楚怎麼算分】</b><p>兩趟取最好、照程度表、和預估差多少不扣分：會游的人不緊張，也不會為了湊預估故意放慢。</p></div>
+    </td>
+  </tr>
+
+  <tr class="figrow">
+    <td class="flow" style="font-weight:400;font-size:9pt">場地<br>動線</td>
+    <td colspan="3"><img src="../img/b9f7c7bcdd6b.png" style="width:130mm"><div class="cap">同第 7 節：第 2、3 道靠右繞圈游 50 公尺、單號先游雙號計時；第 1 道游 25 公尺，B 沿池畔跟著走（發展二相同）</div></td>
+  </tr>
+  <tr class="big">
+    <td class="flow">發展活動一<small>第 1 趟挑戰，看數字決定第 2 趟改什麼</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「你第 1 趟的前後半秒數，會和預估一樣嗎？」請一人說出 B 什麼時候報前半、什麼時候按停，報前半時要看哪兩件事（有沒有停下來扶牆、有沒有站起來）。</p>
+      <p><span class="s">2. 引導探索</span>單號先游、雙號計時寫卡，再交換。A 出發前跟 B 說自己的配速和預估，B 手放下才出發。自己選目標（右欄程度表）；中途站起來不扣分，B 記下在哪裡站起來。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 把「前半／後半／總秒數（和預估差幾秒）／累」寫在 A 的卡背面第 1 趟那一列、簽座號；第 1 道寫換氣次數、在哪裡站起來。等的人看正在游的人後半哪裡先走樣：頭抬高、手變短，還是腳沉下去。</p>
+      <p><span class="s">4. 整理發現</span>八成的人游完就吹哨，在出發端坐好拿出卡，老師舉起示意圖：</p>
+      <img class="fig" src="../img/3823fd4a8a24.png" style="width:80mm">
+      <ul class="q">
+        <li><span class="lv">〔記憶〕</span>你第 1 趟前半、後半各幾秒？和預估差幾秒？<span class="ans">→ 前半 23、後半 30，共 53 秒，比預估慢 3 秒。</span></li>
+        <li><span class="lv">〔分析〕</span>後半比前半慢 5 秒以上的舉手。為什麼會慢這麼多？<span class="ans">→ 一緊張前半游太快，後半太喘，划手變短、換氣頭抬高。</span></li>
+        <li><span class="lv">〔評鑑〕</span>圖上這兩位，誰該改配速、誰該改預估？不同意的說為什麼。<span class="ans">→ 例一後半掉很多、累到 5，要把前半降到 7 分力；例二前後半差不多、也不喘，要把預估改快。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>判斷規則：<b>後半掉很多 → 改配速；前後半都穩、不喘 → 改預估；前後半差 2 秒以內 → 維持配速，或往上挑戰一格</b>。</p>
+    </td>
+    <td class="time">13 分<div class="tl">2／8／3</div></td>
+    <td class="note">
+      <b class="k">【程度表】（第 1 節三關也用這張）</b>
+      <table class="rub">
+        <tr><td>5 格</td><td>不拿板 50 公尺，轉身腳不碰底、不扶牆</td></tr>
+        <tr><td>4 格</td><td>不拿板 50 公尺，轉身可以扶牆</td></tr>
+        <tr><td>3 格</td><td>不拿板 25 公尺不站、有換氣</td></tr>
+        <tr><td>2 格</td><td>拿板 25 公尺不站</td></tr>
+        <tr><td>1 格</td><td>拿板 10–15 公尺不站，或臉入水滑行 3 公尺</td></tr>
+      </table>
+      <div class="nb"><b class="k">【技能：50 公尺挑戰 12 分】</b><p>兩趟取最好：5 格 12、4 格 11、3 格 10、2 格 9、1 格 8、有下水完成自己的挑戰 7；比第 1 節高 1 格以上加 1 分，最高 12。</p></div>
+      <div class="nb"><b class="k">【呼應指標】</b><p>3c-Ⅴ-2、1d-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>B 照實寫、不放水；守住出發間隔、不超車；臉色發白、連續嗆水的人吹哨請他上岸休息。</p></div>
+    </td>
+  </tr>
+
+  <tr class="big">
+    <td class="flow">發展活動二<small>第 2 趟照自己寫的改</small></td>
+    <td>
+      <p><span class="s">1. 問題呈現</span>「照你寫的改了之後，前後半差距會不會變小？」每人在卡背面「第 2 趟我要改什麼」寫一句，例如「前半改 7 分力，不搶快」，給 B 看過。</p>
+      <p><span class="s">2. 引導探索</span>順序同第 1 趟。A 出發前跟 B 說要改什麼。往上挑戰一格沒做到不扣分，兩趟取最好；累到 4 以上或不舒服，第 2 趟縮成 25 公尺或休一輪，用第 1 趟計分。</p>
+      <p><span class="s">3. 觀察紀錄</span>B 計時方法同第 1 趟，游完在那一列寫「有照做」或「沒照做」，簽座號。最後一列寫「兩趟最好做到幾格、轉身有沒有碰底或扶牆」（碰底問 A）。等的人看前一位有沒有照他說的改。</p>
+      <p><span class="s">4. 整理發現</span>各道數好碼表交給老師，在出發端坐好：</p>
+      <ul class="q">
+        <li><span class="lv">〔分析〕</span>照你寫的改了之後，前後半差距有沒有變小？總秒數呢？<span class="ans">→ 前半慢了 1–2 秒，後半沒掉下來，總秒數反而少 2–3 秒。</span></li>
+        <li><span class="lv">〔評鑑〕</span>有人照做了，後半還是慢很多。他的問題是前半又衝快，還是後半動作走樣？看哪個數字知道？<span class="ans">→ 前半已經和第 1 趟一樣穩，後半還是慢，就是體力不夠或後半划手變短。</span></li>
+      </ul>
+      <p><span class="s">5. 教師整理與補充</span>「後半動作走樣」就是你課後要練的東西，等一下寫進菜單。</p>
+    </td>
+    <td class="time">13 分<div class="tl">1／8<br>2／2</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【技能：第 2 趟修正 4 分】（3d-Ⅴ-2）</b><p>4：照自己寫的改了，結果變好（前後半差距變小或總秒數變少；已經很穩、寫「維持配速」並做到也算）<br>3：照做了，結果沒變好<br>1：有寫，沒照做<br>0：沒寫</p></div>
+      <div class="nb"><b class="k">【呼應指標】</b><p>3d-Ⅴ-2、3c-Ⅴ-2、Gb-Ⅴ-2、2c-Ⅴ-2</p></div>
+      <div class="nb"><b class="k">【巡視重點】</b><p>B 有沒有真的看 A 是否照寫的改，不是全部寫「有照做」。</p></div>
+    </td>
+  </tr>
+
+  <tr>
+    <td class="flow">綜合活動</td>
+    <td>
+      <p>1. <b>緩和、上岸</b>：上岸後兩人一起舉手報數，伸展肩背和大小腿；擦乾手，帶自己的卡到乾的地方坐好，領作答單和鉛筆。</p>
+      <p>2. <b>對照預測</b>：</p>
+      <ul class="q">
+        <li><span class="lv">〔評鑑〕</span>我們猜有幾成的人第 1 趟和預估差 3 秒以內，結果是幾成？差很多的人，哪裡沒想到？<span class="ans">→ 一比賽就緊張，前半不知不覺衝快了。</span></li>
+        <li><span class="lv">〔評鑑〕</span>這 8 節找到的做法（仰漂頭往後躺、側轉換氣、推到大腿、收膝轉身、配速），今天哪一項幫你最多？<span class="ans">→ 推到大腿，後半手才不會越划越短。</span></li>
+      </ul>
+      <p>3. <b>寫作答單</b>：看自己的卡（正面第 1 節三關、背面第 7、8 節），寫附錄二的兩欄：配速分析、瓶頸和 30 分鐘菜單。老師巡視，提醒「要寫自己卡上的數字」。</p>
+      <p>4. <b>收單、單元收尾</b>：「這 8 節我們一直做同一件事：先猜，兩種做法只改一個地方來比，看數字找原因，再改一次。以後練任何運動卡住了，都可以用這個方法幫自己開菜單；到溪邊、海邊玩水，記得第 1–3 節：先仰漂穩住，岸上的人叫、叫、伸、拋。」</p>
+    </td>
+    <td class="time">14 分<div class="tl">2／2<br>9／1</div></td>
+    <td class="note">
+      <div class="nb"><b class="k">【認知：配速分析 15 分】</b><p>附錄二（1d-Ⅴ-2）：用前後半秒數說出預估和實際差在哪、為什麼，第 2 趟為什麼改配速或改預估。</p></div>
+      <div class="nb"><b class="k">【行為：瓶頸與菜單 10 分】</b><p>附錄二（4c-Ⅴ-2）：比對第 1 節和今天，說出最卡的地方（有數字），菜單有動作、距離×趟數、休息時間。</p></div>
+      <div class="nb"><b class="k">【時間不夠時】</b><p>先縮口頭回顧；兩趟挑戰、出發前寫「第 2 趟我要改什麼」、9 分鐘作答一定保留。</p></div>
+    </td>
+  </tr>
+</table>
+</section>
+
+<section class="part" id="assess">
+<div class="bar">評量規準（認知 40、技能 30、情意 20、行為 10）</div>
+<p>每人一張個人紀錄卡（附錄一），每節由夥伴 B 寫上結果並簽名，下課收回。<b>第 1–7 節比出來的結果好壞不計分</b>，讓學生放心試、誠實記。兩個原則：</p>
+<ol class="goals">
+  <li><b>認知看原因，不看結果</b>：要寫自己紀錄卡上的數字。結果符合預期並說出原因，或結果相反、但說得出自己哪個動作沒做好，都拿滿分。</li>
+  <li><b>技能用程度表</b>：會游的人做到最高格直接拿滿分；比第 1 節進步的人另外加分，初學者也拿得到中高分。</li>
+</ol>
+
+<table class="tbl">
+  <thead><tr><th style="width:15mm">類別</th><th style="width:38mm">項目（代碼）</th><th style="width:22mm">何時、用什麼評</th><th>給分</th></tr></thead>
+  <tr><td rowspan="2"><b>認知 40</b></td><td>技術原理說明 25<br>（1d-Ⅴ-1）</td><td>第 6 節綜合活動，附錄三 5 題</td><td>每題 5 分：寫了自己卡上的數字，並說出動作的原因（白話即可）；或結果相反，但說出自己哪個動作沒做好。3 分：有數字、結論對，原因只寫「比較快」。1 分：只有結論，沒有數字或原因；或數字和自己的卡對不上。</td></tr>
+  <tr><td>配速分析 15<br>（1d-Ⅴ-2）</td><td>第 8 節綜合活動，附錄二作答單</td><td>13–15：用自己第 7、8 節的前後半秒數，說出預估和實際差在哪、為什麼，第 2 趟為什麼改配速或改預估。9–12：有寫改什麼，但沒用秒數說原因。5–8：只填秒數。</td></tr>
+  <tr><td rowspan="4"><b>技能 30</b></td><td>仰漂檢核 6<br>（3c-Ⅴ-2、Gb-Ⅴ-1）</td><td>第 3 節發展二，2 次取最好</td><td>4 格（不拿板 60 秒、不撥水）6；3 格（不拿板 40 秒、可微撥水）5；2 格（不拿板 20 秒）4；1 格（抱板 20 秒）3；有下水嘗試 2。</td></tr>
+  <tr><td>轉身檢核 8<br>（3c-Ⅴ-2、Gb-Ⅴ-2）</td><td>第 6 節發展二，2 次取最好</td><td>8：游 5 公尺以上摸牆，不碰底收膝轉身，滑行接打水。7：牆邊起步（可扶牆），不碰底收膝，夾耳滑過 3 公尺。5：有收膝，但腳碰底，或蹬出時手散開、抬頭。3：摸牆後站起來走著轉。</td></tr>
+  <tr><td>50 公尺挑戰 12<br>（3c-Ⅴ-2、Gb-Ⅴ-2）</td><td>第 8 節兩趟取最好，照程度表</td><td>5 格 12、4 格 11、3 格 10、2 格 9、1 格 8、有下水完成自己的挑戰 7；比第 1 節高 1 格以上加 1 分，最高 12。</td></tr>
+  <tr><td>第 2 趟修正 4<br>（3d-Ⅴ-2）</td><td>第 8 節：出發前在卡上寫「第 2 趟我要改什麼」，B 看有沒有照做</td><td>4：照寫的改了，結果變好（前後半差距變小或總秒數變少；已經很穩、寫「維持配速」並做到也算）。3：照做了，結果沒變好。1：有寫，沒照做。0：沒寫。</td></tr>
+  <tr><td><b>情意 20</b></td><td>當好夥伴 16＋安全常規 4<br>（2c-Ⅴ-2）</td><td>紀錄卡（附錄四）</td><td>當好夥伴：第 2–7 節每節 2 分（自己的結果有寫 1；幫夥伴記錄並簽名 1），第 8 節 4 分。安全常規：不跑不跳水、單向動線、長哨即停、上下水報數；預設 4 分，被記名提醒一次扣 1 分。</td></tr>
+  <tr><td><b>行為 10</b></td><td>瓶頸檢討與練習菜單 10<br>（4c-Ⅴ-2）</td><td>第 8 節綜合活動，附錄二作答單</td><td>9–10：比對第 1 節和第 8 節，說出最卡的是體能還是哪個動作（有數字），菜單有動作、距離×趟數、休息時間，而且做得完。7–8：有瓶頸，菜單缺趟數、距離或休息時間。4–6：只寫「多練習」，沒比對數字、沒菜單。</td></tr>
+</table>
+
+<p style="margin-top:6px"><b>程度表</b>（第 1 節三關檢核和第 8 節 50 公尺挑戰共用）</p>
+<table class="tbl">
+  <thead><tr><th style="width:14mm">程度</th><th>做到什麼</th><th style="width:40mm">第 1 節三關怎麼對應</th></tr></thead>
+  <tr><td>0 格</td><td>臉還不敢放進水裡</td><td>沒過第一關</td></tr>
+  <tr><td>1 格</td><td>臉入水吐氣、滑行 3 公尺；或拿板游 10–15 公尺不站</td><td>過第一關</td></tr>
+  <tr><td>2 格</td><td>拿板游 25 公尺不站</td><td>第 1 節不測</td></tr>
+  <tr><td>3 格</td><td>不拿板游 25 公尺不站、有換氣</td><td>過第二關</td></tr>
+  <tr><td>4 格</td><td>不拿板游 50 公尺，轉身時可以扶牆</td><td>第 1 節不測</td></tr>
+  <tr><td>5 格</td><td>不拿板游 50 公尺，轉身腳不碰底、不扶牆</td><td>過第三關</td></tr>
+</table>
+<p class="m">例：第 1 節只過第一關（1 格），第 8 節拿板游完 25 公尺（2 格）→ 9＋1＝10 分。第 1 節就過第三關，第 8 節不扶牆游完 50 公尺 → 12 分。</p>
+
+<p style="margin-top:6px"><b>補測與特殊需求</b></p>
+<ul class="list">
+  <li><b>第 3、6、8 節缺席</b>：下一次游泳課的準備活動或下課後補測（老師、救生員在場）；說明單、作答單用補測的結果寫。</li>
+  <li><b>當天不能下水</b>：當岸上記錄員，幫 2 對同學計時、數划手、寫卡並簽名，情意照給；第 3 節可以在岸上做站姿和拋繩。需要完整游的題目，可以引用同組的數據寫認知題；技能照上一條補測。</li>
+  <li><b>長期不能下水</b>：全程當記錄員和觀察員；認知引用同組數據；行為改寫「陸上核心與上肢 30 分鐘練習菜單」；技能改成岸上示範加口頭說明（仰漂姿勢、側轉換氣、推到大腿、轉身收膝的順序），配分不變。</li>
+  <li><b>還不敢把臉放進水裡</b>：在第 1 道出發端 5–10 公尺內，全程可以用浮板；第 4、5、7 節先和會游的同學一起做實驗，發展二再回第 1 道練自己的目標；比第 1 節進步就加分。</li>
+</ul>
+</section>
+
+<section class="part" id="appx1">
+<div class="bar">附錄一　個人紀錄卡（正面：第 1–6 節；背面：第 7–8 節）</div>
+<p><b>怎麼用</b>：防水紙印、鉛筆寫。上課前從收卡盒拿自己的卡，夾到這節選的水道紀錄板上（換水道就帶著走）。A 每做完一趟，B 寫在 A 的卡上、簽自己的座號，再在自己的卡上寫「我幫幾號記」。和別人一起做實驗時，把同組的結果寫在自己的卡上，註明「同組」。條件寫法：<code>板</code>＝拿浮板、<code>徒</code>＝不拿板，後面寫公尺數。</p>
+<p>座號＿＿＿　姓名＿＿＿＿＿＿（表中數字是範例）</p>
+<table class="tbl card">
+  <thead><tr><th>節</th><th>比什麼（單位）</th><th>條件</th><th>做法一</th><th>做法二</th><th>補充</th><th>幫我記</th><th>我幫記</th></tr></thead>
+  <tr><td>1</td><td>仰漂：抬頭看肚子 vs 耳朵泡水；手貼身 vs 大字（秒）</td><td>徒</td><td>抬頭 6／手貼 25</td><td>耳朵泡水 25／大字 40</td><td>三關：過第 ② 關</td><td>02</td><td>02</td></tr>
+  <tr><td>2</td><td>著衣 8 公尺：手出水甩 vs 水裡推（秒／累 0–10）</td><td>徒8m</td><td>12／8</td><td>14／4</td><td>抽筋：小腿腳趾往＿＿扳；大腿前側腳跟往＿＿拉</td><td>02</td><td>02</td></tr>
+  <tr><td>3</td><td>救援繩：低手 vs 高手（命中／2）</td><td>8m</td><td>2／2</td><td>1／2</td><td>繩尾沒套手腕 □ 有側身壓低 □；仰漂檢核＿格</td><td>02</td><td>02</td></tr>
+  <tr><td>4</td><td>換氣：往前抬頭 vs 往側邊轉（10 公尺來回秒數）</td><td>徒10m來回</td><td>14</td><td>11</td><td>划 3 下換一次氣最穩</td><td>02</td><td>02</td></tr>
+  <tr><td>5</td><td>划手：划到胸口 vs 推到大腿（秒／下／累 1–5）</td><td>徒10m來回</td><td>13／13／4</td><td>11／8／2</td><td></td><td>02</td><td>02</td></tr>
+  <tr><td>6</td><td>轉身並排：站起來轉 vs 收膝不碰底（哪場先到）</td><td>徒5m</td><td>落後</td><td>領先</td><td>檢核：起點＿、碰底？、過 3 公尺？</td><td>02</td><td>02</td></tr>
+</table>
+<p style="margin-top:5px"><b>背面（第 7–8 節）</b>：第 2、3 道測 50 公尺，前後半各 25 公尺；第 1 道測 25 公尺，前後半各 12.5 公尺，沒碼表時寫換氣次數或在哪裡站起來。</p>
+<table class="tbl card">
+  <thead><tr><th>節</th><th>項目</th><th>條件</th><th>前半</th><th>後半</th><th>總秒數</th><th>累 1–5</th><th>幫我記</th></tr></thead>
+  <tr><td>7</td><td>前半全力衝</td><td>徒50m</td><td>22</td><td>33</td><td>55</td><td>5</td><td>02</td></tr>
+  <tr><td>7</td><td>全程平均（7–8 分力）</td><td>徒50m</td><td>25</td><td>26</td><td>51</td><td>3</td><td>02</td></tr>
+  <tr><td>7</td><td>〔有餘力才加試〕前半穩、後半加速</td><td>徒50m</td><td>26</td><td>24</td><td>50</td><td>3</td><td>02</td></tr>
+  <tr><td>7</td><td><b>我第 8 節選的配速和預估</b>：全程 8 分力</td><td>徒50m</td><td>24</td><td>26</td><td>50</td><td>—</td><td>—</td></tr>
+  <tr><td>8</td><td>第 1 趟挑戰（括號寫和預估差幾秒）</td><td>徒50m</td><td>23</td><td>30</td><td>53（慢 3）</td><td>5</td><td>02</td></tr>
+  <tr><td>8</td><td colspan="6"><b>第 2 趟我要改什麼</b>（出發前寫）：前半改 7 分力，不搶快 →（B 寫）有照做</td><td>02</td></tr>
+  <tr><td>8</td><td>第 2 趟挑戰</td><td>徒50m</td><td>25</td><td>25</td><td>50</td><td>3</td><td>02</td></tr>
+  <tr><td>8</td><td colspan="6">兩趟最好做到程度表＿格；轉身有沒有碰底或扶牆（B 填，碰底問 A）</td><td>02</td></tr>
+</table>
+<p>我幫幾號記：第 7 節＿＿＿　第 8 節＿＿＿</p>
+</section>
+
+<section class="part" id="appx2">
+<div class="bar">附錄二　第 8 節陸上作答單（每人 1 張，看自己的紀錄卡寫）</div>
+<table class="tbl">
+  <thead><tr><th style="width:12mm">座號</th><th>配速分析（認知 15 分，1d-Ⅴ-2）<br><span class="m">用你第 7、8 節的前半、後半、總秒數，說明第 1 趟和預估差在哪、為什麼？第 2 趟為什麼決定改配速（或改預估）？</span></th><th>瓶頸檢討與練習菜單（行為 10 分，4c-Ⅴ-2）<br><span class="m">① 比對第 1 節和今天，你最卡的是體能，還是哪個動作？（寫出數字）② 放假自己去泳池練 30 分鐘，菜單怎麼排？（動作、距離×趟數、休息時間）</span></th></tr></thead>
+  <tr><td>（範例）</td><td>我預估 24／26 秒（共 50 秒），實際游出 23／30 秒（共 53 秒）。一緊張前半衝太快，後半喘不過氣、划手變短，慢了 7 秒。所以第 2 趟不改預估，把前半降回 7 分力（25 秒），後半守住 25 秒，總秒數剛好 50 秒。</td><td>① 第 1 節過第二關（3 格），今天 50 公尺不扶牆（5 格）；最卡的是後半的換氣和划手（後半比前半慢 5–7 秒，累的時候左手沒推到大腿就出水）。<br>② 暖身 5 分鐘：蹬牆滑行接打水 15 m × 4，每趟休 20 秒；主練一 10 分鐘：單手扶板左手推到大腿加側轉換氣 25 m × 6，每趟休 30 秒；主練二 15 分鐘：全程 7 分力 25 m × 8，划手控制在 18–19 下，每趟休 40 秒。</td></tr>
+  <tr><td style="height:45mm"></td><td></td><td></td></tr>
+</table>
+</section>
+
+<section class="part" id="appx3">
+<div class="bar">附錄三　技術原理說明單（第 6 節，認知 25 分，1d-Ⅴ-1）</div>
+<p><b>給分原則</b>（印在說明單上，老師念一次）：每題先填自己卡上的數字，再用一句話寫原因，不用寫物理名詞。寫出上課的白話原因（寫法一），或結果和預期相反、但寫出自己哪個動作還沒做好（寫法二），都給 5 分。有數字、結論對，原因只寫「比較快」「比較順」給 3 分。只有結論，或<b>數字和自己的卡對不上，只給 1 分</b>。括號裡的物理概念只給老師對照。</p>
+<table class="tbl">
+  <thead><tr><th style="width:8mm">題</th><th>題目（先填你卡上的數字，再寫原因）</th><th>5 分的寫法</th></tr></thead>
+  <tr><td>1</td><td><b>仰漂（第 1 節）</b>：抬頭看肚子＿秒、耳朵泡水＿秒；手貼身＿秒、張開成大字＿秒。為什麼頭往後躺、手往頭頂張開，腳比較不會沉？</td><td>寫法一：「像翹翹板，頭那端壓下去、手伸到頭頂，腳那端就翹起來。」（重心與浮力中心的平衡）<br>寫法二：耳朵泡水沒有比較久，是因為「緊張憋氣、肚子沒挺起來」。</td></tr>
+  <tr><td>2</td><td><b>著衣游（第 2 節）</b>：手出水往前甩＿秒／累＿、手在水裡往前推＿秒／累＿。穿著衣服落水，為什麼手在水裡推比較省力？</td><td>寫法一：「衣服吸了水，手抬出水面要連濕衣服一起舉起來；手在水裡時衣服被水托著。」（浮力、減少把重量舉出水面）<br>寫法二：在水裡推反而比較累，是因為「推太快、太用力，沒有慢慢推」。</td></tr>
+  <tr><td>3</td><td><b>換氣（第 4 節）</b>：往前抬頭＿秒、往側邊轉＿秒（10 公尺來回）。為什麼往前抬頭換氣會變慢？</td><td>寫法一：「頭抬高腳就沉，身體斜斜的擋到水；跟著身體轉到側邊，嘴巴就出水了，身體還是平的。」（繞身體長軸轉動，保持水平）<br>寫法二：側轉比較慢，是因為「沒先在水裡吐完氣，轉出來太久」。</td></tr>
+  <tr><td>4</td><td><b>划手（第 5 節）</b>：划到胸口＿秒／＿下、推到大腿＿秒／＿下。為什麼推到大腿划手次數少，卻不會比較慢？</td><td>寫法一：「推到大腿才出水，每一下推到的水比較多、前進比較遠；划到胸口就抽手，水沒推完。」（推水距離變長）<br>寫法二：推到大腿比較慢，是因為「手伸在前面停太久、腳沒繼續踢」。</td></tr>
+  <tr><td>5</td><td><b>轉身（第 6 節）</b>：站起來轉、收膝不碰底轉，哪場先到？為什麼收膝不碰底比較快？</td><td>寫法一：「站起來速度就停掉；膝蓋收到胸口縮成一團，轉得快、擋水少，轉完腳剛好踩在牆上蹬出去。」（轉動半徑小、保留速度）<br>寫法二：收膝比較慢，是因為「找不到牆、蹬出方向歪掉」。</td></tr>
+</table>
+</section>
+
+<section class="part" id="appx4">
+<div class="bar">附錄四　情意檢核表（20 分，2c-Ⅴ-2）</div>
+<p>老師在池畔要看動作、看安全，不低頭逐人打勾，所以情意分直接看紀錄卡，課後翻 32 張卡登記。當好夥伴 16 分：第 2–7 節每節 2 分（自己的結果有寫 1 分；對方卡上真的有你的簽名 1 分），第 8 節 4 分。安全常規 4 分：預設全班 4 分，上課時被記名提醒一次扣 1 分，扣完為止。</p>
+<table class="tbl card">
+  <thead><tr><th>座號</th><th>姓名</th><th>第 2 節</th><th>第 3 節</th><th>第 4 節</th><th>第 5 節</th><th>第 6 節</th><th>第 7 節</th><th>第 8 節（4）</th><th>安全常規（4）</th><th>總分（20）</th></tr></thead>
+  <tr><td>01</td><td>（範例）</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>20</td></tr>
+  <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+</section>
+
+<section class="part" id="appx5">
+<div class="bar">附錄五　給學生的說明（第 1 節發，半頁）</div>
+<ol class="goals">
+  <li><b>這 8 節在做什麼</b>：前 3 節學會在水裡穩住、救自己、在岸上救別人；後 5 節練到能游 50 公尺。每節大家回答同一個問題：先猜，再用兩種做法比，看數字找原因。</li>
+  <li><b>怎麼選水道</b>：第 1 道＝需要浮板或一次游 10–15 公尺；第 2 道（中速）、第 3 道（快速）＝不用浮板、能游 15–25 公尺以上。比兩種做法時，<b>兩趟的器材和距離要一樣</b>才公平。同一個條件連續兩次做穩，隨時可以自己放掉浮板或拉長距離。</li>
+  <li><b>分數怎麼算</b>（認知 40、技能 30、情意 20、行為 10）：
+    <ul class="list">
+      <li><b>每節比出來的結果好壞不算分，放心試、誠實記！</b>自己的結果有寫、有幫夥伴記錄並簽名、遵守安全規則，情意 20 分就能拿滿。</li>
+      <li>認知 40 分（第 6 節原理說明 25＋第 8 節配速分析 15）：看自己的紀錄卡，用白話寫原因。結果和預期相反，只要寫出自己哪個動作還不熟，一樣拿滿分。抄別人的數字不給分。</li>
+      <li>技能 30 分（第 3 節仰漂 6＋第 6 節轉身 8＋第 8 節 50 公尺 12＋第 2 趟修正 4）：看你做到第幾格，會游的人直接拿滿分；比第 1 節進步 1 格以上再加分。</li>
+      <li>行為 10 分（第 8 節）：比對第 1 節和第 8 節，找出自己最卡的地方，開一份 30 分鐘練習菜單。</li>
+    </ul></li>
+</ol>
+</section>
+
+<section class="part" id="appx6">
+<div class="bar">附錄六　共用程序（教師操作手冊）</div>
+<p class="m">各節只寫這一節不一樣的地方；八節共用的做法寫在這裡，各節用「附錄六 §n」引用。</p>
+<div class="sec"><b>§1 安全規則</b>（第 1 節完整講一次，之後每節開頭 30 秒複誦）
+<ol>
+  <li>池畔用走的，不跑、不推人。整個單元不跳水，一律從水中出發。</li>
+  <li>池深 1.2–1.3 公尺，每個人都踩得到底。不舒服就站起來、扶池壁、舉手。</li>
+  <li>一聲長哨＝全部停：站起來或扶最近的池壁，看老師。</li>
+  <li>夥伴只看、計時、喊老師，不自己下水拉人。</li>
+  <li>單向動線：每趟往同一個方向，游完從池邊上岸、沿池畔走回；10 公尺內的短距離可以沿自己那一半走回。</li>
+  <li>報數：每次下水前和上岸後，老師喊「報數」，夥伴互相確認在身邊後一起舉手；每一對都舉手才開始或解散。</li>
+</ol>複誦方式：老師說「聽到長哨——」，全班接「站起來、扶池壁、看老師」。</div>
+<div class="sec"><b>§2 老師和救生員的位置</b>：救生員在救生台監看全池；老師站出發端靠第 1 道的角落，手邊放救生竿，眼睛輪流掃過三道、不低頭寫字，可以下到淺水區協助第 1 道。第 3 節老師站拋擲站，救生員盯仰漂區。<b>沒有救生員時</b>：老師是唯一的監看者，全程留在池畔、不下水；第 1–3 節的水中活動一次只開一區；兩端都有人時，每看完一輪出發端就抬頭看一次 25 公尺端；第 2 節著衣游只在出發端 8 公尺內進行。</div>
+<div class="sec"><b>§3 兩人一對與一起做實驗</b>：同一道兩人一對，A 下水、B 看、數、記，做完交換；人數單數時三人一組。B 的三件事：<b>看</b>（規定的動作有沒有做到）、<b>數</b>（秒數、次數）、<b>記和說</b>（寫在 A 的卡上、簽座號，用數字回饋）。第 4、5、7 節拿浮板不好比出差別，可以由第 1 道 1 對和第 2、3 道 1 對組成 4 人小組：不拿板的下水比，第 1 道同學在岸上計時、數划手，找出答案後發展二再回自己的水道練。</div>
+<div class="sec"><b>§4 每節一樣的探究流程（不先講答案）</b>
+<ol>
+  <li>準備活動只做一般暖身和安全演練，不先示範要比的動作、不先講口訣（第 4 節的流線型、打水是直接教的基本功）。</li>
+  <li>先試、再挑兩種做法、大家先猜：學生先自己試 1 次，老師從學生的動作挑出兩種，全班舉手猜，人數寫在圖板，兩邊各請一人說理由，不先說誰對。</li>
+  <li>說明怎麼比，請一位學生複述（比什麼、哪裡不能變、B 要記什麼），說對才下水。</li>
+  <li>公平比較：同一個人比兩種做法時，器材、距離都一樣，只改要比的那一件事；一半的人先做做法一、一半先做做法二，抵銷累的影響。</li>
+  <li>門檻：每道至少八成的對比完、寫進紀錄卡，才吹哨進中場提問；不到就延長 1 分鐘，從發展二扣。</li>
+  <li>中場提問：題目由低到高（記憶 → 理解 → 分析 → 評鑑／創造），請不同水道的學生互相評論結果和原因。</li>
+  <li>發展二照自己的程度練達標；綜合活動回頭對照一開始的預測。</li>
+</ol></div>
+<div class="sec"><b>§5 沒有碼表時怎麼量</b>：數秒用「一千零一、一千零二……」；只比兩種做法誰快，差 1–2 秒不影響結論。比距離讀水道繩上的曬衣夾。比快慢用並排測試（§6）。第 7、8 節借碼表 12 個，B 在池畔用，裝夾鏈袋防潑水。</div>
+<div class="sec"><b>§6 並排測試（第 6 節）</b>：同一道兩個 A 並排，一個用做法一、一個用做法二，同時出發；做完交換做法再比一次，抵銷兩人本來的速度差。記的是「用哪一種做法的那一場先到」，不是誰贏。起點裁判（一個 B）喊「預備、走」，看有沒有同時出發；終點觀察員（另一個 B）看誰的頭先過標記，記在兩個 A 的卡上並簽名。</div>
+<div class="sec"><b>§7 三條水道怎麼分、怎麼走</b>：每道約 5–6 對，第 2 道超過 12 人就照速度撥到第 1 或第 3 道。10 公尺內的活動：在出發端 0–10 公尺內分批出發，去程做一種、回程做另一種，回到出發端寫卡再交換；兩端都有人時，終點至少隔 5–10 公尺，不在水道裡逆向穿過別人。25 公尺以上的活動：一律從出發端單向出發（或靠右繞圈），前一位過 10 公尺夾子下一位才出發；游 25 公尺單趟的人到對面上岸、沿池畔走回。</div>
+<div class="sec"><b>§8 三關起點檢核（第 1 節；結果對應程度表，當第 8 節比進步的起點）</b>：第一關＝扶牆吐氣 5 次（臉全部入水、連續吐泡泡、不抹臉），蹬牆滑行 2 次滑過 3 公尺、自己收膝站起來；第二關＝捷式 25 公尺，中途不站、不抓繩、不用浮具，有換氣；第三關＝25 公尺摸牆轉身再游回，轉身腳不碰底。中途站起來就記錄過到第幾關，不扣分。過第一關＝1 格、第二關＝3 格、第三關＝5 格，沒過第一關＝0 格。</div>
+<div class="sec"><b>§9 自己調整難度（不辦升組考試）</b>：發展二在目前的條件連續 2 趟做穩，跟 B 說一聲，就可以自己拿掉浮板或拉長距離；動作變形或太喘，也可以隨時拿回浮板把動作做對。</div>
+<div class="sec"><b>§10 從水裡站起來</b>：趴著時膝蓋往胸口收、雙手往下壓水、抬頭，雙腳踩到池底；躺著時收膝、下巴收、雙手往腳的方向撥水坐起來，再踩底。第 1 節每人先練 2 次；覺得沒氣或要沉了就站起來，不硬撐。</div>
+<div class="sec"><b>§11 紀錄卡的發和收</b>：上課前收卡盒放出發端，學生拿自己的卡夾到這節選的水道紀錄板上；B 每趟寫在 A 的卡上並簽名；下課前各道確認每張卡這節都有結果和簽名，放回收卡盒。老師課後翻卡登記情意分。第 6、8 節寫說明單和作答單時，每人看自己的卡。</div>
+<div class="sec"><b>§12 時間不夠時的通用原則</b>：先縮發展二的練習時間；發展一的比較和中場提問一定要做（答案和紀錄卡的數字都在那裡出來）；綜合活動至少留 3 分鐘做上岸報數、說出答案、對照預測（第 6 節留足 7 分鐘寫說明單、第 8 節留足 9 分鐘寫作答單）。</div>
+</section>
+
+<section class="part" id="notes">
+<div class="bar">教師補充說明：設計理念與對齊</div>
+<p><b>一、現況與設計理念</b></p>
+<p>高一學生游泳程度差很多：有人還要浮板，有人已經能游 50 公尺。常見的問題是抬頭讓腳沉、換氣時整個人停下來、手划到胸口就抽出來、摸牆後站起來才轉身、前半衝太快後半游不完；另外，多數學生從沒想過穿著衣服落水、抽筋、看到別人落水時該怎麼做。本單元用 Metzler（2011）第 13 章的探究教學：每節全班回答同一個問題，老師不先示範答案，學生先猜，再用「只改一個地方」的公平方法比兩種做法，拿自己量到的數字說原因（健體-U-A2）。兩人一對輪流計時、記錄、簽名，用數字互相回饋（健體-U-C2）。最後比對第 1 節和第 8 節，找出自己的瓶頸、開課後練習菜單（健體-U-A1）。</p>
+
+<p><b>二、學習重點怎麼教、怎麼評</b></p>
+<table class="tbl">
+  <thead><tr><th style="width:20mm">代碼</th><th>本單元怎麼教</th><th style="width:16mm">節次</th><th style="width:42mm">怎麼評</th></tr></thead>
+  <tr><td>Gb-Ⅴ-1</td><td>仰漂頭和手的位置、著衣省力、抽筋自己拉開、岸上站姿與拋繩、叫叫伸拋划與 119／118</td><td>1–3</td><td>仰漂檢核（技能 6）；說明單第 1、2 題</td></tr>
+  <tr><td>Gb-Ⅴ-2</td><td>捷式：流線型、打水、換氣、划手、轉身、50 公尺配速與挑戰</td><td>4–8</td><td>轉身檢核、50 公尺挑戰</td></tr>
+  <tr><td>1d-Ⅴ-1</td><td>每節比兩種做法，用數字說出哪種好、為什麼</td><td>1–6</td><td>技術原理說明單（認知 25）</td></tr>
+  <tr><td>1d-Ⅴ-2</td><td>比兩種配速的前後半秒數；判斷第 2 趟改配速還是改預估</td><td>7–8</td><td>配速分析（認知 15）</td></tr>
+  <tr><td>2c-Ⅴ-2</td><td>B 計時、計數、寫卡、簽名，用數字回饋；上下水互相報數</td><td>1–8</td><td>紀錄卡（情意 20）</td></tr>
+  <tr><td>3c-Ⅴ-2</td><td>把每節找到的做法用出來，照自己的程度達標</td><td>1–8</td><td>仰漂、轉身、50 公尺（技能 26）</td></tr>
+  <tr><td>3d-Ⅴ-2</td><td>每節用比出來的結果改自己的游法；第 8 節照第 1 趟的數字修正第 2 趟</td><td>1–8</td><td>第 2 趟修正（技能 4）</td></tr>
+  <tr><td>4c-Ⅴ-2</td><td>每節自己選條件、做穩了自己加難度；第 8 節找瓶頸、開菜單</td><td>1–8</td><td>瓶頸與菜單（行為 10）</td></tr>
+</table>
+
+<p style="margin-top:6px"><b>三、為什麼這樣設計</b></p>
+<ul class="list">
+  <li><b>自救放在最前面</b>：Gb-Ⅴ-1 是高中游泳兩條學習內容之一；仰漂也是後面每一節的安全網（換氣嗆到、轉身沒氣時，知道怎麼穩住）。</li>
+  <li><b>什麼拿來探究、什麼直接講</b>：學生能自己比、自己量出差別的技術（頭的位置、手怎麼推、站姿、拋法、換氣、划手、轉身、配速）拿來探究；規則、法條和處理順序（119／118、叫叫伸拋划、不會救生不下水、抽筋處理順序）直接講。流線型和打水看示範就做得出來，放在第 4 節暖身直接教，把探究的時間留給最常卡住的換氣。</li>
+  <li><b>每節只一個探究問題</b>：發展一探究，發展二用答案練習。每節練習時間比較多，探究也比較完整（先猜 → 比 → 中場提問 → 對照預測）。</li>
+  <li><b>公平比較</b>：每次只改一個變因；一半的人先做做法一、一半先做做法二，抵銷累的影響；只差 1–2 秒時用並排測試（第 6 節由全班設計比法）。</li>
+  <li><b>寶特瓶救援繩</b>：浮水繩袋每拋一次要把繩子塞回袋子，4 組不夠全班比兩種拋法；寶特瓶繩拉回就能再拋，每人拋 4 次。目標是呼拉圈，不是水裡的人。浮水繩袋由老師示範 1 次。</li>
+  <li><b>不分固定組別</b>：三條水道照器材和速度分，學生每節自己選、做穩了自己加難度；拿浮板比不出差別的題目，和會游的同學組成 4 人小組一起做，每個人都拿得到真的數字。</li>
+  <li><b>排隊的人也在學</b>：等的人都有要看的東西（例如腳有沒有沉、手從哪裡出水、後半哪裡先走樣），中場提問會問。</li>
+  <li><b>計分</b>：結果好壞不計分，學生才敢誠實記；認知看原因不看結果；技能用程度表加進步分，會游的人直接高分，初學者也拿得到中高分。</li>
+</ul>
+<p class="m">本教案依課程《教案格式》和《教案撰寫檢核表》（20241017 版）自我檢查：每個活動都寫了分組人數、場地動線圖、練習量、提問與預期回答、安全和時間不夠時的取捨。</p>
+</section>
+
+</body>
+</html>
