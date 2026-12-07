@@ -2,18 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>拋繩：低手拋和高手拋差在哪</title>
-<!--
-互動教材 metadata（AI 迭代前先讀這段；改版時更新「迭代紀錄」）
-概念：拋救援繩（寶特瓶）時，放手時間的誤差怎麼變成落點的誤差；低手拋 vs 高手拋
-核心理解：手臂繞肩膀轉，放手早一點、晚一點，瓶子飛出去的方向就不一樣。低手晚放：方向變高、出手點變前，兩個都讓瓶子飛更遠（加在一起）；高手晚放：出手點變前（更遠），方向卻變低（更近），互相抵掉一部分。所以同樣力氣，高手的落點範圍反而稍窄。真正影響大的是力氣：輕輕拋、往斜上拋，放早放晚都還會中。
-常見誤解：教案第 3 節〔分析〕「低手比較準：……高手要抓放手的時間」——用放手時間推不出低手比較準（模擬結果照實呈現）
-對應筆記：~/Documents/教育類/體育教材教法/整合試做/高中游泳探究教學教案_整合版.html 第 3 節（約第 441–454 行：呼拉圈在 8 公尺，低手拋 vs 高手拋）；交接檔 inbox/待辦/高中游泳教案整合學弟版_待辦.md
-Artifact：
-引擎版本：無引擎（純 SVG＋原生 JS，不連外部資源）
-迭代紀錄：
-- 2026-12-08 v1（Claude）：單一側視圖＋拋法／弧線／速度／放手早晚四個控制＋四種組合比較表。
-- 2026-12-08 v2（Claude）：使用者回饋「看不太懂、不知道高手拋跟低手拋有什麼差」、字太多、單位要中文。改成上下兩張圖（低手、高手）同時拋，播放時看得到手臂怎麼擺；每張圖只畫三條線（剛好、早 5 毫秒、晚 5 毫秒）；控制只剩三個力氣按鈕；表格和「高弧線」選項拿掉；說明收進可展開區塊。
--->
+
 <style>
 :root {
   --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
@@ -63,7 +52,7 @@ details { color: var(--muted); font-size: 14px; }
 details summary { cursor: pointer; color: var(--fg); font-size: 15px; padding: 4px 0; }
 details ol { margin: 6px 0; padding-left: 1.3em; }
 svg text { font-family: var(--font-body); }
-</style>
+</style><style>.prin-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px;padding:8px 16px 0;font:14px system-ui,sans-serif}.prin-nav a{color:#1e3a56;text-decoration:none;border:1px solid #c9d3de;border-radius:999px;padding:4px 12px;background:#fff}.prin-nav a:hover{background:#eef3f8}.prin-nav .sp{flex:1}.prin-nav .n{color:#6b7785}@media print{.prin-nav{display:none}}</style><nav class="prin-nav"><a href="./">☰ 原理動圖目錄</a><a href="../">教案</a><span class="sp"></span><span class="n">2 / 6</span><a href="1_仰漂.html">‹ 上一頁</a><a href="4_抬頭換氣.html">下一頁 ›</a></nav>
 
 <div class="wrap">
   <header>
@@ -83,7 +72,7 @@ svg text { font-family: var(--font-body); }
   <div class="box" id="summary"></div>
 
   <details class="box">
-    <summary>教案說「低手比較準」，那是為什麼？</summary>
+    <summary>常聽到「低手比較準」，那是為什麼？</summary>
     <p>這頁只看「放手時間差一點，落點差多少」，在這一點上低手沒有比較好。低手在課堂上比較準，可能是別的原因（都<b>還沒驗證</b>）：</p>
     <ol>
       <li>低手的手前後擺，方向對著目標，比較不會往左右偏（這頁只看前後）。</li>

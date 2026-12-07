@@ -2,18 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>抬頭換氣：為什麼腳會沉</title>
-<!--
-互動教材 metadata（AI 迭代前先讀這段；改版時更新「迭代紀錄」）
-概念：俯臥游泳時抬頭換氣，身體為什麼變斜、腳往下沉
-核心理解：頭露出水面只會讓「前端」少了浮力，力矩是讓前端往下（腳反而往上），嘴巴還是在水下。要讓嘴巴出水，得有一股往上的力撐在身體前端（手往下壓水，水就往上推手）。這股力在重心前面，讓身體繞著轉：前端上、腳往下。身體變斜，胸口露出水少了浮力，整個人也往下沉；斜的身體擋的水變多。
-常見誤解：教案原寫「頭抬出水面那部分沒有浮力 → 腳沉」——方向推不通（少的浮力在前端，只會讓前端沉）。腳沉是因為手壓水撐起前端，不是因為頭沒有浮力。
-對應筆記：~/Documents/教育類/體育教材教法/整合試做/高中游泳探究教學教案_整合版.html 第 4 節〔分析〕（約第 545 行），也影響第 1 節〔分析〕（約第 225 行）的「抬頭時頭露出水面，那部分沒有浮力，轉得更快」；交接檔 inbox/待辦/高中游泳教案整合學弟版_待辦.md
-Artifact：
-引擎版本：無引擎（純 SVG＋原生 JS，不連外部資源）
-迭代紀錄：
-- 2026-12-08 v1（Claude）：三個步驟（平常游／只抬頭／抬頭＋手壓），每步解出靜力平衡（力平衡＋力矩平衡）的姿勢，切換時動畫過去並顯示「這一刻往哪邊轉」。人體數字沿用仰漂頁（7 塊、密度示意），腳上加一股固定往上的力代表打腳和往前游，大小調到「不抬頭時身體剛好平」。數值對參數很敏感，只給方向和大小感，不給精確數字。
-- 2026-12-08 v1.1（Claude）：使用者回饋「文字冗長、字太多」：先知道改成每條一行、操作說明縮成 3 條、模型簡化收進可展開區塊、右邊解釋縮短；單位全改中文。
--->
+
 <style>
 :root {
   --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
@@ -39,7 +28,7 @@ body {
 header { display: grid; gap: 4px; }
 .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
 h1 { font-size: 24px; line-height: 1.3; margin: 0; }
-.q { margin: 0; color: var(--muted); max-width: 65ch; }
+.q { margin: 0; color: var(--muted); max-width: 48em; text-wrap: pretty; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; min-width: 0; }
 .box h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 500; }
 .facts ol, .notes ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
@@ -73,13 +62,13 @@ table.res tr.on td { font-weight: 700; background: color-mix(in srgb, var(--c3) 
 .check { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
 .check input { width: 20px; height: 20px; }
 svg text { font-family: var(--font-body); }
-</style>
+</style><style>.prin-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px;padding:8px 16px 0;font:14px system-ui,sans-serif}.prin-nav a{color:#1e3a56;text-decoration:none;border:1px solid #c9d3de;border-radius:999px;padding:4px 12px;background:#fff}.prin-nav a:hover{background:#eef3f8}.prin-nav .sp{flex:1}.prin-nav .n{color:#6b7785}@media print{.prin-nav{display:none}}</style><nav class="prin-nav"><a href="./">☰ 原理動圖目錄</a><a href="../">教案</a><span class="sp"></span><span class="n">3 / 6</span><a href="3_拋繩.html">‹ 上一頁</a><a href="5_划手.html">下一頁 ›</a></nav>
 
 <div class="wrap">
   <header>
     <div class="eyebrow">體育 · 高中游泳第 4 節 · 抬頭換氣原理（給老師看）</div>
     <h1>抬頭換氣：腳為什麼會沉？</h1>
-    <p class="q">教案寫「頭抬出水沒有浮力，腳就往下掉」。一步一步看會發現：腳沉的原因在<b>手</b>。</p>
+    <p class="q">常見的說法是「頭抬出水沒有浮力，腳就往下掉」。一步一步看會發現：腳沉的原因在<b>手</b>。</p>
   </header>
 
   <section class="box facts">

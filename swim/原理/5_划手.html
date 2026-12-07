@@ -2,18 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>划手：只有往後推的那部分會讓人前進</title>
-<!--
-互動教材 metadata（AI 迭代前先讀這段；改版時更新「迭代紀錄」）
-概念：捷式划手時，水推手的力拆成「往前」和「往上／往下」兩部分；只有往前那部分讓人前進
-核心理解：水推手的方向＝手在水裡移動方向的反方向。手用一樣的速度走時，「往前推的總量」＝「手往後走了多遠」，「把身體往上撐的量」＝「手往下走了多遠」，「花的力氣」≈「手在水裡走的路」。入水到胸口這段手多半在往下壓；胸口到大腿這段幾乎都在往後推，所以划到胸口就抽手，等於丟掉最划算的那段。
-常見誤解：① 整段划手都在推人前進 ② 手划得越長（路越長）越好——直臂大圈路最長，但效率最差，最後一段還把身體往下拉
-對應筆記：~/Documents/教育類/體育教材教法/整合試做/高中游泳探究教學教案_整合版.html 第 5 節（發展一「划到胸口 vs 推到大腿」）；交接檔 inbox/待辦/高中游泳教案整合學弟版_待辦.md
-Artifact：
-引擎版本：無引擎（純 SVG＋原生 JS，不連外部資源，給 iPad 用 http.server 直接開）
-迭代紀錄：
-- 2026-12-08 v1（Claude）：側視圖、手沿三種划水路徑（推到大腿／划到胸口就抽／直臂大圈）移動，水推手的力拆成往前、往上下兩支箭頭；累計條；三種划法比較表。照 inbox/對話/2026_12_08_游泳教案原理動圖.md 任務單第 1 項。
-- 2026-12-08 v1.1（Claude）：使用者回饋「文字冗長、字太多」：先知道改成每條一行、操作說明縮成 3 條、模型簡化收進可展開區塊、右邊解釋縮短；單位全改中文。
--->
+
 <style>
 :root {
   --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
@@ -39,7 +28,7 @@ body {
 header { display: grid; gap: 4px; }
 .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
 h1 { font-size: 24px; line-height: 1.3; margin: 0; }
-.q { margin: 0; color: var(--muted); max-width: 65ch; }
+.q { margin: 0; color: var(--muted); max-width: 48em; text-wrap: pretty; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; }
 .box h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 500; }
 .facts ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
@@ -81,7 +70,7 @@ details summary { cursor: pointer; color: var(--fg); font-size: 15px; padding: 2
 details ol { margin: 6px 0 0; padding-left: 1.3em; }
 
 svg text { font-family: var(--font-body); }
-</style>
+</style><style>.prin-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px;padding:8px 16px 0;font:14px system-ui,sans-serif}.prin-nav a{color:#1e3a56;text-decoration:none;border:1px solid #c9d3de;border-radius:999px;padding:4px 12px;background:#fff}.prin-nav a:hover{background:#eef3f8}.prin-nav .sp{flex:1}.prin-nav .n{color:#6b7785}@media print{.prin-nav{display:none}}</style><nav class="prin-nav"><a href="./">☰ 原理動圖目錄</a><a href="../">教案</a><span class="sp"></span><span class="n">4 / 6</span><a href="4_抬頭換氣.html">‹ 上一頁</a><a href="7_配速.html">下一頁 ›</a></nav>
 
 <div class="wrap">
   <header>
@@ -345,7 +334,7 @@ function compare(k) {
     line(gUp, ex, h[1], ex, ey, showF && showU);
     const put = (t, x, y, s, anchor = "start") => { t.setAttribute("x", sx(x)); t.setAttribute("y", sy(y)); t.setAttribute("text-anchor", anchor); t.textContent = s; };
     put(tTot, ex + (f.fx >= 0 ? 0.02 : -0.02), ey + (f.fy >= 0 ? 0.02 : -0.05), "水推手", f.fx >= 0 ? "start" : "end");
-    put(tFwd, h[0] + f.fx * FL / 2, h[1] + (f.fy > 0 ? -0.06 : 0.05), showF ? (f.fx >= 0 ? "往前" : "往後（扯後腿）") : "", "middle");
+    put(tFwd, h[0] + f.fx * FL / 2, h[1] + (f.fy > 0 ? -0.1 : 0.08), showF ? (f.fx >= 0 ? "往前" : "往後（扯後腿）") : "", "middle");
     put(tUp, h[0] + (f.fx >= 0 ? -0.045 : 0.045), h[1] + f.fy * FL / 2, showU ? (f.fy >= 0 ? "往上撐" : "往下拉") : "", f.fx >= 0 ? "end" : "start");
 
     // 累計條
