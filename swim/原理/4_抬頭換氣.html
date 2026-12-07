@@ -1,0 +1,348 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>抬頭換氣：為什麼腳會沉</title>
+<!--
+互動教材 metadata（AI 迭代前先讀這段；改版時更新「迭代紀錄」）
+概念：俯臥游泳時抬頭換氣，身體為什麼變斜、腳往下沉
+核心理解：頭露出水面只會讓「前端」少了浮力，力矩是讓前端往下（腳反而往上），嘴巴還是在水下。要讓嘴巴出水，得有一股往上的力撐在身體前端（手往下壓水，水就往上推手）。這股力在重心前面，讓身體繞著轉：前端上、腳往下。身體變斜，胸口露出水少了浮力，整個人也往下沉；斜的身體擋的水變多。
+常見誤解：教案原寫「頭抬出水面那部分沒有浮力 → 腳沉」——方向推不通（少的浮力在前端，只會讓前端沉）。腳沉是因為手壓水撐起前端，不是因為頭沒有浮力。
+對應筆記：~/Documents/教育類/體育教材教法/整合試做/高中游泳探究教學教案_整合版.html 第 4 節〔分析〕（約第 545 行），也影響第 1 節〔分析〕（約第 225 行）的「抬頭時頭露出水面，那部分沒有浮力，轉得更快」；交接檔 inbox/待辦/高中游泳教案整合學弟版_待辦.md
+Artifact：
+引擎版本：無引擎（純 SVG＋原生 JS，不連外部資源）
+迭代紀錄：
+- 2026-12-08 v1（Claude）：三個步驟（平常游／只抬頭／抬頭＋手壓），每步解出靜力平衡（力平衡＋力矩平衡）的姿勢，切換時動畫過去並顯示「這一刻往哪邊轉」。人體數字沿用仰漂頁（7 塊、密度示意），腳上加一股固定往上的力代表打腳和往前游，大小調到「不抬頭時身體剛好平」。數值對參數很敏感，只給方向和大小感，不給精確數字。
+- 2026-12-08 v1.1（Claude）：使用者回饋「文字冗長、字太多」：先知道改成每條一行、操作說明縮成 3 條、模型簡化收進可展開區塊、右邊解釋縮短；單位全改中文。
+-->
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
+  --line: #d9dee6; --grid: #e7ebf0; --water: #2a68b0;
+  --c1: #c4432f; --c2: #2a68b0; --c3: #b7791f;
+  --font-body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b4; --line: #2c3542; --grid: #232b36;
+    --water: #6fa8f0; --c1: #f07a63; --c2: #6fa8f0; --c3: #e3b04b; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.65;
+  padding: 20px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: 24px; line-height: 1.3; margin: 0; }
+.q { margin: 0; color: var(--muted); max-width: 65ch; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; min-width: 0; }
+.box h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 500; }
+.facts ol, .notes ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+details { color: var(--muted); font-size: 14px; }
+details summary { cursor: pointer; color: var(--fg); font-size: 15px; padding: 2px 0; }
+details ol { margin: 6px 0 0; padding-left: 1.3em; }
+
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.board svg { display: block; width: 100%; height: auto; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+button {
+  font: inherit; font-size: 14px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+button[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); font-weight: 700; }
+.nav { display: flex; gap: 8px; }
+.nav button { flex: 1; }
+.k1 { color: var(--c1); } .k2 { color: var(--c2); } .k3 { color: var(--c3); }
+.mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.msg { background: color-mix(in srgb, var(--c3) 14%, transparent); border-left: 3px solid var(--c3); padding: 8px 12px; border-radius: 4px; }
+.small { font-size: 13px; color: var(--muted); }
+.big { font-size: 17px; font-weight: 700; }
+table.res { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.res th, table.res td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.res th:first-child, table.res td:first-child { text-align: left; }
+table.res td { font-family: var(--font-num); }
+table.res tr.on td { font-weight: 700; background: color-mix(in srgb, var(--c3) 10%, transparent); }
+.check { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.check input { width: 20px; height: 20px; }
+svg text { font-family: var(--font-body); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">體育 · 高中游泳第 4 節 · 抬頭換氣原理（給老師看）</div>
+    <h1>抬頭換氣：腳為什麼會沉？</h1>
+    <p class="q">教案寫「頭抬出水沒有浮力，腳就往下掉」。一步一步看會發現：腳沉的原因在<b>手</b>。</p>
+  </header>
+
+  <section class="box facts">
+    <ol>
+      <li><b>露出水面的部分沒有浮力</b>，重量還在。</li>
+      <li><b>力推在重心前面往上 → 前端上、腳往下</b>（像翹翹板）。</li>
+      <li>人幾乎和水一樣重：<b>身體轉很容易，整個人抬高很難</b>。</li>
+    </ol>
+  </section>
+
+  <div class="board" id="board" aria-label="側視圖：人往右游、臉朝下；藍色細箭頭是每塊身體的浮力，紅色是體重，黃色是手壓水得到的往上力"></div>
+
+  <div class="main">
+    <div class="box">
+      <h2>一步一步看</h2>
+      <div class="steps" id="steps"></div>
+      <div class="nav"><button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button></div>
+      <label class="check"><input type="checkbox" id="ghost" checked> 顯示「平常游」的身體（虛線）</label>
+      <label class="check"><input type="checkbox" id="each" checked> 顯示每塊身體的浮力（藍色細箭頭）</label>
+      <div id="instant"></div>
+    </div>
+    <div class="box" id="readout"></div>
+  </div>
+
+  <section class="box notes">
+    <h2>這樣看</h2>
+    <ol>
+      <li><b>只抬頭：</b>頭少了浮力，前端往下轉，嘴巴還在水下。</li>
+      <li><b>手往下壓水：</b>水把手往上推（黃色），在重心很前面 → 前端上、腳沉。</li>
+      <li>身體一斜，胸口露出水少了浮力，整個人也往下沉；擋水高度變快兩倍。</li>
+    </ol>
+    <details><summary>這頁省略了什麼（簡化模型）</summary><ol>
+      <li>身體當成硬的一直線、分 7 塊（數字沿用仰漂頁），頭可繞脖子抬 60°。</li>
+      <li>腳上一股固定往上的力代表打腳，調到「不抬頭時身體剛好平」；真實的人抬頭時腳常常停，沉更多。</li>
+      <li>只算停住的平衡，沒算往前游時水托起身體的力。人和水幾乎一樣重，數字很敏感，只看方向。</li>
+    </ol></details>
+  </section>
+</div>
+
+<script>
+// ===== 物理（獨立，不碰 DOM）=====
+// s：從頭頂往腳量（公尺）；θ：身體斜的角度（正＝頭高腳低）；X 往前（往頭）為正；水面 Y = 0；力用公斤重
+const AIR = 3.5;
+const SEG = [
+  { name: "胸腔", m: 12.0, rho: 1.05, s: 0.38, h: 0.24, lungs: true },
+  { name: "腹部與骨盆", m: 14.0, rho: 1.02, s: 0.62, h: 0.22 },
+  { name: "上臂", m: 3.2, rho: 1.07, s: -0.08, h: 0.09, arm: true },
+  { name: "前臂與手", m: 2.6, rho: 1.11, s: -0.36, h: 0.07, arm: true },
+  { name: "大腿", m: 17.0, rho: 1.05, s: 0.98, h: 0.16 },
+  { name: "小腿與腳", m: 7.0, rho: 1.09, s: 1.38, h: 0.10 },
+];
+const HEAD = { name: "頭", m: 4.2, rho: 1.10, h: 0.19, neck: 0.22, r: 0.11 };
+const S_HAND = -0.45, S_KICK = 1.45, S_FEET = 1.62;
+const M = SEG.reduce((a, s) => a + s.m, 0) + HEAD.m;
+const SG = (HEAD.m * (HEAD.neck - HEAD.r) + SEG.reduce((a, g) => a + g.m * g.s, 0)) / M;  // 參考點：身體軸上的重心
+function pose(Yg, th, phi) {
+  const c = Math.cos(th), sn = Math.sin(th);
+  const at = (s) => ({ X: -(s - SG) * c, Y: Yg - (s - SG) * sn });
+  const segs = SEG.map((g) => ({ ...g, V: g.m / g.rho + (g.lungs ? AIR : 0), ...at(g.s) }));
+  const n = at(HEAD.neck), a = th + phi;
+  const hc = { X: n.X + HEAD.r * Math.cos(a), Y: n.Y + HEAD.r * Math.sin(a) };
+  segs.push({ ...HEAD, V: HEAD.m / HEAD.rho, ...hc, head: true, a });
+  const mouth = { X: hc.X + 0.06 * Math.cos(a) + 0.05 * Math.sin(a), Y: hc.Y + 0.06 * Math.sin(a) - 0.05 * Math.cos(a) };
+  for (const g of segs) { g.frac = Math.min(1, Math.max(0, -(g.Y - g.h / 2) / g.h)); g.B = g.V * g.frac; }
+  let mx = 0, my = 0;
+  for (const g of segs) { mx += g.m * g.X; my += g.m * g.Y; }
+  return { segs, mouth, neck: n, hand: at(S_HAND), kick: at(S_KICK), feet: at(S_FEET), at, G: { X: mx / M, Y: my / M } };
+}
+function forces(Yg, th, phi, F, K) {
+  const p = pose(Yg, th, phi);
+  let Fz = -M + F + K, T = 0, B = 0, bx = 0;
+  for (const g of p.segs) { Fz += g.B; B += g.B; bx += g.B * g.X; T += (g.B - g.m) * g.X; }
+  T += F * p.hand.X + K * p.kick.X;
+  return { Fz, T, B, C: { X: bx / B }, p };   // T > 0：前端往上轉
+}
+function solve(phi, F, K, init) {
+  let [Y, th] = init;
+  for (let i = 0; i < 400; i++) {
+    const r = forces(Y, th, phi, F, K), e = 1e-5;
+    if (Math.abs(r.Fz) < 1e-8 && Math.abs(r.T) < 1e-8) break;
+    const rY = forces(Y + e, th, phi, F, K), rT = forces(Y, th + e, phi, F, K);
+    const a = (rY.Fz - r.Fz) / e, b = (rT.Fz - r.Fz) / e, c = (rY.T - r.T) / e, d = (rT.T - r.T) / e;
+    const det = a * d - b * c; if (Math.abs(det) < 1e-12) break;
+    const dY = -(d * r.Fz - b * r.T) / det, dth = -(-c * r.Fz + a * r.T) / det;
+    const sc = Math.min(1, 0.02 / Math.abs(dY || 1e-9), 0.03 / Math.abs(dth || 1e-9));
+    Y += dY * sc; th += dth * sc;
+  }
+  return { Y, th };
+}
+// 校準打腳的力 K：不抬頭、手不壓時身體剛好平
+const CAL = (() => {
+  let Y = 0, K = 0;
+  for (let i = 0; i < 200; i++) {
+    const f = (Y, K) => forces(Y, 0, 0, 0, K), r = f(Y, K), e = 1e-5, rY = f(Y + e, K), rK = f(Y, K + e);
+    const a = (rY.Fz - r.Fz) / e, b = (rK.Fz - r.Fz) / e, c = (rY.T - r.T) / e, d = (rK.T - r.T) / e, det = a * d - b * c;
+    Y += -(d * r.Fz - b * r.T) / det; K += -(-c * r.Fz + a * r.T) / det;
+  }
+  return { Y, K };
+})();
+const PHI_UP = 60 * Math.PI / 180, F_PRESS = 0.8;
+const STEPS = [
+  { name: "平常游", phi: 0, F: 0 },
+  { name: "只把頭抬起來", phi: PHI_UP, F: 0 },
+  { name: "手往下壓水", phi: PHI_UP, F: F_PRESS },
+];
+// 依序解（每一步從上一步的姿勢開始找，跟真實的動作順序一樣）
+let prev = [CAL.Y, 0];
+for (const st of STEPS) { const r = solve(st.phi, st.F, CAL.K, prev); st.Y = r.Y; st.th = r.th; prev = [r.Y, r.th]; }
+// 每一步「剛做動作的那一刻」：用上一步的姿勢、這一步的動作，算淨力和力矩
+STEPS.forEach((st, i) => {
+  const from = STEPS[Math.max(0, i - 1)];
+  st.instant = i === 0 ? null : forces(from.Y, from.th, st.phi, st.F, CAL.K);
+});
+function stats(st) {
+  const r = forces(st.Y, st.th, st.phi, st.F, CAL.K), p = r.p;
+  let top = -Infinity, bot = Infinity;
+  for (const g of p.segs) if (!g.arm) { top = Math.max(top, g.Y + g.h / 2); bot = Math.min(bot, g.Y - g.h / 2); }
+  return { mouth: p.mouth.Y * 100, feet: p.feet.Y * 100, deg: st.th * 180 / Math.PI, Gy: p.G.Y * 100, wall: (top - bot) * 100, B: r.B, p, C: r.C };
+}
+</script>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const fmt = (v, d = 0) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
+  const S = { i: 0, anim: null, cur: { Y: STEPS[0].Y, th: STEPS[0].th, phi: 0, F: 0 } };
+  const base = stats(STEPS[0]);
+  const MSG = [
+    "平常游：臉朝下，打腳把腳撐住，身體是平的。嘴巴在水下。",
+    "只抬頭：頭的浮力少了，前端往下轉、腳往上。嘴巴還在水下。",
+    "手往下壓水：水把手往上推 → 前端上來、嘴巴出水；腳沉下去，整個人也往下沉。",
+  ];
+
+  // SVG：X ∈ [-1.12, 1.30]，Y ∈ [-0.90, 0.32]，1 公尺 = 400 px
+  const SC = 400, X0 = -1.12, Y1 = 0.32, W = 2.42 * SC, H = 1.22 * SC;
+  const sx = (x) => (x - X0) * SC, sy = (y) => (Y1 - y) * SC;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, $("board"));
+  const defs = el("defs", {}, svg);
+  for (const [id, c] of [["a1", "var(--c1)"], ["a2", "var(--c2)"], ["a3", "var(--c3)"], ["af", "var(--fg)"], ["am", "var(--muted)"]]) {
+    const m = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 4.5, markerHeight: 4.5, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+  }
+  el("rect", { x: 0, y: sy(0), width: W, height: H, fill: "var(--water)", "fill-opacity": 0.12 }, svg);
+  el("line", { x1: 0, y1: sy(0), x2: W, y2: sy(0), stroke: "var(--water)", "stroke-width": 2 }, svg);
+  el("text", { x: 12, y: sy(0) - 8, "font-size": 15, fill: "var(--muted)" }, svg).textContent = "水面";
+  el("line", { x1: sx(-1.07), y1: sy(0.27), x2: sx(-0.77), y2: sy(0.27), stroke: "var(--muted)", "stroke-width": 2, "marker-end": "url(#am)" }, svg);
+  el("text", { x: sx(-0.75), y: sy(0.27) + 5, "font-size": 14, fill: "var(--muted)" }, svg).textContent = "游的方向";
+  const ghostG = el("g", { fill: "none", stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "5 5" }, svg);
+  const bodyG = el("g", {}, svg);
+  const arrG = el("g", {}, svg);
+  const labG = el("g", {}, svg);
+
+  function drawBody(g, st, ghost) {
+    const r = forces(st.Y, st.th, st.phi, st.F, CAL.K), p = r.p;
+    const c = Math.cos(st.th), sn = Math.sin(st.th);
+    const rect = (s0, s1, h, extra = {}) => {
+      const a = p.at(s0), b = p.at(s1), nx = -sn * h / 2, ny = c * h / 2;   // 法向量（往身體上方）
+      const pts = [[a.X + nx, a.Y + ny], [b.X + nx, b.Y + ny], [b.X - nx, b.Y - ny], [a.X - nx, a.Y - ny]];
+      return el("polygon", { points: pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" "), "stroke-linejoin": "round", ...extra }, g);
+    };
+    const fill = ghost ? {} : { fill: "var(--line)", stroke: "var(--muted)", "stroke-width": 1.5 };
+    rect(HEAD.neck - 0.02, 0.50, 0.24, fill); rect(0.50, 0.78, 0.22, fill); rect(0.78, 1.18, 0.16, fill); rect(1.18, 1.62, 0.10, fill);
+    rect(-0.50, 0.10, 0.07, ghost ? {} : { fill: "var(--line)", stroke: "var(--muted)", "stroke-width": 1.2, "fill-opacity": 0.8 });
+    const hd = p.segs.find((x) => x.head);
+    el("circle", { cx: sx(hd.X), cy: sy(hd.Y), r: HEAD.h / 2 * SC, ...(ghost ? {} : { fill: "var(--line)", stroke: "var(--muted)", "stroke-width": 1.5 }) }, g);
+    if (!ghost) {
+      el("circle", { cx: sx(p.mouth.X), cy: sy(p.mouth.Y), r: 5, fill: p.mouth.Y > 0 ? "var(--c2)" : "var(--muted)" }, g);
+    }
+    return { r, p, hd };
+  }
+
+  function arrow(x, y, dx, dy, color, mk, w = 3) {
+    el("line", { x1: sx(x), y1: sy(y), x2: sx(x + dx), y2: sy(y + dy), stroke: color, "stroke-width": w, "marker-end": `url(#${mk})` }, arrG);
+  }
+  const text = (x, y, s, color, anchor = "start", size = 14, weight = 700) => { const t = el("text", { x: sx(x), y: sy(y), fill: color, "text-anchor": anchor, "font-size": size, "font-weight": weight }, labG); t.textContent = s; return t; };
+  const LEN = 0.011;   // 藍、紅箭頭：每公斤重畫多長（公尺），同一個比例
+
+  function draw() {
+    const st = S.cur;
+    ghostG.innerHTML = ""; bodyG.innerHTML = ""; arrG.innerHTML = ""; labG.innerHTML = "";
+    if ($("ghost").checked && S.i > 0) drawBody(ghostG, STEPS[0], true);
+    const { r, p, hd } = drawBody(bodyG, st, false);
+    // 每塊的浮力
+    if ($("each").checked) for (const g of p.segs) if (g.B > 0.05) arrow(g.X, g.Y, 0, g.B * LEN, "var(--c2)", "a2", 2.5);
+    if ($("each").checked) {
+      const hb = p.segs.find((x) => x.head).B;
+      text(hd.X, hd.Y + 0.17, `頭的浮力 ${fmt(hb, 1)} 公斤重`, "var(--c2)", "middle", 14);
+    }
+    // 體重：重心
+    arrow(p.G.X, p.G.Y, 0, -M * LEN, "var(--c1)", "a1", 4);
+    el("circle", { cx: sx(p.G.X), cy: sy(p.G.Y), r: 6, fill: "var(--c1)" }, arrG);
+    text(p.G.X + 0.03, p.G.Y - M * LEN + 0.04, "體重（重心）", "var(--c1)");
+    // 手壓水 → 水推手（往上）
+    if (st.F > 0.01) {
+      arrow(p.hand.X, p.hand.Y - 0.16, 0, 0.13, "var(--c3)", "a3", 5);
+      text(p.hand.X, p.hand.Y - 0.21, "水把手往上推", "var(--c3)", "middle");
+    }
+    // 打腳
+    arrow(p.kick.X, p.kick.Y - 0.12, 0, 0.09, "var(--muted)", "am", 3);
+    text(p.kick.X, p.kick.Y - 0.16, "打腳", "var(--muted)", "middle", 13, 500);
+    // 嘴巴
+    text(p.mouth.X + 0.04, p.mouth.Y - 0.035, p.mouth.Y > 0 ? "嘴巴出水" : "嘴巴在水下", p.mouth.Y > 0 ? "var(--c2)" : "var(--muted)", "start", 13, 500);
+    // 這一刻往哪邊轉（動畫中）
+    if (S.anim && STEPS[S.i].instant) {
+      const T = STEPS[S.i].instant.T, up = T > 0, R = 0.3, gx = p.G.X, gy = p.G.Y;
+      const a0 = up ? 0.15 : -0.15, a1 = up ? 0.9 : -0.9;
+      const pts = []; for (let k = 0; k <= 16; k++) { const a = a0 + (a1 - a0) * k / 16; pts.push(`${sx(gx + R * Math.cos(a))},${sy(gy + R * Math.sin(a))}`); }
+      el("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--fg)", "stroke-width": 3.5, "marker-end": "url(#af)" }, arrG);
+      text(gx + R * Math.cos(a1) + 0.03, gy + R * Math.sin(a1) + (up ? 0.04 : -0.06), up ? "前端往上轉" : "前端往下轉", "var(--fg)", "start", 15);
+    }
+  }
+
+  // ===== 控制 =====
+  STEPS.forEach((st, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = `${i + 1}. ${st.name}`;
+    b.addEventListener("click", () => go(i));
+    $("steps").append(b);
+  });
+  $("prev").addEventListener("click", () => go(Math.max(0, S.i - 1)));
+  $("next").addEventListener("click", () => go(Math.min(STEPS.length - 1, S.i + 1)));
+  $("ghost").addEventListener("change", draw); $("each").addEventListener("change", draw);
+  function go(i) {
+    const from = { ...S.cur }, to = STEPS[i];
+    S.i = i; cancelAnimationFrame(S.anim?.raf);
+    const t0 = performance.now(), DUR = 1600;
+    S.anim = {};
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / DUR), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+      // 動作（頭、手）先做完，身體再慢慢轉到新的平衡
+      const ua = Math.min(1, u * 3);
+      S.cur = { Y: from.Y + (to.Y - from.Y) * e, th: from.th + (to.th - from.th) * e, phi: from.phi + (to.phi - from.phi) * ua, F: from.F + (to.F - from.F) * ua };
+      draw();
+      if (u < 1) S.anim.raf = requestAnimationFrame(step);
+      else { S.anim = null; S.cur = { Y: to.Y, th: to.th, phi: to.phi, F: to.F }; draw(); }
+    };
+    S.anim.raf = requestAnimationFrame(step);
+    readout();
+  }
+
+  function readout() {
+    const i = S.i, st = STEPS[i];
+    document.querySelectorAll("#steps button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    $("prev").disabled = i === 0; $("next").disabled = i === STEPS.length - 1;
+    const ins = st.instant;
+    $("instant").innerHTML = ins ? `<h2>剛做這個動作的那一刻（身體還沒動）</h2>
+      <div>對重心的力矩：<b>${ins.T > 0 ? "前端往上轉" : "前端往下轉"}</b>（${fmt(Math.abs(ins.T) * 100)} 公斤重·公分）</div>
+      <div>上下的力：${Math.abs(ins.Fz) < 0.05 ? "差不多平衡" : ins.Fz > 0 ? `往上多 ${fmt(ins.Fz, 1)} 公斤重` : `往下多 ${fmt(-ins.Fz, 1)} 公斤重 → 整個人往下沉`}</div>
+      <div class="small">${i === 1 ? "少掉的浮力在重心前面 → 前端往下。" : "力不大，但離重心約 1 公尺，很會轉。"}</div>` : "";
+    const rows = STEPS.map((s, k) => { const q = stats(s); return `<tr class="${k === i ? "on" : ""}"><td>${k + 1}. ${s.name}</td><td>${fmt(q.mouth)}</td><td>${fmt(q.feet - base.feet)}</td><td>${fmt(q.deg, 1)}°</td><td>${fmt(q.wall)}</td></tr>`; }).join("");
+    const q = stats(st);
+    $("readout").innerHTML = `
+      <div class="msg">${MSG[i]}</div>
+      <div class="big">${q.mouth > 0 ? `<span class="k2">嘴巴出水 ${fmt(q.mouth)} 公分</span>，可以吸氣` : `嘴巴在水下 ${fmt(-q.mouth)} 公分，吸不到氣`}</div>
+      <h2>三步比較（示意數字）</h2>
+      <table class="res">
+        <tr><th></th><th>嘴巴高度</th><th>腳比平常</th><th>身體斜</th><th>擋水高度</th></tr>
+        ${rows}
+      </table>
+      <div class="small">單位公分。嘴巴：正的在水面上。腳：負的是更低。擋水高度：從正前方看身體多高。手只壓了 ${fmt(F_PRESS, 1)} 公斤重。</div>`;
+  }
+  readout(); draw();
+})();
+</script>

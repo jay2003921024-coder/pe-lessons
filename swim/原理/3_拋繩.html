@@ -1,0 +1,252 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拋繩：低手拋和高手拋差在哪</title>
+<!--
+互動教材 metadata（AI 迭代前先讀這段；改版時更新「迭代紀錄」）
+概念：拋救援繩（寶特瓶）時，放手時間的誤差怎麼變成落點的誤差；低手拋 vs 高手拋
+核心理解：手臂繞肩膀轉，放手早一點、晚一點，瓶子飛出去的方向就不一樣。低手晚放：方向變高、出手點變前，兩個都讓瓶子飛更遠（加在一起）；高手晚放：出手點變前（更遠），方向卻變低（更近），互相抵掉一部分。所以同樣力氣，高手的落點範圍反而稍窄。真正影響大的是力氣：輕輕拋、往斜上拋，放早放晚都還會中。
+常見誤解：教案第 3 節〔分析〕「低手比較準：……高手要抓放手的時間」——用放手時間推不出低手比較準（模擬結果照實呈現）
+對應筆記：~/Documents/教育類/體育教材教法/整合試做/高中游泳探究教學教案_整合版.html 第 3 節（約第 441–454 行：呼拉圈在 8 公尺，低手拋 vs 高手拋）；交接檔 inbox/待辦/高中游泳教案整合學弟版_待辦.md
+Artifact：
+引擎版本：無引擎（純 SVG＋原生 JS，不連外部資源）
+迭代紀錄：
+- 2026-12-08 v1（Claude）：單一側視圖＋拋法／弧線／速度／放手早晚四個控制＋四種組合比較表。
+- 2026-12-08 v2（Claude）：使用者回饋「看不太懂、不知道高手拋跟低手拋有什麼差」、字太多、單位要中文。改成上下兩張圖（低手、高手）同時拋，播放時看得到手臂怎麼擺；每張圖只畫三條線（剛好、早 5 毫秒、晚 5 毫秒）；控制只剩三個力氣按鈕；表格和「高弧線」選項拿掉；說明收進可展開區塊。
+-->
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
+  --line: #d9dee6; --grid: #e7ebf0; --water: #2a68b0;
+  --c1: #c4432f; --c2: #2a68b0; --c3: #b7791f;
+  --font-body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b4; --line: #2c3542; --grid: #232b36;
+    --water: #6fa8f0; --c1: #f07a63; --c2: #6fa8f0; --c3: #e3b04b; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding: 20px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 14px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: 24px; line-height: 1.3; margin: 2px 0 0; }
+.q { margin: 4px 0 0; color: var(--muted); }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: repeat(3, 1fr) 1.2fr; gap: 8px; }
+@media (max-width: 600px) { .bar { grid-template-columns: repeat(3, 1fr); } .bar .play { grid-column: 1 / -1; } }
+button {
+  font: inherit; font-size: 15px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-height: 46px;
+  -webkit-tap-highlight-color: transparent;
+}
+button[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); font-weight: 700; }
+button.play { background: var(--fg); color: var(--surface); font-weight: 700; border-color: var(--fg); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.panel h2 { margin: 0; padding: 10px 14px 0; font-size: 17px; }
+.panel h2 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+.panel svg { display: block; width: 100%; height: auto; }
+.result { padding: 0 14px 12px; font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 4px; }
+.k1 { color: var(--c1); } .k2 { color: var(--c2); } .k3 { color: var(--c3); }
+.big { font-size: 18px; font-weight: 700; }
+.msg { background: color-mix(in srgb, var(--c3) 14%, transparent); border-left: 3px solid var(--c3); padding: 8px 12px; border-radius: 4px; }
+details { color: var(--muted); font-size: 14px; }
+details summary { cursor: pointer; color: var(--fg); font-size: 15px; padding: 4px 0; }
+details ol { margin: 6px 0; padding-left: 1.3em; }
+svg text { font-family: var(--font-body); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">體育 · 高中游泳第 3 節 · 拋繩原理</div>
+    <h1>低手拋、高手拋：放手早一點晚一點，差多少？</h1>
+    <p class="q">按「播放」看兩種拋法。三條線：<b>剛好放手</b>、<span class="k2"><b>早放</b></span>、<span class="k1"><b>晚放</b></span>（各差 5 毫秒＝千分之五秒）。三條線落點越集中，越不怕放錯時間。</p>
+  </header>
+
+  <div class="box">
+    <div class="bar" id="bar"></div>
+    <div class="legend"><span><i style="border-color:var(--fg)"></i>剛好放手</span><span><i style="border-color:var(--c2)"></i>早放 5 毫秒</span><span><i style="border-color:var(--c1)"></i>晚放 5 毫秒</span><span><i style="border-color:var(--c3)"></i>呼拉圈（8 公尺）</span></div>
+  </div>
+
+  <section class="panel"><h2>低手拋 <small>手從下面往前擺上來，在腰的高度放手</small></h2><div id="under"></div><div class="result" id="r-under"></div></section>
+  <section class="panel"><h2>高手拋 <small>手從肩膀後面甩過頭，在頭的高度放手</small></h2><div id="over"></div><div class="result" id="r-over"></div></section>
+
+  <div class="box" id="summary"></div>
+
+  <details class="box">
+    <summary>教案說「低手比較準」，那是為什麼？</summary>
+    <p>這頁只看「放手時間差一點，落點差多少」，在這一點上低手沒有比較好。低手在課堂上比較準，可能是別的原因（都<b>還沒驗證</b>）：</p>
+    <ol>
+      <li>低手的手前後擺，方向對著目標，比較不會往左右偏（這頁只看前後）。</li>
+      <li>低手自然拋得比較輕、比較高，剛好是不怕放錯時間的拋法。</li>
+      <li>低手可以側身、重心壓低，比較不會被繩子拉下水。</li>
+    </ol>
+  </details>
+  <details class="box">
+    <summary>這頁省略了什麼（簡化模型）</summary>
+    <ol>
+      <li>手臂當成一根 0.7 公尺的直棒，繞肩膀用一樣的速度轉；肩膀離地 1.4 公尺。</li>
+      <li>瓶子出手以後只受重力，沒算空氣和繩子拉扯；呼拉圈和地面一樣高、半徑 0.4 公尺。</li>
+      <li>兩種拋法都選「比較平」的那條弧線（同樣力氣要拋到 8 公尺，有平、高兩種角度）。</li>
+    </ol>
+  </details>
+</div>
+
+<script>
+// ===== 物理（獨立，不碰 DOM）=====
+const G = 9.8, SH = 1.4, ARM = 0.7, D = 8, HOOP = 0.4, ERR_MS = 5;
+// 低手：a＝從正下方往前擺的角度；高手：a＝從正上方往前轉的角度
+function release(kind, a, v) {
+  if (kind === "under") return { x: ARM * Math.sin(a), y: SH - ARM * Math.cos(a), ang: a, v };
+  return { x: ARM * Math.sin(a), y: SH + ARM * Math.cos(a), ang: -a, v };
+}
+function flight(r) {
+  const vx = r.v * Math.cos(r.ang), vy = r.v * Math.sin(r.ang);
+  const t = (vy + Math.sqrt(vy * vy + 2 * G * r.y)) / G;
+  return { land: r.x + vx * t, t, vx, vy };
+}
+const dist = (kind, a, v) => flight(release(kind, a, v)).land;
+const RANGE = { under: [-0.3, 89 * Math.PI / 180], over: [-89 * Math.PI / 180, 60 * Math.PI / 180] };
+// 「比較平」的那個剛好落在 8 公尺的手臂角
+function aim(kind, v) {
+  const [lo, hi] = RANGE[kind], N = 3000, out = [];
+  let pa = lo, pd = dist(kind, lo, v) - D;
+  for (let i = 1; i <= N; i++) {
+    const a = lo + (hi - lo) * i / N, d = dist(kind, a, v) - D;
+    if ((d > 0) !== (pd > 0)) { let l = pa, h = a; for (let k = 0; k < 50; k++) { const m = (l + h) / 2; ((dist(kind, m, v) - D > 0) === (pd > 0)) ? (l = m) : (h = m); } out.push((l + h) / 2); }
+    pa = a; pd = d;
+  }
+  out.sort((p, q) => release(kind, p, v).ang - release(kind, q, v).ang);
+  return out[0];
+}
+function throwOf(kind, v) {
+  const a = aim(kind, v), w = v / ARM;
+  const at = (ms) => { const r = release(kind, a + w * ms / 1000, v); return { r, f: flight(r) }; };
+  return { a, w, exact: at(0), early: at(-ERR_MS), late: at(ERR_MS) };
+}
+</script>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const fmt = (v, d = 1) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
+  const SPEEDS = [["輕輕拋", 8.6], ["中等", 9.5], ["用力丟", 12]];
+  const S = { v: 8.6, t: null };
+  for (const [name, v] of SPEEDS) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.dataset.v = v;
+    b.addEventListener("click", () => { S.v = v; S.t = null; build(); draw(); });
+    $("bar").append(b);
+  }
+  const play = document.createElement("button"); play.type = "button"; play.className = "play"; play.textContent = "播放";
+  $("bar").append(play);
+
+  // 每張圖：x ∈ [-1.0, 9.8]，y ∈ [-0.7, 3.0]
+  const SC = 80, X0 = -1.0, Y1 = 3.0, W = 10.8 * SC, H = 3.7 * SC;
+  const sx = (x) => (x - X0) * SC, sy = (y) => (Y1 - y) * SC;
+  const P = {};
+  for (const kind of ["under", "over"]) {
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, $(kind));
+    el("rect", { x: 0, y: sy(0), width: sx(0.6), height: H, fill: "var(--line)" }, svg);
+    el("rect", { x: sx(0.6), y: sy(0), width: W, height: H, fill: "var(--water)", "fill-opacity": 0.13 }, svg);
+    el("line", { x1: sx(0.6), y1: sy(0), x2: W, y2: sy(0), stroke: "var(--water)", "stroke-width": 2 }, svg);
+    for (let d = 2; d <= 6; d += 2) el("text", { x: sx(d), y: sy(0) + 22, "text-anchor": "middle", "font-size": 15, fill: "var(--muted)" }, svg).textContent = d + " 公尺";
+    el("rect", { x: sx(D - HOOP), y: sy(0) - 8, width: HOOP * 2 * SC, height: 16, rx: 8, fill: "var(--c3)", "fill-opacity": 0.35, stroke: "var(--c3)", "stroke-width": 2.5 }, svg);
+    // 人
+    const person = el("g", { stroke: "var(--fg)", "stroke-width": 4, "stroke-linecap": "round", fill: "none" }, svg);
+    el("line", { x1: sx(0), y1: sy(SH), x2: sx(-0.05), y2: sy(0.85) }, person);
+    el("line", { x1: sx(-0.05), y1: sy(0.85), x2: sx(-0.25), y2: sy(0) }, person);
+    el("line", { x1: sx(-0.05), y1: sy(0.85), x2: sx(0.2), y2: sy(0) }, person);
+    el("circle", { cx: sx(-0.02), cy: sy(SH + 0.22), r: 0.15 * SC, fill: "var(--surface)" }, person);
+    const swing = el("path", { fill: "none", stroke: "var(--c3)", "stroke-width": 7, "stroke-opacity": 0.35, "stroke-linecap": "round" }, svg);
+    const lines = {
+      early: el("polyline", { fill: "none", stroke: "var(--c2)", "stroke-width": 2.5 }, svg),
+      late: el("polyline", { fill: "none", stroke: "var(--c1)", "stroke-width": 2.5 }, svg),
+      exact: el("polyline", { fill: "none", stroke: "var(--fg)", "stroke-width": 3.5 }, svg),
+    };
+    const marks = {
+      early: el("circle", { r: 7, fill: "var(--c2)" }, svg),
+      late: el("circle", { r: 7, fill: "var(--c1)" }, svg),
+    };
+    const span = el("line", { stroke: "var(--fg)", "stroke-width": 2 }, svg);
+    const spanTxt = el("text", { "font-size": 16, "font-weight": 700, fill: "var(--fg)", "text-anchor": "middle" }, svg);
+    const arm = el("line", { stroke: "var(--fg)", "stroke-width": 6, "stroke-linecap": "round" }, svg);
+    const bottle = el("circle", { r: 9, fill: "var(--c3)", stroke: "var(--fg)", "stroke-width": 1.5 }, svg);
+    P[kind] = { svg, swing, lines, marks, span, spanTxt, arm, bottle };
+  }
+
+  let T = {};
+  const pts = (r, f, upto = 1) => {
+    const out = [];
+    for (let i = 0; i <= 40; i++) { const t = f.t * upto * i / 40; out.push(`${sx(r.x + f.vx * t)},${sy(Math.max(-0.7, r.y + f.vy * t - G * t * t / 2))}`); }
+    return out.join(" ");
+  };
+  function build() {
+    T = { under: throwOf("under", S.v), over: throwOf("over", S.v) };
+    document.querySelectorAll("#bar button[data-v]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.v === S.v));
+  }
+
+  // S.t：播放進度（null＝不播放，直接畫完）。0–1 擺手臂，1–2 瓶子飛
+  function draw() {
+    const res = {};
+    for (const kind of ["under", "over"]) {
+      const p = P[kind], th = T[kind];
+      const t = S.t === null ? 2 : S.t;
+      const a0 = kind === "under" ? -1.3 : -2.6;
+      const aNow = t < 1 ? a0 + (th.a - a0) * t : th.a;
+      const q = release(kind, aNow, S.v);
+      const arc = []; for (let i = 0; i <= 30; i++) { const z = release(kind, a0 + (aNow - a0) * i / 30, S.v); arc.push(`${i ? "L" : "M"}${sx(z.x)},${sy(z.y)}`); }
+      p.swing.setAttribute("d", arc.join(" "));
+      p.arm.setAttribute("x1", sx(0)); p.arm.setAttribute("y1", sy(SH)); p.arm.setAttribute("x2", sx(q.x)); p.arm.setAttribute("y2", sy(q.y));
+      const fly = Math.max(0, Math.min(1, t - 1));
+      if (t <= 1) { p.bottle.setAttribute("cx", sx(q.x)); p.bottle.setAttribute("cy", sy(q.y)); }
+      else { const { r, f } = th.exact, tt = f.t * fly; p.bottle.setAttribute("cx", sx(r.x + f.vx * tt)); p.bottle.setAttribute("cy", sy(r.y + f.vy * tt - G * tt * tt / 2)); }
+      for (const k of ["early", "late", "exact"]) {
+        p.lines[k].setAttribute("points", fly > 0 ? pts(th[k].r, th[k].f, k === "exact" ? fly : 1) : "");
+        p.lines[k].style.display = fly > 0 && (k === "exact" || fly >= 1) ? "" : "none";
+      }
+      const done = fly >= 1;
+      for (const k of ["early", "late"]) {
+        p.marks[k].setAttribute("cx", sx(Math.min(9.7, Math.max(-0.9, th[k].f.land)))); p.marks[k].setAttribute("cy", sy(0));
+        p.marks[k].style.display = done ? "" : "none";
+      }
+      const lo = Math.min(th.early.f.land, th.late.f.land), hi = Math.max(th.early.f.land, th.late.f.land);
+      p.span.setAttribute("x1", sx(Math.max(-0.9, lo))); p.span.setAttribute("x2", sx(Math.min(9.7, hi)));
+      p.span.setAttribute("y1", sy(-0.45)); p.span.setAttribute("y2", sy(-0.45));
+      p.spanTxt.setAttribute("x", Math.min(W - 120, Math.max(120, sx((Math.max(-0.9, lo) + Math.min(9.7, hi)) / 2)))); p.spanTxt.setAttribute("y", sy(-0.45) - 8);
+      p.spanTxt.textContent = done ? `落點差 ${fmt(hi - lo)} 公尺` : "";
+      p.span.style.display = done ? "" : "none";
+      const inE = Math.abs(th.early.f.land - D) <= HOOP, inL = Math.abs(th.late.f.land - D) <= HOOP;
+      res[kind] = { w: hi - lo };
+      const ok = (b) => b ? `<span class="k3">中</span>` : `<span class="k1">沒中</span>`;
+      $("r-" + kind).innerHTML = done ? `<span class="k2">早放</span>落在 ${fmt(th.early.f.land)} 公尺（${ok(inE)}）　<span class="k1">晚放</span>落在 ${fmt(th.late.f.land)} 公尺（${ok(inL)}）` : "&nbsp;";
+    }
+    const done = S.t === null || S.t >= 2;
+    if (!done) { $("summary").innerHTML = `<div class="big">看兩個人的手怎麼擺……</div>`; return; }
+    const u = res.under.w, o = res.over.w, better = o < u ? "高手" : "低手";
+    const name = SPEEDS.find(([, v]) => v === S.v)[0];
+    const tip = S.v < 9 ? "輕輕拋、往斜上：放早放晚，兩種拋法都還在圈附近。" : S.v > 11 ? "用力丟：差 5 毫秒，落點就差好幾公尺，兩種拋法都很難中。" : "力氣變大，兩種拋法的落點都散開了。";
+    $("summary").innerHTML = `
+      <div class="big">${name}：放錯 5 毫秒，落點差　低手 ${fmt(u)} 公尺、高手 ${fmt(o)} 公尺</div>
+      <div class="msg">${tip}<br>同樣力氣時，<b>${better}</b>的落點反而比較集中，兩種差不多。<b>影響大的是力氣，不是高手或低手。</b>換「輕輕拋」和「用力丟」比比看。</div>`;
+  }
+
+  let raf = 0;
+  play.addEventListener("click", () => {
+    cancelAnimationFrame(raf); S.t = 0; const t0 = performance.now();
+    const step = (now) => { S.t = Math.min(2, (now - t0) / 900); draw(); if (S.t < 2) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  });
+  build(); draw();
+})();
+</script>
