@@ -1,0 +1,293 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>配速：為什麼前面衝太快，50 公尺反而比較慢</title>
+
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
+  --line: #d9dee6; --grid: #e7ebf0; --water: #2a68b0;
+  --c1: #c4432f; --c2: #2a68b0; --c3: #b7791f;
+  --font-body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b4; --line: #2c3542; --grid: #232b36;
+    --water: #6fa8f0; --c1: #f07a63; --c2: #6fa8f0; --c3: #e3b04b; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.65;
+  padding: 20px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: 24px; line-height: 1.3; margin: 0; }
+.q { margin: 0; color: var(--muted); max-width: 48em; text-wrap: pretty; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; min-width: 0; }
+.box h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 500; }
+.facts ol, .notes ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+details { color: var(--muted); font-size: 14px; }
+details summary { cursor: pointer; color: var(--fg); font-size: 15px; padding: 2px 0; }
+details ol { margin: 6px 0 0; padding-left: 1.3em; }
+
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.board svg, .chart svg { display: block; width: 100%; height: auto; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+button {
+  font: inherit; font-size: 14px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-height: 40px;
+  -webkit-tap-highlight-color: transparent;
+}
+button.primary { border-color: var(--fg); font-weight: 700; }
+.presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+button[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); font-weight: 700; }
+input[type="range"] { width: 100%; height: 32px; accent-color: var(--c1); }
+.ctl { display: grid; grid-template-columns: auto minmax(0,1fr) 4.2em; gap: 10px; align-items: center; }
+.ctl label { color: var(--c1); font-weight: 700; }
+.ctl output { font-family: var(--font-num); text-align: right; color: var(--c1); font-weight: 700; }
+.k1 { color: var(--c1); } .k2 { color: var(--c2); } .k3 { color: var(--c3); }
+.mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.msg { background: color-mix(in srgb, var(--c3) 14%, transparent); border-left: 3px solid var(--c3); padding: 6px 10px; border-radius: 4px; }
+.small { font-size: 13px; color: var(--muted); }
+.big { font-size: 18px; font-weight: 700; }
+table.res { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.res th, table.res td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.res th:first-child, table.res td:first-child { text-align: left; }
+table.res td { font-family: var(--font-num); }
+svg text { font-family: var(--font-body); }
+</style><style>.prin-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px;padding:8px 16px 0;font:14px system-ui,sans-serif}.prin-nav a{color:#1e3a56;text-decoration:none;border:1px solid #c9d3de;border-radius:999px;padding:4px 12px;background:#fff}.prin-nav a:hover{background:#eef3f8}.prin-nav .sp{flex:1}.prin-nav .n{color:#6b7785}@media print{.prin-nav{display:none}}</style><nav class="prin-nav"><a href="./">☰ 原理動圖目錄</a><a href="../">教案</a><span class="sp"></span><span class="n">5 / 6</span><a href="5_划手.html">‹ 上一頁</a><a href="自由式重心浮心.html">下一頁 ›</a></nav>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">體育 · 高中游泳第 7、8 節 · 配速原理（給老師看）</div>
+    <h1>配速：前面衝快一點，為什麼總秒數反而變多？</h1>
+    <p class="q"><b>配速</b>＝每一段游多快。決定前 25 公尺游幾秒，後 25 公尺用剩下的體力游，和「全程一樣快」比賽。</p>
+  </header>
+
+  <section class="box facts">
+    <ol>
+      <li><b>快一點，每公尺花的體力多很多：</b>速度 1.2 倍 → 1.2² ≈ 1.44 倍（水的阻力跟速度²成正比）。</li>
+      <li><b>體力條</b>用光就只能慢慢游（身體每秒只補回一點點）。</li>
+    </ol>
+  </section>
+
+  <div class="board" id="race" aria-label="50 公尺比賽：紅色是你，藍色是全程一樣快"></div>
+
+  <div class="main">
+    <div class="box">
+      <h2>決定前 25 公尺想游幾秒（速度）</h2>
+      <div class="ctl">
+        <label for="t1">前半想游</label>
+        <input id="t1" type="range" min="16" max="28" step="0.5" value="22.5">
+        <output id="t1v">22.5 秒</output>
+      </div>
+      <div class="presets" id="presets"></div>
+      <button type="button" id="play" class="primary">播放比賽</button>
+      <div class="chart" id="chart" aria-label="上：速度和距離；下：體力條剩多少和距離"></div>
+    </div>
+    <div class="box" id="readout"></div>
+  </div>
+
+  <section class="box notes">
+    <h2>這樣玩</h2>
+    <ol>
+      <li>按「前面衝一點」，先猜比 45 秒快還慢，再按「播放比賽」。</li>
+      <li>按「全力衝」：體力條在 25 公尺前就用光。</li>
+      <li>按「前面太保守」：也比較慢。拉滑桿找最快的那一點。</li>
+    </ol>
+    <details><summary>這頁省略了什麼（簡化模型）</summary><ol>
+      <li>阻力＝k×速度²（k 取 30）；體力條和回補量挑成「平均 45 秒剛好用完」，用光後 0.8 公尺／秒。</li>
+      <li>後 25 公尺假設剛好把剩下的體力用完；沒算出發、轉身、換氣、動作變差。</li>
+    </ol></details>
+  </section>
+</div>
+
+<script>
+// ===== 物理（獨立，不碰 DOM）=====
+const K = 30, V_CP = 0.8, CP = K * V_CP ** 3;            // 阻力係數；撐著游的速度；回補（瓦）
+const drain = (v) => Math.max(0, K * v * v - CP / v);    // 每游 1 公尺，體力條掉多少（焦耳）
+const T_EVEN = 45, V_EVEN = 50 / T_EVEN;
+const W = 50 * drain(V_EVEN);                            // 體力條：平均配速剛好用完
+function solveV(perMeter) {                               // 找 v 使 drain(v) = perMeter
+  if (perMeter <= 0) return V_CP;
+  let lo = V_CP, hi = 3;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (drain(m) < perMeter) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+// 回傳一段一段的 { d0, d1, v }（距離 d0→d1 用速度 v）
+function race(t1) {
+  const v1 = 25 / t1, dDep = drain(v1) > 0 ? W / drain(v1) : Infinity;
+  if (dDep >= 25) {
+    const v2 = solveV((W - 25 * drain(v1)) / 25);
+    return { segs: [{ d0: 0, d1: 25, v: v1 }, { d0: 25, d1: 50, v: v2 }], dDep: null };
+  }
+  return { segs: [{ d0: 0, d1: dDep, v: v1 }, { d0: dDep, d1: 50, v: V_CP }], dDep };
+}
+function summarize(r) {
+  let t = 0, tHalf = 0;
+  for (const s of r.segs) {
+    t += (s.d1 - s.d0) / s.v;
+    tHalf += (Math.min(25, s.d1) - Math.min(25, s.d0)) / s.v;
+  }
+  return { total: t, first: tHalf, second: t - tHalf };
+}
+// 給時間 t，回傳 { d, energy }
+function at(r, t) {
+  let tt = 0, E = W;
+  for (const s of r.segs) {
+    const dt = (s.d1 - s.d0) / s.v;
+    if (t <= tt + dt) { const d = s.d0 + (t - tt) * s.v; return { d, E: E - drain(s.v) * (d - s.d0), v: s.v }; }
+    tt += dt; E -= drain(s.v) * (s.d1 - s.d0);
+  }
+  const last = r.segs[r.segs.length - 1];
+  return { d: 50, E: Math.max(0, E), v: last.v, done: true };
+}
+</script>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const fmt = (v, d = 1) => v.toFixed(d).replace("-", "−");
+  const S = { t1: 22.5, time: null, playing: false, msg: "even", hide: false };
+  const MSG = {
+    even: "兩半一樣快（各 22.5 秒），體力條剛好在終點用完。這是這個模型裡最快的游法。",
+    bit: "前 25 公尺快 2.5 秒。先猜：總秒數會比 45 秒快還是慢？猜完按「播放比賽」。",
+    all: "全力衝：體力條在 25 公尺前就用光，剩下只能用撐著游的速度。",
+    slow: "前面太保守：後面有很多體力可以衝，但總秒數還是比平均多。",
+  };
+  const PRESETS = [["平均配速", 22.5, "even"], ["前面衝一點", 20, "bit"], ["全力衝", 16, "all"], ["前面太保守", 26, "slow"]];
+  for (const [name, t1, m] of PRESETS) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = name; b.dataset.t = t1;
+    b.addEventListener("click", () => { stop(); S.t1 = t1; S.msg = m; S.time = null; S.hide = m === "bit"; render(); });
+    $("presets").append(b);
+  }
+  $("t1").addEventListener("input", (e) => { stop(); S.t1 = +e.target.value; S.msg = null; S.time = null; S.hide = false; render(); });
+
+  // ===== 比賽圖：50 公尺一條直線，25 公尺轉身 =====
+  const RW = 1000, RH = 190, L0 = 60, L1 = 960, px = (d) => L0 + (L1 - L0) * d / 50;
+  const rs = el("svg", { viewBox: `0 0 ${RW} ${RH}` }, $("race"));
+  for (const [y, tok] of [[70, "--c1"], [140, "--c2"]]) {
+    el("rect", { x: L0, y: y - 26, width: L1 - L0, height: 52, fill: "var(--water)", "fill-opacity": 0.1, rx: 6 }, rs);
+  }
+  for (let d = 0; d <= 50; d += 5) {
+    el("line", { x1: px(d), y1: 40, x2: px(d), y2: 170, stroke: d === 25 ? "var(--muted)" : "var(--grid)", "stroke-width": d === 25 ? 2 : 1, "stroke-dasharray": d === 25 ? "6 5" : "" }, rs);
+    el("text", { x: px(d), y: 186, "text-anchor": "middle", "font-size": 13, fill: "var(--muted)" }, rs).textContent = d + (d === 50 ? " 公尺" : "");
+  }
+  el("text", { x: px(25), y: 30, "text-anchor": "middle", "font-size": 14, fill: "var(--muted)" }, rs).textContent = "25 公尺（轉身）";
+  el("text", { x: L0 - 8, y: 75, "text-anchor": "end", "font-size": 15, fill: "var(--c1)", "font-weight": 700 }, rs).textContent = "你";
+  el("text", { x: L0 - 8, y: 138, "text-anchor": "end", "font-size": 13, fill: "var(--c2)", "font-weight": 700 }, rs).textContent = "平均";
+  el("text", { x: L0 - 8, y: 154, "text-anchor": "end", "font-size": 13, fill: "var(--c2)", "font-weight": 700 }, rs).textContent = "配速";
+  const me = el("circle", { cx: px(0), cy: 70, r: 14, fill: "var(--c1)" }, rs);
+  const ev = el("circle", { cx: px(0), cy: 140, r: 14, fill: "var(--c2)" }, rs);
+  const meT = el("text", { x: px(0), y: 105, "text-anchor": "middle", "font-size": 14, fill: "var(--c1)", "font-weight": 700, class: "mono" }, rs);
+  const evT = el("text", { x: px(0), y: 116, "text-anchor": "middle", "font-size": 14, fill: "var(--c2)", "font-weight": 700, class: "mono" }, rs);
+  const depMark = el("text", { "font-size": 13, fill: "var(--c1)", "text-anchor": "middle" }, rs);
+  const clock = el("text", { x: RW - 10, y: 20, "text-anchor": "end", "font-size": 15, fill: "var(--fg)", class: "mono" }, rs);
+
+  // ===== 速度圖、體力條圖 =====
+  const CW = 520, CH = 330, cx0 = 48, cx1 = 505, cxd = (d) => cx0 + (cx1 - cx0) * d / 50;
+  const V0 = 0.6, V1 = 1.7, vy0 = 150, vy1 = 20, vy = (v) => vy0 - (vy0 - vy1) * (v - V0) / (V1 - V0);
+  const ey0 = 300, ey1 = 195, ey = (E) => ey0 - (ey0 - ey1) * E / W;
+  const cs = el("svg", { viewBox: `0 0 ${CW} ${CH}` }, $("chart"));
+  const axisText = (x, y, s, anchor = "end", fill = "var(--muted)") => { const t = el("text", { x, y, "text-anchor": anchor, "font-size": 12, fill }, cs); t.textContent = s; return t; };
+  for (const v of [0.8, 1.0, 1.2, 1.4, 1.6]) {
+    el("line", { x1: cx0, y1: vy(v), x2: cx1, y2: vy(v), stroke: "var(--grid)" }, cs);
+    axisText(cx0 - 6, vy(v) + 4, fmt(v));
+  }
+  axisText(cx0, 12, "速度（公尺／秒）", "start");
+  el("line", { x1: cx0, y1: vy(V_CP), x2: cx1, y2: vy(V_CP), stroke: "var(--muted)", "stroke-dasharray": "2 4" }, cs);
+  axisText(cx1, vy(V_CP) + 14, "撐著游的速度", "end");
+  for (const f of [0, 0.5, 1]) {
+    el("line", { x1: cx0, y1: ey(f * W), x2: cx1, y2: ey(f * W), stroke: "var(--grid)" }, cs);
+    axisText(cx0 - 6, ey(f * W) + 4, Math.round(f * 100) + "%");
+  }
+  axisText(cx0, ey1 - 12, "體力條剩多少", "start");
+  for (let d = 0; d <= 50; d += 10) axisText(cxd(d), CH - 8, d + (d === 50 ? " 公尺" : ""), d === 50 ? "end" : "middle");
+  el("line", { x1: cxd(25), y1: vy1, x2: cxd(25), y2: ey0, stroke: "var(--muted)", "stroke-dasharray": "6 5" }, cs);
+  const vEven = el("polyline", { fill: "none", stroke: "var(--c2)", "stroke-width": 3, "stroke-dasharray": "8 5" }, cs);
+  const eEven = el("polyline", { fill: "none", stroke: "var(--c2)", "stroke-width": 3, "stroke-dasharray": "8 5" }, cs);
+  const vMe = el("polyline", { fill: "none", stroke: "var(--c1)", "stroke-width": 3.5 }, cs);
+  const eMe = el("polyline", { fill: "none", stroke: "var(--c1)", "stroke-width": 3.5 }, cs);
+  const cursor = el("line", { y1: vy1, y2: ey0, stroke: "var(--fg)", "stroke-width": 1.5 }, cs);
+  const lines = (r) => {
+    const vp = [], ep = []; let E = W;
+    for (const s of r.segs) {
+      vp.push([cxd(s.d0), vy(s.v)], [cxd(s.d1), vy(s.v)]);
+      ep.push([cxd(s.d0), ey(E)]); E -= drain(s.v) * (s.d1 - s.d0); ep.push([cxd(s.d1), ey(Math.max(0, E))]);
+    }
+    const str = (a) => a.map((p) => p.join(",")).join(" ");
+    return [str(vp), str(ep)];
+  };
+  const rEven = race(T_EVEN / 2), sEven = summarize(rEven);
+  { const [a, b] = lines(rEven); vEven.setAttribute("points", a); eEven.setAttribute("points", b); }
+
+  // ===== 播放 =====
+  let raf = 0, t0 = 0;
+  const SPEEDUP = 5;   // 5 倍速播放
+  function stop() { S.playing = false; cancelAnimationFrame(raf); $("play").textContent = S.time !== null ? "重播比賽" : "播放比賽"; }
+  $("play").addEventListener("click", () => {
+    if (S.playing) { stop(); return; }
+    S.playing = true; S.time = 0; $("play").textContent = "停止"; t0 = performance.now();
+    const end = Math.max(summarize(race(S.t1)).total, sEven.total) + 0.5;
+    const step = (now) => {
+      S.time = Math.min(end, (now - t0) / 1000 * SPEEDUP);
+      render();
+      if (S.time >= Math.max(summarize(race(S.t1)).total, sEven.total)) S.hide = false;
+      if (S.time < end && S.playing) raf = requestAnimationFrame(step); else { stop(); render(); }
+    };
+    raf = requestAnimationFrame(step);
+  });
+
+  function render() {
+    const r = race(S.t1), s = summarize(r);
+    $("t1").value = S.t1; $("t1v").textContent = fmt(S.t1) + " 秒";
+    document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.t === S.t1));
+    const [a, b] = lines(r); vMe.setAttribute("points", a); eMe.setAttribute("points", b);
+    // 比賽圖
+    const tNow = S.time === null ? Infinity : S.time;
+    const pm = at(r, tNow), pe = at(rEven, tNow);
+    me.setAttribute("cx", px(pm.d)); ev.setAttribute("cx", px(pe.d));
+    meT.setAttribute("x", px(pm.d) - 22); meT.setAttribute("y", 75); meT.setAttribute("text-anchor", "end");
+    evT.setAttribute("x", px(pe.d) - 22); evT.setAttribute("y", 145); evT.setAttribute("text-anchor", "end");
+    meT.textContent = pm.done && S.time !== null && !S.hide ? fmt(s.total) + " 秒" : "";
+    evT.textContent = pe.done && S.time !== null ? fmt(sEven.total) + " 秒" : "";
+    if (r.dDep !== null) { depMark.setAttribute("x", px(r.dDep)); depMark.setAttribute("y", 40); depMark.textContent = "體力條用光"; }
+    else depMark.textContent = "";
+    clock.textContent = S.time === null ? "" : fmt(Math.min(S.time, Math.max(s.total, sEven.total))) + " 秒";
+    const cd = S.time === null ? null : pm.d;
+    cursor.style.display = cd === null ? "none" : "";
+    if (cd !== null) { cursor.setAttribute("x1", cxd(cd)); cursor.setAttribute("x2", cxd(cd)); }
+
+    // 右邊
+    const v1 = 25 / S.t1, diff = s.total - sEven.total;
+    const used1 = Math.min(W, 25 * drain(v1)) / W;
+    const ratio = v1 / V_EVEN;
+    $("readout").innerHTML = `
+      ${S.msg ? `<div class="msg">${MSG[S.msg]}</div>` : ""}
+      <h2>結果</h2>
+      <table class="res">
+        <tr><th></th><th>前 25</th><th>後 25</th><th>總共</th></tr>
+        <tr class="k1"><td>你</td><td>${S.hide ? "？" : fmt(s.first) + " 秒"}</td><td>${S.hide ? "？" : fmt(s.second) + " 秒"}</td><td><b>${S.hide ? "？" : fmt(s.total) + " 秒"}</b></td></tr>
+        <tr class="k2"><td>平均配速</td><td>${fmt(sEven.first)} 秒</td><td>${fmt(sEven.second)} 秒</td><td><b>${fmt(sEven.total)} 秒</b></td></tr>
+      </table>
+      <div class="big">${S.hide ? "先猜，再按「播放比賽」揭曉" : Math.abs(diff) < 0.05 ? "和平均配速一樣快" : `比平均配速 <span class="k1">慢 ${fmt(diff)} 秒</span>`}</div>
+      <h2>前 25 公尺花掉多少體力</h2>
+      <div>速度 <b>${fmt(ratio, 2)} 倍</b> → 每公尺體力約 <b>${fmt(ratio * ratio, 2)} 倍</b></div>
+      <div>前 25 公尺用掉體力條的 <b class="k1">${Math.round(used1 * 100)}%</b>（平均配速用 50%）</div>
+      ${r.dDep !== null ? `<div class="k1">體力條在 <b>${fmt(r.dDep)} 公尺</b>就用光，剩下 ${fmt(50 - r.dDep)} 公尺只能用撐著游的 ${fmt(V_CP)} 公尺／秒。想游 ${fmt(S.t1)} 秒的前 25 公尺，實際游了 ${fmt(s.first)} 秒。</div>` : ""}
+      <h2>為什麼一定虧</h2>
+      <div class="small">快一點多花很多，慢一點只省一點。前快後慢，總體力花更多，後面只好慢更多。</div>`;
+  }
+  render();
+})();
+</script>

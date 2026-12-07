@@ -1,0 +1,420 @@
+<meta charset="utf-8">
+<title>仰漂：重心看重量，浮心看體積</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版面：左邊是圖（主角），右邊是控制、即時算式、操作說明；760px 以下改成上下排
+   顏色：--c1 / --c2 / --c3 是「教材物件色」，同一個物件在圖、算式、文字裡用同一個顏色 */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
+  --line: #d9dee6; --grid: #e7ebf0;
+  --c1: #c4432f; --c2: #2a68b0; --c3: #b7791f; --v: #1a1f27;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b4; --line: #2c3542; --grid: #232b36;
+    --c1: #f07a63; --c2: #6fa8f0; --c3: #e3b04b; --v: #f2f4f7; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b4; --line: #2c3542; --grid: #232b36;
+  --c1: #f07a63; --c2: #6fa8f0; --c3: #e3b04b; --v: #f2f4f7; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: 26px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.q { margin: 0; color: var(--muted); max-width: 48em; text-wrap: pretty; }
+.main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.board {
+  width: 100%; aspect-ratio: 1; max-width: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  position: relative; overflow: hidden; touch-action: none;
+}
+.board .JXGtext { font-family: var(--font-num); white-space: nowrap; }
+.panel { display: grid; gap: 16px; min-width: 0; }
+.controls { display: grid; gap: 10px; }
+.ctl { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) 4.4em; align-items: center; gap: 10px; }
+.ctl label { font-family: var(--font-num); font-weight: 600; }
+.ctl output { font-family: var(--font-num); text-align: right; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 28px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--c2); outline-offset: 2px; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; display: grid; gap: 10px; overflow-x: auto;
+}
+.box h2, .notes h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 500; }
+.mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.mat-line { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.mat { display: inline-grid; gap: 2px 14px; padding: 2px 8px; border-left: 2px solid var(--fg); border-right: 2px solid var(--fg); border-radius: 4px; text-align: center; }
+.big { font-size: 16px; font-weight: 600; }
+.small { font-size: 13px; color: var(--muted); }
+.k1 { color: var(--c1); } .k2 { color: var(--c2); } .k3 { color: var(--c3); }
+.notes { display: grid; gap: 10px; }
+.notes ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 65ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.facts ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.board { aspect-ratio: 1; }
+.msg { background: color-mix(in srgb, var(--c3) 14%, transparent); border-left: 3px solid var(--c3); padding: 6px 10px; border-radius: 4px; font-family: var(--font-body); }
+#readout h2 { margin-top: 4px; }
+#readout { font-size: 13.5px; }
+table.seg { border-collapse: collapse; font-size: 12.5px; }
+table.seg th, table.seg td { padding: 2px 6px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.seg th:first-child, table.seg td:first-child { text-align: left; font-family: var(--font-body); }
+.ctl { grid-template-columns: 2.6em minmax(0, 1fr) 4.4em; }
+.ctl label { font-family: var(--font-body); }
+</style><style>.prin-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px;padding:8px 16px 0;font:14px system-ui,sans-serif}.prin-nav a{color:#1e3a56;text-decoration:none;border:1px solid #c9d3de;border-radius:999px;padding:4px 12px;background:#fff}.prin-nav a:hover{background:#eef3f8}.prin-nav .sp{flex:1}.prin-nav .n{color:#6b7785}@media print{.prin-nav{display:none}}</style><nav class="prin-nav"><a href="./">☰ 原理動圖目錄</a><a href="../">教案</a><span class="sp"></span><span class="n">1 / 6</span><a href="3_拋繩.html">下一頁 ›</a></nav>
+
+<div class="wrap">
+  
+  <header>
+    <div class="eyebrow">體育 · 高中游泳第 1 節 · 仰漂原理（給老師看）</div>
+    <h1>仰漂：為什麼腳會往下沉？</h1>
+    <p class="q">人躺在水面，地球往下拉、水往上推。兩股力一樣大，但<b>作用的位置不一樣</b>，身體就會轉。</p>
+  </header>
+
+  <section class="box facts">
+    <h2>先知道四件事</h2>
+    <ol>
+      <li><b>重心</b>：身體每一小塊都被往下拉。把全部體重集中在一個點、效果一樣，那個點就是重心＝<b>依重量加權的平均位置</b>（重的部位算比較多）。</li>
+      <li><b>浮心</b>：水越深壓力越大，身體下面被往上推得比上面多，差出來的就是浮力，大小＝被推開的水的重量。所以浮力只看體積，它的作用點浮心＝<b>依體積加權的平均位置</b>。</li>
+      <li><b>密度</b>＝重量 ÷ 體積。全身平均密度比水（每公升 1 公斤）小，整個人就浮；比水大就沉。</li>
+      <li><b>力矩</b>：浮力往上、體重往下，兩股力左右錯開距離 d，就會讓身體轉，轉動的效果＝力 × d。轉到浮心在重心正上方（d＝0）才停。</li>
+    </ol>
+  </section>
+
+  <div class="main">
+    <div id="board" class="board" aria-label="側面圖：身體躺在水面，紅色是重心和體重，藍色是浮心和浮力；下方是放大 12 倍的尺和密度計；左上是從上面看的手臂位置"></div>
+    <div class="panel">
+      <div class="controls" id="controls"></div>
+      <div class="box mono" id="readout"></div>
+      <div class="notes">
+        <h2>操作時看這四件事</h2>
+        <ol>
+          <li><b>先猜再看：</b>取消勾選「顯示浮心」，按「手舉過頭」。猜猜看，藍色的浮心會不會跟著動？再勾回來看放大尺。</li>
+          <li><b>兩個點都往頭移，距離卻變小。</b>看放大尺：紅色（重心）移得比藍色（浮心）多。手臂的密度比全身平均大（同樣體積比較重），所以搬手臂時重心被拉得比較多，彎箭頭跟著變小。</li>
+          <li><b>腳轉不轉和整個人沉不沉是兩件事。</b>按「吐光氣」：d 變小，彎箭頭變小，但密度計跑到 1 的右邊，整個人會沉。再按「吸飽氣」：密度變小，但 d 反而變大。</li>
+          <li><b>為什麼浮心在胸口、重心靠腳？</b>勾「每塊的重量和體積」，比較右邊表格的兩欄：胸腔的體積占比大於重量占比（肺是空氣），大腿和小腿正好相反。</li>
+        </ol>
+        <p class="small">模型的簡化：身體當成一條硬的直線、分 7 塊，每塊當成一個點；假設整個人都泡在水裡算浮心；手臂沿水面掃，一直在水裡。人體數字是示意用的近似值（一般知識，不是量測）。這頁不討論頭的位置、踢腳和往前游。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="physics">
+// 獨立的物理計算（測試會單獨拿出來跑，不能用 DOM）。x：從頭頂往腳量的距離（公尺）
+function compute({ armDeg, airL }) {
+  const SHOULDER = 0.25;
+  const TABLE = [
+    { name: "頭頸", m: 4.2, rho: 1.10, x: 0.12 },
+    { name: "胸腔", m: 12.0, rho: 1.05, x: 0.38, lungs: true },
+    { name: "腹部與骨盆", m: 14.0, rho: 1.02, x: 0.62 },
+    { name: "上臂（兩側）", m: 3.2, rho: 1.07, arm: 0.15 },
+    { name: "前臂與手（兩側）", m: 2.6, rho: 1.11, arm: 0.43 },
+    { name: "大腿（兩側）", m: 17.0, rho: 1.05, x: 0.98 },
+    { name: "小腿與腳（兩側）", m: 7.0, rho: 1.09, x: 1.38 },
+  ];
+  const c = Math.cos(armDeg * Math.PI / 180);
+  const segments = TABLE.map((s) => ({
+    name: s.name, m: s.m,
+    V: s.m / s.rho + (s.lungs ? airL : 0),
+    x: s.arm ? SHOULDER + s.arm * c : s.x,
+  }));
+  const M = segments.reduce((a, s) => a + s.m, 0);
+  const V = segments.reduce((a, s) => a + s.V, 0);
+  const G = segments.reduce((a, s) => a + s.m * s.x, 0) / M;
+  const C = segments.reduce((a, s) => a + s.V * s.x, 0) / V;
+  const offsetCm = (G - C) * 100;
+  return { M, V, G, C, density: M / V, offsetCm, torqueKgfCm: M * offsetCm, floats: M / V < 1, segments };
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/distrib/jsxgraphcore.js"></script>
+<script>
+/* ===== 教材內容 2/2：參數、預設情境、圖、即時算式 =====
+   params  ：滑桿。color 用 c1/c2/c3/fg，和圖、算式裡同一個物件的顏色一致
+   presets ：一鍵跳到某個情境（題目設定、驗算、邊界情況、常見誤解）
+   toggles ：勾選框，值放在 S[id]
+   build(api)：畫圖。顏色寫成 "--c1" 這種 token，用 api.paint(元素, {strokeColor: "--c1"}) 登記，換主題時會自動重塗
+               可拖曳的點用 api.drag(點, (x, y) => { 改 S })；回傳 { update(fromDrag) } 讓引擎在狀態改變時同步圖
+   readout(S, api)：回傳即時算式的 HTML（api.show 給精確值、api.num 給小數、api.lin 排線性組合） */
+const MSG = {
+  start: "手放身體兩側、正常吸氣。藍色的浮心比紅色的重心靠頭，兩股力左右錯開，身體往「腳往下」的方向轉。",
+  up: "手沿著水面掃到頭頂。兩個點都往頭移，但重心移得比較多，所以 d 變小、轉的力量變小。",
+  out: "吐光氣：d 變小了，可是密度計跑到 1 的右邊，整個人會往下沉。腳轉不轉、整個人沉不沉，是兩件事。",
+  full: "吸飽氣：空氣只加體積、幾乎不加重量，密度變小，浮得更好；但胸口的體積變大，浮心往頭移，d 反而變大。",
+};
+const LESSON = {
+  bounds: 1.05,
+  params: [
+    { id: "th", label: "手臂", min: 0, max: 180, step: 5, value: 0, unit: "°", color: "c3" },
+    { id: "air", label: "空氣", min: 1.5, max: 4.5, step: 0.1, value: 3.5, unit: " L", color: "c2" },
+  ],
+  presets: [
+    { label: "回到題目", set: { th: 0, air: 3.5, msg: "start", mth: 0, mair: 3.5 } },
+    { label: "手舉過頭", set: { th: 180, air: 3.5, msg: "up", mth: 180, mair: 3.5 } },
+    { label: "吐光氣", set: { th: 0, air: 1.5, msg: "out", mth: 0, mair: 1.5 } },
+    { label: "吸飽氣", set: { th: 0, air: 4.5, msg: "full", mth: 0, mair: 4.5 } },
+  ],
+  toggles: [
+    { id: "showC", label: "顯示浮心", value: true },
+    { id: "segs", label: "每塊的重量和體積", value: false },
+  ],
+
+  build(api) {
+    const { board, S, paint } = api;
+    const F = { fixed: true, highlight: false };
+    const P = () => compute({ armDeg: S.th, airL: S.air });
+    const X = (x) => x - 0.635;                 // 身體座標（公尺）→ 圖上座標
+    const SURF = 0.1, BOT = -0.2;               // 水面、側面圖的水底邊
+    const ZY = -0.47, Z0 = 0.60, Z1 = 0.76;     // 放大尺：顯示身體 60–76 cm
+    const ZX = (x) => -0.95 + (x - Z0) * (1.9 / (Z1 - Z0));
+    const DY = -0.86;                            // 密度計
+    const DX = (d) => (d - 1) * 12;              // 0.95–1.05 → −0.6–0.6
+    const TY = 0.7, TS = 0.5, TX = (x) => -0.98 + (x + 0.35) * TS;  // 上視小圖
+
+    // 水
+    paint(board.create("polygon", [[-1.05, SURF], [1.05, SURF], [1.05, BOT], [-1.05, BOT]],
+      { ...F, borders: { visible: false }, vertices: { visible: false }, fillOpacity: 0.14 }), { fillColor: "--c2" });
+    paint(board.create("segment", [[-1.05, SURF], [1.05, SURF]], { ...F, strokeWidth: 1.5 }), { strokeColor: "--c2" });
+    paint(board.create("text", [0.62, SURF + 0.04, "水面"], { ...F, fontSize: 12 }), { strokeColor: "--muted" });
+
+    // 身體（側面）
+    const rect = (x1, x2, h, y = 0) => board.create("polygon", [[X(x1), y - h], [X(x2), y - h], [X(x2), y + h], [X(x1), y + h]],
+      { ...F, borders: { strokeWidth: 1 }, vertices: { visible: false }, fillOpacity: 0.55 });
+    const bodyParts = [rect(0.22, 0.50, 0.075), rect(0.50, 0.80, 0.07), rect(0.80, 1.18, 0.055), rect(1.18, 1.55, 0.04), rect(1.55, 1.62, 0.05, 0.02)];
+    for (const b of bodyParts) paint(b, { fillColor: "--line", strokeColor: "--muted" });
+    paint(board.create("circle", [[X(0.12), 0.03], 0.075], { ...F, strokeWidth: 1, fillOpacity: 0.55 }), { fillColor: "--line", strokeColor: "--muted" });
+    // 肺：大小隨空氣
+    const lungR = () => 0.035 + 0.012 * S.air;
+    paint(board.create("curve", [(t) => X(0.36) + lungR() * 1.4 * Math.cos(t), (t) => 0.01 + lungR() * 0.75 * Math.sin(t), 0, 2 * Math.PI],
+      { ...F, strokeWidth: 1, fillOpacity: 0.35 }), { fillColor: "--c2", strokeColor: "--c2" });
+    paint(board.create("text", [X(0.27), -0.12, "肺"], { ...F, fontSize: 11 }), { strokeColor: "--c2" });
+    // 手臂（側面看到的是投影長度）
+    const armEnd = (r) => () => X(0.25 + r * Math.cos(S.th * Math.PI / 180));
+    paint(board.create("segment", [[X(0.25), 0.045], [armEnd(0.30), 0.045]], { ...F, strokeWidth: 5, lineCap: "round", strokeOpacity: 0.8 }), { strokeColor: "--c3" });
+    paint(board.create("segment", [[armEnd(0.30), 0.045], [armEnd(0.62), 0.045]], { ...F, strokeWidth: 4, lineCap: "round", strokeOpacity: 0.8 }), { strokeColor: "--c3" });
+
+    // 體重（紅，往下）、浮力（藍，往上），長度一樣（浮著時兩股力一樣大）
+    const head = { type: 2, size: 4 };
+    const gX = () => X(P().G), cX = () => X(P().C);
+    paint(board.create("arrow", [[gX, 0], [gX, -0.3]], { ...F, strokeWidth: 3, lastArrow: head }), { strokeColor: "--c1" });
+    paint(board.create("point", [gX, 0], { ...F, name: "", size: 3 }), { fillColor: "--c1", strokeColor: "--c1" });
+    paint(board.create("text", [() => gX() - 0.03, -0.27, "體重（作用在重心）"], { ...F, fontSize: 12, anchorX: "right" }), { strokeColor: "--c1" });
+    paint(board.create("arrow", [[cX, 0], [cX, 0.3]], { ...F, strokeWidth: 3, lastArrow: head, visible: () => S.showC }), { strokeColor: "--c2" });
+    paint(board.create("point", [cX, 0], { ...F, name: "", size: 3, visible: () => S.showC }), { fillColor: "--c2", strokeColor: "--c2" });
+    paint(board.create("text", [() => cX() - 0.03, 0.29, "浮力（作用在浮心）"], { ...F, fontSize: 12, anchorX: "right", visible: () => S.showC }), { strokeColor: "--c2" });
+
+    // 轉動方向：繞重心的彎箭頭，角度隨力矩
+    const span = () => Math.max(0.06, Math.min(0.9, Math.abs(P().torqueKgfCm) / 160));
+    const sgn = () => (P().offsetCm >= 0 ? -1 : 1);   // 浮心靠頭 → 順時針（腳往下）
+    const ARC_R = 0.36;
+    paint(board.create("curve", [(t) => gX() + ARC_R * Math.cos(sgn() * t), (t) => 0.02 + ARC_R * Math.sin(sgn() * t), () => 0.08, () => 0.08 + span()],
+      { ...F, strokeWidth: 3, lastArrow: head, visible: () => S.showC }), { strokeColor: "--fg" });
+    paint(board.create("text", [() => gX() + ARC_R * Math.cos(-0.08 - span()) + 0.02, () => Math.max(-0.3, 0.02 + ARC_R * Math.sin(-0.08 - span())),
+      () => P().offsetCm >= 0 ? "腳往下轉" : "腳往上轉"], { ...F, fontSize: 12, visible: () => S.showC }), { strokeColor: "--fg" });
+
+    // 放大尺
+    const zf = { ...F, strokeWidth: 1 };
+    paint(board.create("segment", [[X(Z0), BOT], [ZX(Z0), ZY + 0.06]], { ...zf, dash: 2 }), { strokeColor: "--line" });
+    paint(board.create("segment", [[X(Z1), BOT], [ZX(Z1), ZY + 0.06]], { ...zf, dash: 2 }), { strokeColor: "--line" });
+    paint(board.create("segment", [[ZX(Z0), ZY], [ZX(Z1), ZY]], { ...F, strokeWidth: 1.5 }), { strokeColor: "--muted" });
+    for (let cm = 60; cm <= 76; cm++) {
+      const x = cm / 100, big = cm % 2 === 0;
+      paint(board.create("segment", [[ZX(x), ZY], [ZX(x), ZY - (big ? 0.035 : 0.02)]], zf), { strokeColor: "--muted" });
+      if (big) paint(board.create("text", [ZX(x) - 0.03, ZY - 0.065, String(cm)], { ...F, fontSize: 10 }), { strokeColor: "--muted" });
+    }
+    paint(board.create("text", [-0.95, ZY + 0.1, "放大 12 倍（離頭頂幾公分）"], { ...F, fontSize: 11 }), { strokeColor: "--muted" });
+    const zg = () => ZX(P().G), zc = () => ZX(P().C);
+    paint(board.create("arrow", [[zg, ZY], [zg, ZY - 0.09]], { ...F, strokeWidth: 2.5, lastArrow: head }), { strokeColor: "--c1" });
+    paint(board.create("point", [zg, ZY], { ...F, name: "", size: 3 }), { fillColor: "--c1", strokeColor: "--c1" });
+    paint(board.create("arrow", [[zc, ZY], [zc, ZY + 0.09]], { ...F, strokeWidth: 2.5, lastArrow: head, visible: () => S.showC }), { strokeColor: "--c2" });
+    paint(board.create("point", [zc, ZY], { ...F, name: "", size: 3, visible: () => S.showC }), { fillColor: "--c2", strokeColor: "--c2" });
+    paint(board.create("segment", [[zc, ZY + 0.045], [zg, ZY + 0.045]], { ...F, strokeWidth: 1.5, firstArrow: { type: 1, size: 3 }, lastArrow: { type: 1, size: 3 }, visible: () => S.showC }), { strokeColor: "--fg" });
+    paint(board.create("text", [() => Math.max(zc(), zg()) + 0.04, ZY + 0.06, () => "d = " + api.num(P().offsetCm, 2) + " cm"], { ...F, fontSize: 12, visible: () => S.showC }), { strokeColor: "--fg" });
+
+    // 密度計
+    paint(board.create("segment", [[DX(0.95), DY], [DX(1.05), DY]], { ...F, strokeWidth: 6, lineCap: "round", strokeOpacity: 0.5 }), { strokeColor: "--line" });
+    paint(board.create("segment", [[DX(1), DY - 0.05], [DX(1), DY + 0.05]], { ...F, strokeWidth: 2 }), { strokeColor: "--c2" });
+    paint(board.create("text", [DX(1) - 0.09, DY + 0.09, "水 = 1"], { ...F, fontSize: 11 }), { strokeColor: "--c2" });
+    paint(board.create("text", [DX(0.95) - 0.07, DY - 0.09, "0.95 浮"], { ...F, fontSize: 10 }), { strokeColor: "--muted" });
+    paint(board.create("text", [DX(1.05) - 0.12, DY - 0.09, "沉 1.05"], { ...F, fontSize: 10 }), { strokeColor: "--muted" });
+    paint(board.create("text", [-1.02, DY + 0.005, "平均密度"], { ...F, fontSize: 11 }), { strokeColor: "--muted" });
+    const dm = () => DX(Math.max(0.95, Math.min(1.05, P().density)));
+    paint(board.create("point", [dm, DY], { ...F, name: "", size: 6 }), { fillColor: "--fg", strokeColor: "--fg" });
+    paint(board.create("text", [0.66, DY, () => (P().floats ? "整個人會浮" : "整個人會沉")], { ...F, fontSize: 12 }), { strokeColor: "--fg" });
+
+    // 上視小圖：手臂沿水面掃
+    paint(board.create("text", [0.08, TY + 0.1, "從上面看：手沿水面掃"], { ...F, fontSize: 11 }), { strokeColor: "--muted" });
+    paint(board.create("segment", [[TX(0.05), TY], [TX(1.6), TY]], { ...F, strokeWidth: 5, lineCap: "round", strokeOpacity: 0.6 }), { strokeColor: "--muted" });
+    paint(board.create("circle", [[TX(0.1), TY], 0.05], { ...F, strokeWidth: 1, fillOpacity: 0.6 }), { fillColor: "--line", strokeColor: "--muted" });
+    for (const side of [1, -1]) {
+      paint(board.create("segment", [[TX(0.25), TY + side * 0.035],
+        [() => TX(0.25 + 0.6 * Math.cos(S.th * Math.PI / 180)), () => TY + side * (0.035 + 0.6 * TS * Math.sin(S.th * Math.PI / 180))]],
+        { ...F, strokeWidth: 3, lineCap: "round" }), { strokeColor: "--c3" });
+    }
+    paint(board.create("text", [TX(1.62) + 0.01, TY, "腳"], { ...F, fontSize: 10 }), { strokeColor: "--muted" });
+    paint(board.create("text", [TX(0.1) - 0.02, TY + 0.1, "頭"], { ...F, fontSize: 10 }), { strokeColor: "--muted" });
+
+    return { update() {} };
+  },
+
+  readout(S, { num }) {
+    const p = compute({ armDeg: S.th, airL: S.air });
+    const sg = p.segments;
+    const mx = sg.slice(0, 3).map((s) => `${num(s.m, 1)}×${num(s.x, 2)}`).join(" + ");
+    const vx = sg.slice(0, 3).map((s) => `${num(s.V, 1)}×${num(s.x, 2)}`).join(" + ");
+    const showMsg = S.msg && S.th === S.mth && S.air === S.mair;
+    let t = `
+      ${showMsg ? `<div class="msg">${MSG[S.msg]}</div>` : ""}
+      <h2>重心：依重量加權平均</h2>
+      <div><span class="k1">G</span> = (${mx} + …) ÷ ${num(p.M, 1)}</div>
+      <div class="big k1">G = ${num(p.G * 100, 1)} cm（離頭頂）</div>
+      <h2>浮心：依體積加權平均</h2>
+      <div><span class="k2">C</span> = (${vx} + …) ÷ ${num(p.V, 1)}</div>
+      <div class="big k2">C = ${num(p.C * 100, 1)} cm（離頭頂）</div>
+      <h2>錯開多少、轉多大力</h2>
+      <div>d = G − C = <b>${num(p.offsetCm, 2)} cm</b>（${p.offsetCm >= 0 ? "浮心比重心靠頭" : "浮心比重心靠腳"}）</div>
+      <div>力矩 = 體重 × d = ${num(p.M, 1)} × ${num(p.offsetCm, 2)} = <b>${num(p.torqueKgfCm, 0)} 公斤重·公分</b></div>
+      <h2>整個人沉不沉</h2>
+      <div>平均密度 = ${num(p.M, 1)} ÷ ${num(p.V, 1)} = <b>${num(p.density, 3)}</b> ${p.floats ? "&lt; 1 → 會浮" : "&gt; 1 → 會沉"}</div>`;
+    if (S.segs) {
+      t += `<h2>每塊的重量和體積（占全身的百分比）</h2><table class="seg"><tr><th>部位</th><th>重量 kg</th><th>體積 L</th><th class="k1">重量占</th><th class="k2">體積占</th></tr>` +
+        sg.map((s) => `<tr><td>${s.name}</td><td>${num(s.m, 1)}</td><td>${num(s.V, 1)}</td><td class="k1">${num(100 * s.m / p.M, 1)}%</td><td class="k2">${num(100 * s.V / p.V, 1)}%</td></tr>`).join("") + `</table>`;
+    }
+    return t;
+  },
+};
+
+/* ===== 引擎（一般不用改；要改就改 skill 裡的 template.html，再決定要不要同步到舊頁面） ===== */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const P = Object.fromEntries(LESSON.params.map((p) => [p.id, p]));
+  const S = {};
+  LESSON.params.forEach((p) => (S[p.id] = p.value));
+  (LESSON.toggles || []).forEach((t) => (S[t.id] = t.value));
+  const R = LESSON.bounds;
+
+  // 數字格式
+  const EXACT = [[0, "0"], [0.5, "1/2"], [Math.SQRT1_2, "√2/2"], [Math.sqrt(3) / 2, "√3/2"], [1, "1"], [Math.sqrt(2), "√2"], [Math.sqrt(3), "√3"], [2, "2"]];
+  const exact = (v) => { for (const [n, t] of EXACT) if (Math.abs(Math.abs(v) - n) < 1e-9) return (v < -1e-9 ? "−" : "") + t; return null; };
+  const num = (v, d = 3) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
+  const show = (v) => exact(v) ?? num(v);
+  const lin = (terms) => {
+    let out = "";
+    for (const [k, name] of terms) {
+      const e = exact(k);
+      if (e === "0") continue;
+      const mag = (e ?? num(Math.abs(k))).replace("−", "");
+      const body = mag === "1" ? name : `(${mag})${name}`;
+      out += out === "" ? (k < 0 ? "−" : "") + body : (k < 0 ? " − " : " + ") + body;
+    }
+    return out || "0";
+  };
+  const decimals = (step) => (String(step).split(".")[1] || "").length;
+  const snap = (id, v) => { const p = P[id]; const t = Math.round(v / p.step) * p.step; return +Math.max(p.min, Math.min(p.max, t)).toFixed(decimals(p.step)); };
+
+  // 控制項
+  const ctl = $("controls");
+  for (const p of LESSON.params) {
+    const row = document.createElement("div");
+    row.className = "ctl";
+    row.innerHTML = `<label for="${p.id}" style="color:var(--${p.color || "fg"})">${p.label}</label>` +
+      `<input id="${p.id}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.value}" style="accent-color:var(--${p.color || "fg"})">` +
+      `<output id="${p.id}-v"></output>`;
+    ctl.append(row);
+    row.querySelector("input").addEventListener("input", (e) => { S[p.id] = +e.target.value; render(); });
+  }
+  const bar = document.createElement("div");
+  bar.className = "row";
+  ctl.append(bar);
+  for (const pr of LESSON.presets || []) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = pr.label;
+    b.addEventListener("click", () => { Object.assign(S, pr.set); render(); });
+    bar.append(b);
+  }
+  for (const t of LESSON.toggles || []) {
+    const l = document.createElement("label");
+    l.className = "check";
+    l.innerHTML = `<input id="${t.id}" type="checkbox"${t.value ? " checked" : ""}> ${t.label}`;
+    l.querySelector("input").addEventListener("change", (e) => { S[t.id] = e.target.checked; render(); });
+    bar.append(l);
+  }
+
+  // 圖
+  const board = JXG.JSXGraph.initBoard("board", {
+    boundingbox: [-R, R, R, -R], keepAspectRatio: true, axis: false,
+    showNavigation: false, showCopyright: false, showInfobox: false,
+    pan: { enabled: false }, zoom: { enabled: false, wheel: false },
+  });
+  const painted = [];
+  const paint = (el, att) => { painted.push([el, att]); return el; };
+  let render = () => {};
+  const api = {
+    board, S, R, paint, snap, exact, num, show, lin,
+    stdGrid() {
+      for (let k = -R; k <= R; k++) {
+        const tok = k === 0 ? "--line" : "--grid", w = k === 0 ? 1.5 : 1;
+        paint(board.create("segment", [[k, -R], [k, R]], { fixed: true, highlight: false, strokeWidth: w }), { strokeColor: tok });
+        paint(board.create("segment", [[-R, k], [R, k]], { fixed: true, highlight: false, strokeWidth: w }), { strokeColor: tok });
+      }
+      paint(board.create("text", [R - 0.35, -0.3, "x"], { fixed: true, highlight: false, fontSize: 14 }), { strokeColor: "--muted" });
+      paint(board.create("text", [0.15, R - 0.3, "y"], { fixed: true, highlight: false, fontSize: 14 }), { strokeColor: "--muted" });
+    },
+    handle(x, y, tok) {
+      return paint(board.create("point", [x, y], { name: "", size: 7, strokeWidth: 2, showInfobox: false }),
+        { fillColor: "--surface", strokeColor: tok, highlightFillColor: "--surface", highlightStrokeColor: tok });
+    },
+    drag(pt, fn) { pt.on("drag", () => { fn(pt.X(), pt.Y()); render(true); }); pt.on("up", () => render(false)); },
+  };
+  board.suspendUpdate();
+  const hooks = LESSON.build(api) || {};
+  board.unsuspendUpdate();
+
+  function repaint() {
+    for (const [el, att] of painted) {
+      const a = {};
+      for (const k in att) a[k] = typeof att[k] === "string" && att[k].startsWith("--") ? css(att[k]) : att[k];
+      el.setAttribute(a);
+    }
+    board.update();
+  }
+  render = function (fromDrag) {
+    for (const p of LESSON.params) {
+      $(p.id).value = S[p.id];
+      $(p.id + "-v").textContent = num(S[p.id], decimals(p.step)) + (p.unit || "");
+    }
+    for (const t of LESSON.toggles || []) $(t.id).checked = S[t.id];
+    hooks.update?.(fromDrag);
+    $("readout").innerHTML = LESSON.readout(S, api);
+    board.update();
+  };
+
+  repaint(); render();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new ResizeObserver(() => { const el = $("board"); board.resizeContainer(el.clientWidth, el.clientHeight, true); board.setBoundingBox([-R, R, R, -R], true); }).observe($("board"));
+})();
+</script>

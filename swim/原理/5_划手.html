@@ -1,0 +1,379 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>划手：只有往後推的那部分會讓人前進</title>
+
+<style>
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #1a1f27; --muted: #5b6573;
+  --line: #d9dee6; --grid: #e7ebf0; --water: #2a68b0;
+  --c1: #c4432f; --c2: #2a68b0; --c3: #b7791f;
+  --font-body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2029; --fg: #e6eaf0; --muted: #9aa5b4; --line: #2c3542; --grid: #232b36;
+    --water: #6fa8f0; --c1: #f07a63; --c2: #6fa8f0; --c3: #e3b04b; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.65;
+  padding: 20px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: 24px; line-height: 1.3; margin: 0; }
+.q { margin: 0; color: var(--muted); max-width: 48em; text-wrap: pretty; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; }
+.box h2 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 0; font-weight: 500; }
+.facts ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.board svg { display: block; width: 100%; height: auto; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+button {
+  font: inherit; font-size: 14px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-height: 40px;
+  -webkit-tap-highlight-color: transparent;
+}
+button[aria-pressed="true"] { border-color: var(--fg); font-weight: 700; box-shadow: inset 0 0 0 1px var(--fg); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row button { flex: 0 0 auto; }
+input[type="range"] { width: 100%; height: 32px; accent-color: var(--fg); }
+.ctl { display: grid; grid-template-columns: auto minmax(0,1fr) 3.2em; gap: 10px; align-items: center; }
+.ctl output { font-family: var(--font-num); text-align: right; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 5.2em minmax(0,1fr) 4.2em; gap: 8px; align-items: center; font-size: 13.5px; }
+.track { position: relative; height: 14px; background: var(--grid); border-radius: 7px; overflow: hidden; }
+.fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 7px; }
+.ghost { position: absolute; top: 0; bottom: 0; border-right: 2px dashed var(--muted); }
+.bar .v { font-family: var(--font-num); text-align: right; font-variant-numeric: tabular-nums; }
+.k1 { color: var(--c1); } .k2 { color: var(--c2); } .k3 { color: var(--c3); }
+.mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.msg { background: color-mix(in srgb, var(--c3) 14%, transparent); border-left: 3px solid var(--c3); padding: 6px 10px; border-radius: 4px; }
+.small { font-size: 13px; color: var(--muted); }
+table.cmp { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.cmp th, table.cmp td { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp { font-size: 13px; } table.cmp th, table.cmp td { padding: 3px 4px; }
+table.cmp td { font-family: var(--font-num); }
+table.cmp tr.on td { font-weight: 700; }
+.notes ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+details { color: var(--muted); font-size: 14px; }
+details summary { cursor: pointer; color: var(--fg); font-size: 15px; padding: 2px 0; }
+details ol { margin: 6px 0 0; padding-left: 1.3em; }
+
+svg text { font-family: var(--font-body); }
+</style><style>.prin-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px;padding:8px 16px 0;font:14px system-ui,sans-serif}.prin-nav a{color:#1e3a56;text-decoration:none;border:1px solid #c9d3de;border-radius:999px;padding:4px 12px;background:#fff}.prin-nav a:hover{background:#eef3f8}.prin-nav .sp{flex:1}.prin-nav .n{color:#6b7785}@media print{.prin-nav{display:none}}</style><nav class="prin-nav"><a href="./">☰ 原理動圖目錄</a><a href="../">教案</a><span class="sp"></span><span class="n">4 / 6</span><a href="4_抬頭換氣.html">‹ 上一頁</a><a href="7_配速.html">下一頁 ›</a></nav>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">體育 · 高中游泳第 5 節 · 划手原理（給老師看）</div>
+    <h1>划手：手往哪個方向推，人才會前進？</h1>
+    <p class="q">第 5 節比「划到胸口就抽手」和「一路推到大腿」。看水推手的力，哪一段真的在把人往前送。</p>
+  </header>
+
+  <section class="box facts">
+    <ol>
+      <li><b>手往後推水，水就把手往前推</b>（人連著手，人就前進）。</li>
+      <li><b>水推手的方向＝手在水裡走的反方向。</b></li>
+      <li>斜的力拆成<span class="k1">往前</span>和<span class="k3">往上下</span>，<b>只有往前的讓人前進。</b></li>
+    </ol>
+  </section>
+
+  <div class="board" id="board" aria-label="側視圖：人往右游，手沿虛線路徑在水裡划，箭頭是水推手的力和它拆成的兩部分"></div>
+
+  <div class="main">
+    <div class="box">
+      <h2>選划法，再拖手或按播放</h2>
+      <div class="seg" id="strokes"></div>
+      <div class="ctl">
+        <button type="button" id="play">播放</button>
+        <input id="t" type="range" min="0" max="1000" value="0" aria-label="手在路徑上的位置">
+        <output id="tv" class="mono">0%</output>
+      </div>
+      <h2>這一下到目前，累計</h2>
+      <div class="bars" id="bars"></div>
+      <p class="small">虛線：「推到大腿」一整下的量。</p>
+    </div>
+    <div class="box" id="readout"></div>
+  </div>
+
+  <section class="box notes">
+    <h2>這樣玩</h2>
+    <ol>
+      <li>從入水點往下拖手：<span class="k3">黃色</span>比<span class="k1">紅色</span>長——這段在壓水。</li>
+      <li>拖過胸口：<span class="k1">紅色</span>最長，往前推漲最快。</li>
+      <li>換「划到胸口就抽」「直臂大圈」，看右邊表格的「效率」和「划幾下」。</li>
+    </ol>
+    <details><summary>這頁省略了什麼（簡化模型）</summary><ol>
+      <li>只算推水，省略手掌斜切水的「升力」；真實划手兩種都有。</li>
+      <li>手在水裡一直一樣快、手掌正對走的方向；身體當成不動、不滾。</li>
+      <li>手出水擺回去的力氣沒算（划越多下越吃虧）；路徑是示意，數字只比大小。</li>
+    </ol></details>
+  </section>
+</div>
+
+<script>
+// ===== 物理（獨立，不碰 DOM）=====
+// 座標：肩膀在 (0,0)，x 往前（往頭、往右）為正，y 往上為正，單位公尺
+const SURF = 0.12;          // 水面
+const UPPER = 0.30, LOWER = 0.40;   // 上臂、前臂＋手
+function catmull(pts, n) {
+  const out = [];
+  const P = [pts[0], ...pts, pts[pts.length - 1]];
+  for (let i = 1; i < P.length - 2; i++) {
+    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+const KEY = { A: [0.65, 0.09], B: [0.38, -0.32], C: [-0.10, -0.42], D: [-0.62, -0.20] };
+const BENT = catmull([KEY.A, KEY.B, KEY.C, KEY.D], 80);   // 彎手肘的路徑；C 在第 160 點
+const STRAIGHT = Array.from({ length: 241 }, (_, i) => {   // 直臂：手繞肩膀轉半圈
+  const a = (10 - 180 * i / 240) * Math.PI / 180, r = 0.68;
+  return [r * Math.cos(a), r * Math.sin(a)];
+});
+const STROKES = {
+  full:  { name: "推到大腿", pts: BENT },
+  chest: { name: "划到胸口就抽", pts: BENT.slice(0, 161) },
+  arm:   { name: "直臂大圈", pts: STRAIGHT },
+};
+// 沿路徑累計：手往後走多少（＝往前推的量）、往下走多少（＝往上撐的量）、走的路（≈花的力氣）
+function accumulate(pts, upto = pts.length - 1) {
+  let back = 0, down = 0, path = 0;
+  for (let i = 1; i <= upto; i++) {
+    const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
+    back += -dx; down += -dy; path += Math.hypot(dx, dy);
+  }
+  return { fwd: back * 100, up: down * 100, path: path * 100 };   // 公分
+}
+// 某一點水推手的力（單位向量）＝手走的方向的反方向
+function forceAt(pts, i) {
+  const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, Math.max(1, i))];
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+  return { fx: -dx / L, fy: -dy / L };
+}
+const TOTAL = Object.fromEntries(Object.entries(STROKES).map(([k, s]) => [k, accumulate(s.pts)]));
+const BASE_STROKES = 10;   // 示意：推到大腿游這段距離要划 10 下
+function compare(k) {
+  const t = TOTAL[k], n = BASE_STROKES * TOTAL.full.fwd / t.fwd;
+  return { ...t, eff: t.fwd / t.path, n, effort: n * t.path };
+}
+</script>
+
+<script>
+// ===== 畫面 =====
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const S = { k: "full", t: 0, playing: false, msg: "start" };
+  const MSG = {
+    start: "手剛入水。往下拖手（或按播放），看水推手的力怎麼變。",
+    full: "推到大腿：前半段在壓水（把身體撐高），過了胸口幾乎全部在往前推。",
+    chest: "划到胸口就抽：前面壓水那段都划了，最划算的「胸口到大腿」卻丟掉了。",
+    arm: "直臂大圈：手走的路最長，但頭尾兩段都在上下用力；最後手往上撈，水把身體往下拉。",
+  };
+  // SVG 座標：x ∈ [-1.25, 0.95]，y ∈ [-0.62, 0.30]，1 公尺 = 400 px
+  const SC = 400, X0 = -1.25, Y1 = 0.36, W = 2.2 * SC, H = 1.12 * SC;
+  const sx = (x) => (x - X0) * SC, sy = (y) => (Y1 - y) * SC;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  $("board").append(svg);
+  const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const defs = el("defs", {});
+  for (const [id, c] of [["a1", "var(--c1)"], ["a3", "var(--c3)"], ["af", "var(--fg)"], ["am", "var(--muted)"]]) {
+    const m = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+  }
+  // 水
+  el("rect", { x: 0, y: sy(SURF), width: W, height: H, fill: "var(--water)", "fill-opacity": 0.12 });
+  el("line", { x1: 0, y1: sy(SURF), x2: W, y2: sy(SURF), stroke: "var(--water)", "stroke-width": 2 });
+  el("text", { x: sx(-1.2), y: sy(SURF) - 8, "font-size": 15, fill: "var(--muted)" }).textContent = "水面";
+  // 身體（側面，頭在右、往右游）
+  const body = el("g", { fill: "var(--line)", stroke: "var(--muted)", "stroke-width": 1.5 });
+  el("rect", { x: sx(-0.50), y: sy(0.09), width: 0.62 * SC, height: 0.20 * SC, rx: 30 }, body);       // 軀幹
+  el("rect", { x: sx(-1.30), y: sy(0.06), width: 0.85 * SC, height: 0.13 * SC, rx: 24 }, body);       // 腿
+  el("circle", { cx: sx(0.25), cy: sy(0.02), r: 0.085 * SC }, body);                                  // 頭
+  el("text", { x: sx(0.18), y: sy(0.17), "font-size": 15, fill: "var(--muted)" }).textContent = "頭";
+  el("text", { x: sx(-0.86), y: sy(-0.025), "font-size": 15, fill: "var(--muted)" }).textContent = "大腿";
+  el("text", { x: sx(-0.30), y: sy(-0.035), "font-size": 15, fill: "var(--muted)" }).textContent = "胸口";
+  el("line", { x1: sx(-1.1), y1: sy(0.27), x2: sx(-0.8), y2: sy(0.27), stroke: "var(--muted)", "stroke-width": 2, "marker-end": "url(#am)" });
+  el("text", { x: sx(-0.78), y: sy(0.27) + 5, "font-size": 14, fill: "var(--muted)" }).textContent = "游的方向";
+  // 路徑：灰色虛線（整條）＋走過的部分依「往前占多少」上色
+  const pathAll = el("polyline", { fill: "none", stroke: "var(--muted)", "stroke-width": 2, "stroke-dasharray": "4 6", "stroke-opacity": 0.7 });
+  const trail = el("g", {});
+  const keyLabels = el("g", { "font-size": 14, fill: "var(--muted)" });
+  // 手臂
+  const arm1 = el("line", { stroke: "var(--fg)", "stroke-width": 9, "stroke-linecap": "round", "stroke-opacity": 0.55 });
+  const arm2 = el("line", { stroke: "var(--fg)", "stroke-width": 7, "stroke-linecap": "round", "stroke-opacity": 0.55 });
+  el("circle", { cx: sx(0), cy: sy(0), r: 5, fill: "var(--fg)" });
+  // 力的箭頭
+  const FL = 0.24;
+  const fTot = el("line", { stroke: "var(--fg)", "stroke-width": 3.5, "marker-end": "url(#af)" });
+  const fFwd = el("line", { stroke: "var(--c1)", "stroke-width": 5, "marker-end": "url(#a1)" });
+  const fUp = el("line", { stroke: "var(--c3)", "stroke-width": 5, "marker-end": "url(#a3)" });
+  const gFwd = el("line", { stroke: "var(--c1)", "stroke-width": 1.5, "stroke-dasharray": "3 4" });
+  const gUp = el("line", { stroke: "var(--c3)", "stroke-width": 1.5, "stroke-dasharray": "3 4" });
+  const tTot = el("text", { "font-size": 15, fill: "var(--fg)", "font-weight": 700 });
+  const tFwd = el("text", { "font-size": 15, fill: "var(--c1)", "font-weight": 700 });
+  const tUp = el("text", { "font-size": 15, fill: "var(--c3)", "font-weight": 700 });
+  // 手（可拖）
+  const hand = el("circle", { r: 13, fill: "var(--surface)", stroke: "var(--fg)", "stroke-width": 3, style: "cursor:grab" });
+  const handHit = el("circle", { r: 34, fill: "transparent", style: "cursor:grab" });
+
+  // 手肘（兩節手臂的反向運動學，手肘選靠水面那一側）
+  function elbow(h) {
+    let [x, y] = h, d = Math.hypot(x, y);
+    const maxd = UPPER + LOWER - 1e-6;
+    if (d > maxd) { x *= maxd / d; y *= maxd / d; d = maxd; }
+    const base = Math.atan2(y, x), off = Math.acos((UPPER * UPPER + d * d - LOWER * LOWER) / (2 * UPPER * d));
+    const c1 = [UPPER * Math.cos(base + off), UPPER * Math.sin(base + off)];
+    const c2 = [UPPER * Math.cos(base - off), UPPER * Math.sin(base - off)];
+    return c1[1] > c2[1] ? c1 : c2;
+  }
+  const idx = () => Math.round(S.t * (STROKES[S.k].pts.length - 1));
+  const fmt = (v, d = 0) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
+
+  // 控制
+  for (const k of Object.keys(STROKES)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = STROKES[k].name; b.dataset.k = k;
+    b.addEventListener("click", () => { stop(); S.k = k; S.t = 0; S.msg = k; drawPath(); render(); });
+    $("strokes").append(b);
+  }
+  $("t").addEventListener("input", (e) => { stop(); S.t = +e.target.value / 1000; render(); });
+  let raf = 0, t0 = 0;
+  function stop() { S.playing = false; cancelAnimationFrame(raf); $("play").textContent = "播放"; }
+  $("play").addEventListener("click", () => {
+    if (S.playing) return stop();
+    if (S.t >= 1) S.t = 0;
+    S.playing = true; $("play").textContent = "暫停";
+    const dur = 3200 * TOTAL[S.k].path / TOTAL.full.path, start = S.t;
+    t0 = performance.now();
+    const step = (now) => {
+      S.t = Math.min(1, start + (now - t0) / dur);
+      render();
+      if (S.t < 1 && S.playing) raf = requestAnimationFrame(step); else stop();
+    };
+    raf = requestAnimationFrame(step);
+  });
+  // 拖手：找路徑上離手指最近的點
+  let dragging = false;
+  const toWorld = (ev) => {
+    const r = svg.getBoundingClientRect();
+    return [X0 + (ev.clientX - r.left) / r.width * W / SC, Y1 - (ev.clientY - r.top) / r.height * H / SC];
+  };
+  function nearest(p) {
+    const pts = STROKES[S.k].pts;
+    let best = 0, bd = Infinity;
+    pts.forEach((q, i) => { const d = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2; if (d < bd) { bd = d; best = i; } });
+    return best / (pts.length - 1);
+  }
+  const onDown = (ev) => { stop(); dragging = true; svg.setPointerCapture?.(ev.pointerId); S.t = nearest(toWorld(ev)); render(); ev.preventDefault(); };
+  svg.addEventListener("pointerdown", (ev) => {
+    // 點在路徑附近（或手上）才開始拖
+    const p = toWorld(ev), pts = STROKES[S.k].pts;
+    const close = pts.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.12);
+    if (close) onDown(ev);
+  });
+  svg.addEventListener("pointermove", (ev) => { if (!dragging) return; S.t = nearest(toWorld(ev)); render(); ev.preventDefault(); });
+  const up = () => { dragging = false; };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+
+  function drawPath() {
+    const pts = STROKES[S.k].pts;
+    pathAll.setAttribute("points", pts.map((p) => `${sx(p[0])},${sy(p[1])}`).join(" "));
+    keyLabels.innerHTML = "";
+    const lab = (p, t, dx = 8, dy = -8) => { const e = el("text", { x: sx(p[0]) + dx, y: sy(p[1]) + dy }, keyLabels); e.textContent = t; };
+    const first = pts[0], last = pts[pts.length - 1];
+    lab(first, "入水", 10, 18);
+    lab(last, S.k === "chest" ? "在胸口抽手" : S.k === "full" ? "大腿旁出水" : "出水", S.k === "arm" ? -30 : -40, 30);
+    document.querySelectorAll("#strokes button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === S.k));
+  }
+
+  function line(e, x1, y1, x2, y2, show = true) {
+    e.setAttribute("x1", sx(x1)); e.setAttribute("y1", sy(y1)); e.setAttribute("x2", sx(x2)); e.setAttribute("y2", sy(y2));
+    e.style.display = show ? "" : "none";
+  }
+
+  function render() {
+    const st = STROKES[S.k], pts = st.pts, i = idx(), h = pts[i];
+    // 走過的路徑：每一小段依「往前占多少」從黃色漸變到紅色
+    trail.innerHTML = "";
+    for (let j = 1; j <= i; j += 2) {
+      const a = pts[j - 1], b = pts[Math.min(j + 1, i)];
+      const f = forceAt(pts, j), fwdShare = Math.max(0, f.fx);
+      el("line", { x1: sx(a[0]), y1: sy(a[1]), x2: sx(b[0]), y2: sy(b[1]), "stroke-width": 7, "stroke-linecap": "round",
+        stroke: `color-mix(in srgb, var(--c1) ${Math.round(fwdShare ** 2 * 100)}%, var(--c3))`, "stroke-opacity": 0.75 }, trail);
+    }
+    // 手臂
+    const e = elbow(h);
+    line(arm1, 0, 0, e[0], e[1]); line(arm2, e[0], e[1], h[0], h[1]);
+    hand.setAttribute("cx", sx(h[0])); hand.setAttribute("cy", sy(h[1]));
+    handHit.setAttribute("cx", sx(h[0])); handHit.setAttribute("cy", sy(h[1]));
+    // 力
+    const f = forceAt(pts, Math.max(1, i));
+    const ex = h[0] + f.fx * FL, ey = h[1] + f.fy * FL;
+    line(fTot, h[0], h[1], ex, ey);
+    const showF = Math.abs(f.fx) * FL > 0.012, showU = Math.abs(f.fy) * FL > 0.012;
+    line(fFwd, h[0], h[1], ex, h[1], showF);
+    line(fUp, h[0], h[1], h[0], ey, showU);
+    line(gFwd, h[0], ey, ex, ey, showF && showU);
+    line(gUp, ex, h[1], ex, ey, showF && showU);
+    const put = (t, x, y, s, anchor = "start") => { t.setAttribute("x", sx(x)); t.setAttribute("y", sy(y)); t.setAttribute("text-anchor", anchor); t.textContent = s; };
+    put(tTot, ex + (f.fx >= 0 ? 0.02 : -0.02), ey + (f.fy >= 0 ? 0.02 : -0.05), "水推手", f.fx >= 0 ? "start" : "end");
+    put(tFwd, h[0] + f.fx * FL / 2, h[1] + (f.fy > 0 ? -0.1 : 0.08), showF ? (f.fx >= 0 ? "往前" : "往後（扯後腿）") : "", "middle");
+    put(tUp, h[0] + (f.fx >= 0 ? -0.045 : 0.045), h[1] + f.fy * FL / 2, showU ? (f.fy >= 0 ? "往上撐" : "往下拉") : "", f.fx >= 0 ? "end" : "start");
+
+    // 累計條
+    const cur = accumulate(pts, i), ref = TOTAL.full;
+    const MAX = 220;
+    const bar = (name, v, refv, color, unit) => `<div class="bar"><span style="color:${color}">${name}</span><div class="track">` +
+      `<div class="fill" style="width:${Math.max(0, Math.min(100, Math.abs(v) / MAX * 100))}%;background:${color};opacity:${v < 0 ? 0.4 : 0.85}"></div>` +
+      `<div class="ghost" style="left:0;width:${Math.min(100, refv / MAX * 100)}%"></div></div><span class="v">${fmt(v)} ${unit}</span></div>`;
+    $("bars").innerHTML =
+      bar("往前推", cur.fwd, ref.fwd, "var(--c1)", "") +
+      bar(cur.up >= 0 ? "往上撐" : "往下拉", cur.up, ref.up, "var(--c3)", "") +
+      bar("花的力氣", cur.path, ref.path, "var(--muted)", "");
+    $("t").value = Math.round(S.t * 1000);
+    $("tv").textContent = Math.round(S.t * 100) + "%";
+
+    // 右邊：此刻、為什麼、比較表
+    const dir = (x, y) => {
+      const ang = Math.atan2(y, x) * 180 / Math.PI;
+      if (ang > 60 && ang < 120) return "往上"; if (ang < -60 && ang > -120) return "往下";
+      const h = x >= 0 ? "往前" : "往後";
+      return Math.abs(y) < 0.26 ? h : h + (y > 0 ? "上" : "下");
+    };
+    const rows = Object.keys(STROKES).map((k) => {
+      const c = compare(k);
+      return `<tr class="${k === S.k ? "on" : ""}"><td>${STROKES[k].name}</td><td class="k1">${fmt(c.fwd)}</td><td class="k3">${fmt(c.up)}</td><td>${fmt(c.path)}</td><td>${fmt(c.eff * 100)}%</td><td>${fmt(c.n, 1)}</td><td>${fmt(c.effort / 100)}</td></tr>`;
+    }).join("");
+    $("readout").innerHTML = `
+      ${S.t < 0.02 ? `<div class="msg">${MSG[S.msg]}</div>` : ""}
+      <h2>此刻</h2>
+      <div>手${dir(-f.fx, -f.fy)}走 → 水把手${dir(f.fx, f.fy)}推</div>
+      <div class="mono">整股力 1 份 = <span class="k1">往前 ${fmt(Math.max(0, f.fx), 2)}</span>${f.fx < -0.01 ? ` <span class="k1">（往後 ${fmt(-f.fx, 2)}）</span>` : ""} ＋ <span class="k3">${f.fy >= 0 ? "往上" : "往下"} ${fmt(Math.abs(f.fy), 2)}</span> 份</div>
+      <div class="small">手一樣快時：<b class="k1">往前推＝手往後走幾公分</b>，<b class="k3">往上撐＝手往下走幾公分</b>，力氣≈手走的路。</div>
+      <h2>三種划法，各划完一整下</h2>
+      <table class="cmp">
+        <tr><th>划法</th><th class="k1">往前推</th><th class="k3">往上撐</th><th>力氣</th><th>效率</th><th>划幾下</th><th>總力氣</th></tr>
+        ${rows}
+      </table>
+      <div class="small">效率＝往前推÷力氣。划幾下：推到大腿要 ${BASE_STROKES} 下的距離。</div>`;
+  }
+  drawPath(); render();
+})();
+</script>
